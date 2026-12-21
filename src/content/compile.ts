@@ -15,7 +15,13 @@ export const compile:CompileContent=(src)=>{
   if(r.kind==='hand')for(const t of r.tools)for(const i of ids(t.match))(consumers[i]??=[]).push(r.id)
   else {if(!devices[r.device])issues.push({path:r.id,rule:'device',message:'未知设备'});if(r.kind==='tap'&&!['water','lava'].includes(r.surface))issues.push({path:r.id,rule:'surface',message:'无效的流体操作区'});(byDevice[r.device]??=[]).push(r.id)}
  }
- for(const q of src.quests)for(const a of q.after){if(!quests[a])issues.push({path:q.id,rule:'dependency',message:'任务不存在'});(dependents[a]??=[]).push(q.id)}
+ for(const q of src.quests){
+  if(!eras[q.chapter]||q.unlock&&!eras[q.unlock])issues.push({path:q.id,rule:'era',message:'未知任务时代'})
+  if(q.branch?.some(b=>typeof b!=='string'||!b.trim())||q.line==='side'&&q.branch?.length)issues.push({path:q.id,rule:'branch',message:'无效主线分支'})
+  for(const n of q.needs)if(!ids(n.match).length||ids(n.match).some(i=>!items[i])||!Number.isSafeInteger(n.count)||n.count<1)issues.push({path:q.id,rule:'need',message:'无效任务需求'})
+  for(const r of q.rewards)if(!items[r.item]||!Number.isSafeInteger(r.count)||r.count<1)issues.push({path:q.id,rule:'reward',message:'无效任务奖励'})
+  for(const a of q.after){if(!quests[a])issues.push({path:q.id,rule:'dependency',message:'任务不存在'});(dependents[a]??=[]).push(q.id)}
+ }
  const visit=(id:QuestId,path:Set<QuestId>)=>{if(path.has(id)){issues.push({path:id,rule:'cycle',message:'任务循环'});return}const q=quests[id];if(q)for(const q0 of q.after)visit(q0,new Set([...path,id]))}
  for(const q of src.quests)visit(q.id,new Set())
  for(const [tag,ids] of Object.entries(src.tags))if(!ids?.length||ids.some(i=>!items[i]))issues.push({path:tag,rule:'tag',message:'空或未知物品标签'})

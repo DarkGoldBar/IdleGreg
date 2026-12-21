@@ -7,11 +7,12 @@ import type {NodeId,EdgeId,Endpoint,ItemId,Point} from '../contracts/model.ts'
 import {catalog} from '../content/compile.ts'
 import {item,label} from '../content/catalog.ts'
 import MachineRows from './MachineRows.vue'
+import LineIcon from './LineIcon.vue'
 import deviceColors from '../content/config/device-colors.json'
 import type {Hand} from './hand.ts'
 import type {GameSession} from '../contracts/session.ts'
 const p=defineProps<{snapshot:Snapshot;session:GameSession;execute:(c:Command)=>boolean;placing:ItemId|null;hand:Hand|null;selected:NodeId|null;flashes:Record<string,number>}>()
-const emit=defineEmits<{select:[NodeId|null];placed:[];selectEdge:[EdgeId];cancel:[];buffer:[NodeId,string,boolean];collect:[NodeId,ItemId,number,boolean];tap:[NodeId,TapSurface];plant:[NodeId]}>()
+const emit=defineEmits<{select:[NodeId|null];placed:[];selectEdge:[EdgeId];cancel:[];buffer:[NodeId,string,boolean];collect:[NodeId,ItemId,number,boolean];tap:[NodeId,TapSurface]}>()
 const host=ref<HTMLElement|null>(null),temp=ref<{node:NodeId;at:Point}|null>(null),tempView=ref<{x:number;y:number;zoom:number}|null>(null)
 const view=computed(()=>tempView.value??p.snapshot.ui.viewport)
 const nodes=computed(()=>Object.values(p.snapshot.world.nodes).filter(m=>!!m))
@@ -20,10 +21,12 @@ const portStart=ref<Endpoint|null>(null),pointer=ref<Point|null>(null)
 const activeEdge=ref<EdgeId|null>(null)
 const pos=(id:NodeId)=>temp.value?.node===id?temp.value.at:p.snapshot.ui.positions[id]??{x:0,y:0}
 const width=218
-function height(id:NodeId){const r=p.snapshot.world.nodes[id]!.runtime;return r.kind==='furnace'?209:r.kind==='chest'?341:r.kind==='planter'||r.kind==='hopperPlanter'?178:r.kind==='cobble'?145:r.kind==='sampleOre'?110:81}
+const collapsed=(id:NodeId)=>p.snapshot.ui.panes['node:'+id]?.collapsed??false
+function toggleNode(id:NodeId){const key='node:'+id,old=p.snapshot.ui.panes[key]??{collapsed:false,height:0,scroll:0};p.execute({type:'pane',key,state:{...old,collapsed:!old.collapsed}})}
+function height(id:NodeId){return host.value?.querySelector<HTMLElement>(`[data-node-id="${id}"]`)?.offsetHeight??(collapsed(id)?34:180)}
 function tags(d:string):string[]{return (deviceColors.devices as Record<string,string[]>)[d]??[]}
 function titleColor(d:string){const colors=deviceColors.tags as Record<string,string>;return tags(d).map(t=>colors[t]).find(Boolean)??deviceColors.defaultColor}
-function portY(node:NodeId,group:string){const r=p.snapshot.world.nodes[node]!.runtime;return r.kind==='furnace'?(group==='fuel'?156:group==='out'?189:57):r.kind==='hopperPlanter'?(r.crop?90:123):57}
+function portY(node:NodeId,group:string){const r=p.snapshot.world.nodes[node]!.runtime;if(collapsed(node))return r.kind==='furnace'&&group!=='out'?(group==='fuel'?24:10):17;return r.kind==='furnace'?(group==='fuel'?156:group==='out'?189:57):r.kind==='hopperPlanter'?156:57}
 const point=(evt:PointerEvent|WheelEvent):Point=>{const r=host.value!.getBoundingClientRect();return{x:(evt.clientX-r.left-view.value.x)/view.value.zoom,y:(evt.clientY-r.top-view.value.y)/view.value.zoom}}
 function portPos(e:Endpoint){const m=p.snapshot.world.nodes[e.node]!,d=catalog.devices[m.device]!,q=d.ports.find(x=>x.id===e.port),v=pos(e.node);return{x:v.x+(q?.direction==='out'?width:0),y:v.y+portY(e.node,q?.group??'')}}
 function line(a:Point,b:Point){const d=Math.max(45,Math.abs(b.x-a.x)*.48);return `M ${a.x} ${a.y} C ${a.x+d} ${a.y}, ${b.x-d} ${b.y}, ${b.x} ${b.y}`}
@@ -33,6 +36,7 @@ function track(move:(ev:PointerEvent)=>void,up:(ev:PointerEvent)=>void){cleanup(
 onBeforeUnmount(()=>cleanup())
 function outputStart(ev:PointerEvent,node:NodeId,port:string){if(ev.button!==0)return;ev.stopPropagation();portStart.value={node,port};pointer.value=point(ev);track(e=>{pointer.value=point(e)},e=>{const target=document.elementFromPoint(e.clientX,e.clientY)?.closest<HTMLElement>('[data-input-port]');if(target&&target.dataset.node&&target.dataset.inputPort)finishPort(target.dataset.node as NodeId,target.dataset.inputPort)})}
 function moveNode(ev:PointerEvent,node:NodeId){if(ev.button!==0)return;ev.stopPropagation();const begin=point(ev),origin={...pos(node)};let moved=false;track(e=>{const q=point(e);if(Math.abs(q.x-begin.x)+Math.abs(q.y-begin.y)>3)moved=true;if(moved)temp.value={node,at:{x:origin.x+q.x-begin.x,y:origin.y+q.y-begin.y}}},()=>{if(moved&&temp.value)p.execute({type:'move',node,at:temp.value.at});else emit('select',node);temp.value=null})}
+function dismantle(node:NodeId){const edge=activeEdge.value?p.snapshot.world.edges[activeEdge.value]:null;if(!p.execute({type:'dismantle',node}))return;if(portStart.value?.node===node||edge?.from.node===node||edge?.to.node===node){portStart.value=null;activeEdge.value=null;pointer.value=null}emit('select',null)}
 function background(ev:PointerEvent){if(ev.target!==host.value&&!(ev.target as HTMLElement).classList.contains('canvas-world')&&!(ev.target as HTMLElement).classList.contains('edge-layer'))return
  if(p.placing&&ev.button===0){const q=point(ev);if(p.execute({type:'place',item:p.placing,at:{x:Math.round(q.x/10)*10,y:Math.round(q.y/10)*10}}))emit('placed');return}
  if(portStart.value){portStart.value=null;activeEdge.value=null;return}emit('select',null)
@@ -48,12 +52,11 @@ defineExpose({fit,beginReconnect,locate})
 <template><div ref="host" class="factory-canvas" :class="{placing:placing,connecting:portStart}" @pointerdown="background" @pointermove="portStart&&(pointer=point($event))" @wheel="zoom" @contextmenu.prevent @keydown.esc="portStart=null;emit('cancel')" tabindex="0" :style="{'--grid-size':(24*view.zoom)+'px','--grid-x':view.x+'px','--grid-y':view.y+'px'}">
  <div class="canvas-world" :style="{transform:'translate('+view.x+'px,'+view.y+'px) scale('+view.zoom+')'}">
   <svg class="edge-layer" width="1" height="1" overflow="visible"><g v-for="edge in edges" :key="edge!.id"><path :d="line(portPos(edge!.from),portPos(edge!.to))" class="edge-hit" @pointerdown.stop @click.stop="emit('selectEdge',edge!.id)"/><path :d="line(portPos(edge!.from),portPos(edge!.to))" class="edge-visible"/><circle v-if="snapshot.ui.prefs.motion&&flashes[edge!.id]&&snapshot.world.tick-flashes[edge!.id]<3" :key="flashes[edge!.id]" r="4" fill="#b3caaf"><animateMotion dur=".34s" fill="freeze" :path="line(portPos(edge!.from),portPos(edge!.to))"/></circle></g><path v-if="portStart&&pointer" :d="line(portPos(portStart),pointer)" class="edge-preview"/></svg>
-  <section v-for="m in nodes" :key="m!.id" :data-node-id="m!.id" class="device-node" :class="{selected:selected===m!.id}" :style="{left:pos(m!.id).x+'px',top:pos(m!.id).y+'px',width:width+'px','--node-title':titleColor(m!.device)}" @pointerdown.stop @contextmenu.prevent.stop="emit('select',m!.id)">
-   <header @pointerdown="moveNode($event,m!.id)" :title="label(m!.device)+' · 拖动移动 · 右键详情'"><span class="node-dot" :class="{live:state(m!.id)?.burning}"></span><span class="node-title">{{label(m!.device)}}</span><span v-for="tag in tags(m!.device)" :key="tag" class="node-tag">{{tag}}</span></header>
-   <MachineRows :node="m!" :plain="snapshot.ui.prefs.textOnly" :hand="hand" @buffer="(node,slot,half)=>emit('buffer',node,slot,half)" @collect="(node,id,count,half)=>emit('collect',node,id,count,half)" @tap="(node,surface)=>emit('tap',node,surface)" @plant="node=>emit('plant',node)"/>
+  <section v-for="m in nodes" :key="m!.id" :data-node-id="m!.id" class="device-node" :class="{selected:selected===m!.id,collapsed:collapsed(m!.id)}" :style="{left:pos(m!.id).x+'px',top:pos(m!.id).y+'px',width:width+'px','--node-title':titleColor(m!.device)}" @pointerdown.stop @contextmenu.prevent.stop="emit('select',m!.id)">
+   <header @pointerdown="moveNode($event,m!.id)" :title="label(m!.device)+' · 拖动移动'"><span class="node-dot" :class="{live:state(m!.id)?.burning}"></span><span class="node-title">{{label(m!.device)}}</span><div class="node-controls" @pointerdown.stop><button :title="collapsed(m!.id)?'展开节点':'折叠节点'" :aria-label="(collapsed(m!.id)?'展开 ':'折叠 ')+label(m!.device)" :aria-expanded="!collapsed(m!.id)" @click.stop="toggleNode(m!.id)"><LineIcon name="minus"/></button><button class="node-remove" :disabled="snapshot.status==='readonly'" :title="'拆除 '+label(m!.device)+' 并返还物品'" :aria-label="'拆除 '+label(m!.device)" @click.stop="dismantle(m!.id)"><LineIcon name="close"/></button></div></header>
+   <MachineRows v-if="!collapsed(m!.id)" :node="m!" :plain="snapshot.ui.prefs.textOnly" :hand="hand" @buffer="(node,slot,half)=>emit('buffer',node,slot,half)" @collect="(node,id,count,half)=>emit('collect',node,id,count,half)" @tap="(node,surface)=>emit('tap',node,surface)"/>
    <template v-for="port in catalog.devices[m!.device]!.ports" :key="port.id"><button v-if="port.direction==='in'" class="port input" :style="{top:portY(m!.id,port.group)+'px'}" :data-input-port="port.id" :data-node="m!.id" :title="port.group==='fuel'?'燃料入口':'物品入口'" @pointerdown.stop @click.stop="finishPort(m!.id,port.id)"></button><button v-else class="port output" :style="{top:portY(m!.id,port.group)+'px'}" title="物品输出（拖动连线）" @pointerdown="outputStart($event,m!.id,port.id)"></button></template>
   </section>
  </div>
- <div class="canvas-bottom"><button @click.stop="fit" title="适应所有装置">▣</button><button @click.stop="execute({type:'view',viewport:{...view,zoom:Math.max(.35,view.zoom-.1)}})">−</button><span>{{Math.round(view.zoom*100)}}%</span><button @click.stop="execute({type:'view',viewport:{...view,zoom:Math.min(1.8,view.zoom+.1)}})">+</button></div>
  <div v-if="placing||portStart" class="placement-info">{{placing?'放置 '+label(placing)+' · 点击空白处':'选择目标输入端口 · 每条线占用一根锡管'}} <button @click.stop="portStart=null;activeEdge=null;emit('cancel')">取消</button></div>
  </div></template>

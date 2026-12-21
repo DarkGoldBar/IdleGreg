@@ -19,6 +19,7 @@ export interface RecipeView {
 }
 export interface QuestView {
   id: QuestId; status: 'closed' | 'open' | 'done'; tracked: boolean
+  rewardPending: boolean; rewardClaimed: boolean
   requirements: { index: number; held: number; required: number; met: boolean }[]
 }
 export interface MachineView {

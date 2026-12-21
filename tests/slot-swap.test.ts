@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {catalog,compile} from '../src/content/compile.ts'
+import {compile} from '../src/content/compile.ts'
+import {deployedCatalog as catalog} from './factory-fixture.ts'
 import {content,device,item} from '../src/content/catalog.ts'
 import {FactoryEngine,machine,newWorld} from '../src/core/engine.ts'
 import {acquireHand,amount,placeQuantity} from '../src/ui/hand.ts'

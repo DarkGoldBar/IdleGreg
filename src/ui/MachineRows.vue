@@ -5,18 +5,18 @@ import type {Machine} from '../contracts/state.ts'
 import type {TapSurface} from '../contracts/content.ts'
 import {catalog,matches} from '../content/compile.ts'
 import {item} from '../content/catalog.ts'
+import {plantedCrop,SEED_SLOT,SOIL_SLOT} from '../core/planter.ts'
 import type {Hand} from './hand.ts'
 import ItemIcon from './ItemIcon.vue'
 import BufferRow from './BufferRow.vue'
 import MachineProgress from './MachineProgress.vue'
 const p=defineProps<{node:ReadView<Machine>;plain:boolean;hand:Hand|null}>()
-const emit=defineEmits<{buffer:[NodeId,string,boolean];collect:[NodeId,ItemId,number,boolean];tap:[NodeId,TapSurface];plant:[NodeId]}>()
+const emit=defineEmits<{buffer:[NodeId,string,boolean];collect:[NodeId,ItemId,number,boolean];tap:[NodeId,TapSurface]}>()
 const r=computed(()=>p.node.runtime)
 const def=computed(()=>catalog.devices[p.node.device]!)
-const isPlanter=computed(()=>r.value.kind==='planter'||r.value.kind==='hopperPlanter')
-const planted=computed(()=>isPlanter.value&&'crop' in r.value&&!!r.value.crop)
-const crop=computed(()=>('crop' in r.value&&r.value.crop)?catalog.crops[r.value.crop]:null)
-const harvest=computed<readonly ReadView<Stack>[]>(()=>r.value.kind==='planter'?r.value.harvest??[]:r.value.kind==='hopperPlanter'?Object.values(p.node.slots).filter((x):x is ReadView<Stack>=>!!x):[])
+const crop=computed(()=>plantedCrop(catalog,p.node))
+const plantingStatus=computed(()=>r.value.kind==='planter'||r.value.kind==='hopperPlanter'?r.value.harvest?'已成熟 / 待出料':!p.node.slots[SEED_SLOT]||!p.node.slots[SOIL_SLOT]?'未种植':!crop.value?'基质不匹配':undefined:undefined)
+const harvest=computed<readonly ReadView<Stack>[]>(()=>r.value.kind==='planter'?r.value.harvest??[]:r.value.kind==='hopperPlanter'?def.value.slots.filter(s=>s.role==='output').map(s=>p.node.slots[s.id]).filter((x):x is ReadView<Stack>=>!!x):[])
 const outputs=computed(()=>{const totals=new Map<ItemId,number>();for(const st of harvest.value)totals.set(st.item,(totals.get(st.item)??0)+st.count);return [...totals].map(([item,count])=>({item,count}))})
 const totalMc=computed(()=>{if(r.value.kind!=='furnace'||!r.value.batch)return 0;const rec=catalog.recipes[r.value.batch.recipe];return rec?.kind==='furnace'?rec.durationMc:0})
 const sample=computed(()=>p.node.slots['sample.0'])
@@ -29,8 +29,9 @@ function handTap(surface:TapSurface){const h=p.hand;return !!h&&(catalog.byDevic
   <button class="tap-surface waterTap" :class="{compatible:handTap('water')}" aria-label="水" title="手持尘土或空桶点击一次" @click.stop="emit('tap',node.id,'water')" @contextmenu.prevent.stop="emit('tap',node.id,'water')">水</button>
  </template>
  <template v-else-if="r.kind==='planter'||r.kind==='hopperPlanter'">
-  <MachineProgress label="生长进度" :elapsed="r.elapsedMc" :total="crop?.growthMc??0" :status="!planted?'未种植':r.harvest?'已成熟 / 待出料':undefined"/>
-  <button v-if="!planted" class="buffer-row" @click.stop="emit('plant',node.id)" title="使用背包中的一株树苗和一份泥土">种植橡胶树（树苗 + 泥土）</button>
+  <BufferRow :node="node" :plain="plain" :slot="SEED_SLOT" caption="树种" @activate="half=>emit('buffer',node.id,SEED_SLOT,half)"/>
+  <BufferRow :node="node" :plain="plain" :slot="SOIL_SLOT" caption="土壤" @activate="half=>emit('buffer',node.id,SOIL_SLOT,half)"/>
+  <MachineProgress label="生长进度" :elapsed="r.elapsedMc" :total="crop?.growthMc??0" :status="plantingStatus"/>
   <div class="buffer-row buffer-output harvest-buffer">
    <span class="buffer-caption">输出缓冲</span><span v-if="!outputs.length" class="muted">空</span>
    <button v-for="st in outputs" :key="st.item" class="harvest-item item-line" title="左键取出（最多 64），右键取一半" @click.stop="emit('collect',node.id,st.item,st.count,false)" @contextmenu.prevent.stop="emit('collect',node.id,st.item,st.count,true)"><ItemIcon :id="st.item" :count="st.count" :plain="plain"/></button>

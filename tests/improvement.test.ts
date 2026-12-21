@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import recipeConfig from '../src/content/config/recipes.json' with {type:'json'}
 import questConfig from '../src/content/config/quests.json' with {type:'json'}
 import colors from '../src/content/config/device-colors.json' with {type:'json'}
-import {catalog} from '../src/content/compile.ts'
+import {deployedCatalog as catalog} from './factory-fixture.ts'
 import {device,item,label,recipe} from '../src/content/catalog.ts'
 import {FactoryEngine,newWorld,machine,normalizeRuntime} from '../src/core/engine.ts'
 import {validatePayload} from '../src/core/invariants.ts'
@@ -75,7 +75,7 @@ test('furnace records original fuel duration and remaining fuel, saves safely',(
 })
 test('tap transforms one selected stack item per action; hopper collect all output',()=>{
  const w=newWorld(catalog,3)
- w.bag.counts[item('dust')]=4;w.bag.counts[item('bucket')]=2
+ w.progress.eras.push('era:bronze');w.bag.counts[item('dust')]=4;w.bag.counts[item('bucket')]=2
  const h=machine(catalog,'n:7',device('hopper_planter'));w.nodes[h.id]=h;w.next.node=8
  h.slots['out.0']={item:item('log'),count:2};h.slots['out.1']={item:item('leaf'),count:3}
  const e=new FactoryEngine(catalog,w)
@@ -101,7 +101,7 @@ test('item variants reuse original silhouettes with material-specific color',()=
  assert.equal(appearance(item('iron')).shape,'ingot')
  assert.equal(appearance(item('tin')).shape,'ingot')
  assert.notEqual(appearance(item('copper')).color,appearance(item('iron')).color)
- assert.equal(appearance(item('stone_hammer')).shape,'hammer')
+ assert.equal(appearance(item('bronze_hammer')).shape,'hammer')
  assert.equal(appearance(item('unknown')).shape,null)
 })
 

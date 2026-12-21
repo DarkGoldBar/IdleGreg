@@ -1,5 +1,5 @@
 // src/contracts/state.ts
-import type { ItemId, RecipeId, DeviceId, QuestId, EraId, CropId, ToolId, NodeId,
+import type { ItemId, RecipeId, DeviceId, QuestId, EraId, ToolId, NodeId,
   EdgeId, SlotId, Dict, Stack, Tool, Endpoint, Point, Viewport, Speed, ReadView } from './model'
 
 export interface Inventory { counts: Dict<ItemId,number>; tools: Dict<ToolId,Tool> }
@@ -9,7 +9,7 @@ export interface Batch {
 }
 export type Runtime =
   | { kind: 'cobble'; elapsedMc: number }
-  | { kind: 'planter' | 'hopperPlanter'; crop: CropId | null; soil: ItemId | null; elapsedMc: number;
+  | { kind: 'planter' | 'hopperPlanter'; elapsedMc: number;
       harvest: Stack[] | null }
   | { kind: 'furnace'; fuelMc: number; fuelTotalMc?: number; batch: Batch | null; carryMc: number }
   | { kind: 'randomOre'; nextOre?: ItemId }
@@ -25,7 +25,7 @@ export interface Rotation {
   lastSender: Dict<string,EdgeId>
 }
 export interface Progress {
-  done: QuestId[]; met: Dict<QuestId,number[]>; eras: EraId[]
+  done: QuestId[]; met: Dict<QuestId,number[]>; eras: EraId[]; claimed: QuestId[]
 }
 export interface World {
   tick: number; randomState: number; next: { node: number; edge: number; tool: number }

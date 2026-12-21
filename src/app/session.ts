@@ -6,11 +6,12 @@ import type {GameSession,Notice,SaveDocument,StoredRecord} from '../contracts/se
 import {FactoryEngine,newWorld,emptyChanges,normalizeRuntime} from '../core/engine.ts'
 import {readPayload} from './saveMigration.ts'
 import {queries} from '../core/queries.ts'
+import {advanceTracked,rewardPending} from '../core/quests.ts'
 import {advance,change,offline} from './clock.ts'
 import {openDb,Records} from '../platform/indexedDb.ts'
 const BAD=(code:Fault['code'],subject?:string):Result<never>=>({ok:false,error:{code,subject}})
 export const AUTO_SAVE_MS=60_000
-export function initial(c:Catalog,seed=1):Payload{return{world:newWorld(c,seed),clock:{speed:'normal',credits:0,fractionMs:0,offlineRemainderMs:0},ui:{positions:Object.fromEntries(c.start.nodes.map(n=>[n.id,{...n.position}])),viewport:{x:0,y:0,zoom:1},active:'tasks',sidebar:{open:true,width:320},panes:{},pins:[],tracked:[],prefs:{textOnly:true,motion:true}}}}
+export function initial(c:Catalog,seed=1):Payload{const world=newWorld(c,seed);return{world,clock:{speed:'normal',credits:0,fractionMs:0,offlineRemainderMs:0},ui:{positions:Object.fromEntries(c.start.nodes.map(n=>[n.id,{...n.position}])),viewport:{x:0,y:0,zoom:1},active:'tasks',sidebar:{open:true,width:320},panes:{},pins:[],tracked:advanceTracked(c,world,[]),prefs:{textOnly:true,motion:true}}}}
 /** Keep display preferences, but start a new factory, clock and workspace layout. */
 export function resetProgress(c:Catalog,previous:Workspace,seed:number):Payload{
  const p=initial(c,seed)
@@ -24,9 +25,9 @@ export class Session implements GameSession{
  private hidden=document.hidden;private cached!:Snapshot;private busy=false;private closed=false
  private resumeSpeed:Exclude<Speed,'fast'>='normal'
  private record:StoredRecord|null;readonly queries;private releaseLock:()=>void;private owner:string;private epoch:number
- constructor(private c:Catalog,p:Payload,private records:Records,record:StoredRecord|null,owner:string,epoch:number,release:()=>void,readonlyMode:boolean){
-  this.engine=new FactoryEngine(c,p.world);this.ui=p.ui;this.clock=p.clock;this.record=record;this.owner=owner;this.epoch=epoch;this.releaseLock=release;if(readonlyMode)this.status='readonly'
-  this.queries=queries(c,()=>this.engine.world(),()=>this.ui.pins,()=>this.ui.tracked);this.updateCache()
+ constructor(private c:Catalog,p:Payload,private records:Records,record:StoredRecord|null,owner:string,epoch:number,release:()=>void,readonlyMode:boolean,readonly creative=false,private legacy:SaveDocument|null=null){
+  this.engine=new FactoryEngine(c,p.world,creative);this.ui=p.ui;this.clock=p.clock;this.record=record;this.owner=owner;this.epoch=epoch;this.releaseLock=release;if(readonlyMode)this.status='readonly'
+  this.queries=queries(c,()=>this.engine.world(),()=>this.ui.pins,()=>this.ui.tracked,creative);this.updateCache()
   this.timer=window.setInterval(()=>this.wake(),60);if(!readonlyMode)this.saveTimer=window.setInterval(()=>void this.save(),AUTO_SAVE_MS)
   document.addEventListener('visibilitychange',this.visibility);window.addEventListener('pagehide',this.leaving)
  }
@@ -56,12 +57,16 @@ export class Session implements GameSession{
    case 'sidebar':u.active=cmd.active;u.sidebar={open:cmd.open,width:Math.max(240,Math.min(600,cmd.width))};break
    case 'pane':u.panes[cmd.key]=cmd.state;break
    case 'pin':u.pins=u.pins.filter(i=>i!==cmd.item);if(cmd.enabled)u.pins.push(cmd.item);break
-   case 'track':u.tracked=u.tracked.filter(i=>i!==cmd.quest);if(cmd.enabled&&this.c.quests[cmd.quest]?.line==='side')u.tracked.push(cmd.quest);break
+   case 'track':if(!this.c.quests[cmd.quest])return BAD('NOT_FOUND',cmd.quest);if(cmd.enabled&&this.engine.world().progress.done.includes(cmd.quest)&&!rewardPending(this.engine.world(),this.c,cmd.quest))return BAD('NOT_READY',cmd.quest);if(cmd.enabled){if(!u.tracked.includes(cmd.quest))u.tracked.push(cmd.quest)}else u.tracked=u.tracked.filter(i=>i!==cmd.quest);break
    case 'preferences':u.prefs=cmd.prefs;break
    default:{
-    const r=this.engine.execute(cmd as GameCommand);if(!r.ok)return r
+    const before=this.engine.world(),r=this.engine.execute(cmd as GameCommand);if(!r.ok)return r
+    if(r.value.events.some(e=>e.type==='questDone'||e.type==='questRewardClaimed')){
+     const tracked=advanceTracked(this.c,this.engine.world(),u.tracked,before)
+     if(JSON.stringify(tracked)!==JSON.stringify(u.tracked)){u.tracked=tracked;r.value.changed.layout=true}
+    }
     if(cmd.type==='place'){const e=r.value.events.find(e=>e.type==='placed');if(e?.type==='placed'){u.positions[e.node]={...cmd.at};r.value.changed.layout=true}}
-    if(cmd.type==='dismantle'){delete u.positions[cmd.node];r.value.changed.layout=true}
+    if(cmd.type==='dismantle'){delete u.positions[cmd.node];delete u.panes['node:'+cmd.node];r.value.changed.layout=true}
     this.ui=u;return{ok:true,value:this.commit(r.value.changed,r.value.events)}
    }
   }
@@ -75,12 +80,14 @@ export class Session implements GameSession{
   this.pending=job;try{return await job}finally{this.pending=null}
  }
  exportJson():Result<string>{return {ok:true,value:JSON.stringify(this.document(),null,2)}}
+ get hasLegacySave(){return this.legacy!==null}
+ exportLegacyJson():Result<string>{return this.legacy?{ok:true,value:JSON.stringify(this.legacy,null,2)}:BAD('NOT_FOUND')}
  async importJson(text:string):Promise<Result<Commit>>{
   if(this.status==='readonly')return BAD('READ_ONLY');if(this.busy||this.closed)return BAD('BUSY')
   let doc:SaveDocument;try{doc=JSON.parse(text)}catch{return BAD('INVALID_SAVE')}
   if(!doc||doc.format!=='IdleGreg'||doc.schema!==1||doc.contentVersion!==this.c.version)return BAD('UNSUPPORTED_VERSION')
   const p=readPayload(doc,this.c);if(!p)return BAD('INVALID_SAVE')
-  this.busy=true;try{if(this.pending)await this.pending;normalizeRuntime(p.world,this.c);if(p.clock.speed==='fast')p.clock.speed='normal';const next=this.document(p);this.record=await this.records.write(this.owner,this.epoch,this.record?.generation??0,next,Math.max(this.record?.settledAtMs??0,next.savedAtMs));this.engine=new FactoryEngine(this.c,p.world);this.ui=p.ui;this.clock=p.clock;this.last=performance.now();const ch=emptyChanges();ch.reset=true;return{ok:true,value:this.commit(ch,[{type:'restored'}])}}catch{return BAD('STORAGE_FAILED')}finally{this.busy=false}
+  this.busy=true;try{if(this.pending)await this.pending;normalizeRuntime(p.world,this.c);if(p.clock.speed==='fast')p.clock.speed='normal';const next=this.document(p);this.record=await this.records.write(this.owner,this.epoch,this.record?.generation??0,next,Math.max(this.record?.settledAtMs??0,next.savedAtMs));this.engine=new FactoryEngine(this.c,p.world,this.creative);this.ui=p.ui;this.clock=p.clock;this.last=performance.now();const ch=emptyChanges();ch.reset=true;return{ok:true,value:this.commit(ch,[{type:'restored'}])}}catch{return BAD('STORAGE_FAILED')}finally{this.busy=false}
  }
  async hardReset():Promise<Result<Commit>>{
   if(this.status==='readonly')return BAD('READ_ONLY');if(this.closed)return BAD('CLOSED');if(this.busy)return BAD('BUSY')
@@ -90,7 +97,7 @@ export class Session implements GameSession{
    const p=resetProgress(this.c,this.ui,crypto.getRandomValues(new Uint32Array(1))[0]||1),doc=this.document(p)
    // Persist the fresh world and clear its previous backup in the same transaction.
    this.record=await this.records.write(this.owner,this.epoch,this.record?.generation??0,doc,doc.savedAtMs,'clear')
-   this.engine=new FactoryEngine(this.c,p.world);this.ui=p.ui;this.clock=p.clock;this.last=performance.now()
+   this.engine=new FactoryEngine(this.c,p.world,this.creative);this.ui=p.ui;this.clock=p.clock;this.last=performance.now()
    const ch=emptyChanges();ch.reset=true;return{ok:true,value:this.commit(ch,[{type:'hardReset'}])}
   }catch(e){
    const conflict=String(e).includes('SAVE_CONFLICT')
@@ -101,16 +108,18 @@ export class Session implements GameSession{
  async restoreBackup(){if(!this.record?.backup)return BAD('NOT_FOUND');return this.importJson(JSON.stringify(this.record.backup))}
  async close():Promise<Result<void>>{if(this.closed)return{ok:true,value:undefined};if(this.status!=='readonly'){const s=await this.save();if(!s.ok)return s}this.closed=true;clearInterval(this.timer);clearInterval(this.saveTimer);document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('pagehide',this.leaving);this.releaseLock();this.status='closed';this.emit({kind:'status'});return{ok:true,value:undefined}}
 }
-export async function openSession(c:Catalog):Promise<Session>{
- const records=new Records(await openDb());let release=()=>{},writable=false
+export async function openSession(c:Catalog,creative=false):Promise<Session>{
+ // M1.2.1 changes the startup inventory and quest IDs. Keep the original slot
+ // intact and use a versioned slot, rather than attempting a lossy migration.
+ const db=await openDb(),records=new Records(db,'main:'+c.version);let release=()=>{},writable=false
  const owner=crypto.randomUUID(),seed=crypto.getRandomValues(new Uint32Array(1))[0]||1
- if(navigator.locks){await new Promise<void>((resolve,reject)=>{void navigator.locks.request('idlegreg:writer:main',{mode:'exclusive',ifAvailable:true},async lock=>{if(!lock){resolve();return}writable=true;await new Promise<void>(unlock=>{release=unlock;resolve()})}).catch(reject)})}
+ if(navigator.locks){await new Promise<void>((resolve,reject)=>{void navigator.locks.request('idlegreg:writer:'+records.slot,{mode:'exclusive',ifAvailable:true},async lock=>{if(!lock){resolve();return}writable=true;await new Promise<void>(unlock=>{release=unlock;resolve()})}).catch(reject)})}
  else throw Error('当前浏览器未提供 Web Locks；请使用现代 Chrome/Edge 或 localhost。')
- try{let record=await records.read();let p:Payload,epoch=0;const now=Date.now()
+ try{const legacy=(await new Records(db).read())?.current??null;let record=await records.read();let p:Payload,epoch=0;const now=Date.now()
  if(record){const restored=readPayload(record.current,c)??readPayload(record.backup,c);if(!restored)throw Error('存档无效且没有可恢复的备份');p=restored;if(writable)p.clock=offline(p.clock,now-record.settledAtMs)}
  else p=initial(c,seed)
  normalizeRuntime(p.world,c);
  if(writable){epoch=await records.claim(owner);const doc:SaveDocument={format:'IdleGreg',schema:1,contentVersion:c.version,savedAtMs:now,data:p};record=await records.write(owner,epoch,record?.generation??0,doc,Math.max(record?.settledAtMs??0,now),'keep')}
- return new Session(c,p,records,record,owner,epoch,release,!writable)
+ return new Session(c,p,records,record,owner,epoch,release,!writable,creative,legacy)
  }catch(e){release();throw e}
 }

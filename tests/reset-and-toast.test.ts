@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {Session,initial} from '../src/app/session.ts'
-import {catalog} from '../src/content/compile.ts'
+import {deployedCatalog as catalog} from './factory-fixture.ts'
 import {item,quest,device,recipe} from '../src/content/catalog.ts'
 import type {Command} from '../src/contracts/commands.ts'
 import {machine} from '../src/core/engine.ts'
@@ -14,7 +14,7 @@ import {advance} from '../src/app/clock.ts'
 function previousSave(){
  const p=initial(catalog,1)
  p.world.tick=1200;p.world.bag.counts[item('cobble')]=25
- p.world.progress.done.push(quest('hammer'));p.world.progress.met[quest('hammer')]=[0]
+ p.world.progress.done.push(quest('hello'));p.world.progress.met[quest('hello')]=[0]
  const m=machine(catalog,'n:7',device('furnace'))
  p.world.nodes[m.id]=m;p.world.next.node=8;p.ui.positions[m.id]={x:500,y:300}
  p.clock.credits=1000;p.ui.pins=[item('iron')];p.ui.tracked=[quest('clay')];p.ui.active='settings';p.ui.prefs={textOnly:false,motion:false};p.ui.sidebar.width=410
@@ -29,6 +29,24 @@ function browserStub(){
  return ()=>{if(originalWindow)Object.defineProperty(globalThis,'window',originalWindow);else Reflect.deleteProperty(globalThis,'window');if(originalDocument)Object.defineProperty(globalThis,'document',originalDocument);else Reflect.deleteProperty(globalThis,'document')}
 }
 
+test('session keeps a completed task pinned until reward claim succeeds',()=>{
+ const restore=browserStub()
+ try{
+  const p=initial(catalog);p.clock.speed='paused'
+  const session=new Session(catalog,p,{} as Records,null,'owner',1,()=>{},false)
+  assert.deepEqual(session.snapshot().ui.tracked,[quest('hello')])
+  assert.ok(session.dispatch({command:{type:'collect',node:'n:3'}}).ok)
+  assert.ok(session.queries.quests().find(q=>q.id===quest('hello'))?.rewardPending)
+  assert.deepEqual(session.snapshot().ui.tracked,[quest('hello')])
+  assert.ok(session.dispatch({command:{type:'track',quest:quest('hello'),enabled:false}}).ok)
+  assert.ok(session.dispatch({command:{type:'track',quest:quest('hello'),enabled:true}}).ok)
+  const result=session.dispatch({command:{type:'claimQuest',quest:quest('hello')}})
+  assert.ok(result.ok);assert.equal(result.value.changed.layout,true)
+  assert.deepEqual(session.snapshot().ui.tracked,[quest('cobble')])
+  assert.equal(session.dispatch({command:{type:'track',quest:quest('hello'),enabled:true}}).ok,false)
+ }finally{restore()}
+})
+
 test('paused simulation allows manual inventory, crafting and factory construction without advancing time',t=>{
  const restore=browserStub()
  let now=performance.now();t.mock.method(performance,'now',()=>now)
@@ -40,8 +58,8 @@ test('paused simulation allows manual inventory, crafting and factory constructi
   const session=new Session(catalog,p,{} as Records,null,'owner',1,()=>{},false)
   const run=(command:Command)=>{const r=session.dispatch({command});assert.ok(r.ok,JSON.stringify({command,r}));return r.value}
   run({type:'collect',node:'n:1',item:item('cobble'),count:12})
-  run({type:'craft',recipe:recipe('planks')});run({type:'craft',recipe:recipe('sticks')});run({type:'craft',recipe:recipe('stone_hammer')})
-  assert.ok(session.snapshot().world.progress.done.includes(quest('hammer')))
+  run({type:'collect',node:'n:3'});run({type:'craft',recipe:recipe('planks')});run({type:'craft',recipe:recipe('sticks')})
+  assert.ok(session.snapshot().world.progress.done.includes(quest('hello')))
   run({type:'convert',node:'n:1',recipe:recipe('water')})
   assert.equal(session.snapshot().world.bag.counts[item('water_bucket')],1)
   run({type:'place',item:item('furnace'),at:{x:0,y:0}})
@@ -58,6 +76,37 @@ test('paused simulation allows manual inventory, crafting and factory constructi
   run({type:'dismantle',node:'n:6'})
   assert.equal(session.snapshot().world.nodes['n:6'],undefined);assert.equal(Object.keys(session.snapshot().world.edges).length,0)
   assert.equal(session.snapshot().world.bag.counts[item('tin_pipe')],1)
+ }finally{restore()}
+})
+test('creative mode survives import and hard reset without persisting the mode itself',async()=>{
+ const restore=browserStub()
+ try{
+  const p=initial(catalog);p.clock.speed='paused'
+  let generation=0
+  const fake={async write(_owner:string,_epoch:number,previous:number,current:SaveDocument,settledAtMs:number){
+   assert.equal(previous,generation)
+   return {slot:'main',generation:++generation,current:structuredClone(current),settledAtMs,backup:null}
+  }} as unknown as Records
+  const session=new Session(catalog,p,fake,null,'owner',1,()=>{},false,true)
+  const command={type:'craft',recipe:recipe('gravel')} as const
+  assert.ok(session.queries.previewCraft(command.recipe).ok)
+  assert.ok(session.dispatch({command}).ok)
+  const saved=session.exportJson();assert.ok(saved.ok)
+  const doc=JSON.parse(saved.value) as SaveDocument
+  assert.equal(doc.data.world.bag.counts[item('gravel')],1)
+  assert.equal('creative' in doc,false);assert.equal('creative' in doc.data,false)
+  assert.ok((await session.importJson(saved.value)).ok)
+  assert.ok(session.dispatch({command}).ok)
+  assert.equal(session.snapshot().world.bag.counts[item('gravel')],2)
+  assert.ok((await session.hardReset()).ok)
+  assert.ok(session.queries.previewCraft(command.recipe).ok)
+  assert.ok(session.dispatch({command}).ok)
+  assert.equal(session.snapshot().world.bag.counts[item('gravel')],1)
+  const ordinary=new Session(catalog,doc.data,fake,null,'owner',1,()=>{},false)
+  assert.equal(ordinary.creative,false)
+  assert.equal(ordinary.queries.previewCraft(command.recipe).ok,false)
+  assert.equal(ordinary.dispatch({command}).ok,false)
+  assert.equal(ordinary.snapshot().world.bag.counts[item('gravel')],1)
  }finally{restore()}
 })
 test('hard reset atomically replaces the factory and clears the previous backup; keeps display preferences',async()=>{
@@ -79,7 +128,7 @@ test('hard reset atomically replaces the factory and clears the previous backup;
   assert.equal(s.world.tick,0);assert.deepEqual(s.world.bag,{counts:{},tools:{}})
   assert.deepEqual(s.world.progress.done,[]);assert.deepEqual(s.world.progress.eras,[catalog.start.era]);assert.deepEqual(s.world.edges,{})
   assert.equal(Object.keys(s.world.nodes).length,catalog.start.nodes.length);assert.equal(s.clock.credits,0)
-  assert.deepEqual(s.ui.pins,[]);assert.deepEqual(s.ui.tracked,[]);assert.equal(s.ui.active,'tasks')
+  assert.deepEqual(s.ui.pins,[]);assert.deepEqual(s.ui.tracked,[quest('hello')]);assert.equal(s.ui.active,'tasks')
   assert.deepEqual(s.ui.prefs,p.ui.prefs);assert.equal(s.ui.sidebar.width,410)
   assert.equal(record.backup,null);assert.deepEqual(policies,['clear']);assert.ok(validatePayload(record.current.data,catalog))
   assert.deepEqual(record.current.data.world,s.world)
@@ -103,6 +152,23 @@ test('failed or read-only reset leaves the previous progress intact',async()=>{
   assert.equal(readonlySession.snapshot().world.tick,1200)
  }finally{restore()}
 })
+
+test('legacy save is available for export but is not imported into the new quest version',async()=>{
+ const restore=browserStub()
+ try{
+  const {doc:old}=previousSave();old.contentVersion='m1'
+  const fake={async write(_owner:string,_epoch:number,previous:number,current:SaveDocument,settledAtMs:number){
+   return {slot:'main:'+catalog.version,generation:previous+1,current:structuredClone(current),settledAtMs,backup:null}
+  }} as unknown as Records
+  const session=new Session(catalog,initial(catalog),fake,null,'owner',1,()=>{},false,false,old)
+  assert.equal(session.hasLegacySave,true)
+  const archived=session.exportLegacyJson();assert.ok(archived.ok);assert.deepEqual(JSON.parse(archived.value),old)
+  const r=await session.importJson(archived.value)
+  assert.equal(r.ok,false);if(!r.ok)assert.equal(r.error.code,'UNSUPPORTED_VERSION')
+  assert.ok((await session.hardReset()).ok)
+  assert.deepEqual(session.exportLegacyJson(),archived)
+ }finally{restore()}
+})
 test('hard reset waits for an in-flight save before clearing its backup',async()=>{
  const restore=browserStub()
  try{
@@ -124,14 +190,14 @@ test('hard reset waits for an in-flight save before clearing its backup',async()
   assert.deepEqual(policies,['rotate','clear']);assert.equal(record.backup,null);assert.equal(record.current.data.world.tick,0)
  }finally{restore()}
 })
-test('quest notices independently expire after two seconds with newest first',t=>{
+test('quest notices independently expire after five seconds with newest first',t=>{
  t.mock.timers.enable({apis:['setTimeout']})
  const q=useToastQueue()
  q.push('第一任务 任务完成','quest')
  t.mock.timers.tick(1000)
  q.push('第二任务 任务完成','quest')
  assert.deepEqual(q.entries.value.map(x=>x.text),['第二任务 任务完成','第一任务 任务完成'])
- t.mock.timers.tick(999);assert.equal(q.entries.value.length,2)
+ t.mock.timers.tick(3999);assert.equal(q.entries.value.length,2)
  t.mock.timers.tick(1);assert.deepEqual(q.entries.value.map(x=>x.text),['第二任务 任务完成'])
  t.mock.timers.tick(1000);assert.equal(q.entries.value.length,0)
  q.push('任务完成','quest');q.clear();t.mock.timers.tick(5000);assert.equal(q.entries.value.length,0)
@@ -166,13 +232,14 @@ test('automatic save runs every 60 seconds and announces only completed writes',
  }finally{restore()}
 })
 
-test('save and task notifications share one two-second newest-first queue',t=>{
+test('save and task notifications share one newest-first queue with distinct lifetimes',t=>{
  t.mock.timers.enable({apis:['setTimeout']})
  const q=useToastQueue()
  q.push('任务完成','quest');t.mock.timers.tick(750);q.push('存档已保存')
  assert.deepEqual(q.entries.value.map(e=>e.text),['存档已保存','任务完成'])
- t.mock.timers.tick(1250);assert.deepEqual(q.entries.value.map(e=>e.text),['存档已保存'])
- t.mock.timers.tick(750);assert.deepEqual(q.entries.value,[])
+ t.mock.timers.tick(1999);assert.deepEqual(q.entries.value.map(e=>e.text),['存档已保存','任务完成'])
+ t.mock.timers.tick(1);assert.deepEqual(q.entries.value.map(e=>e.text),['任务完成'])
+ t.mock.timers.tick(2250);assert.deepEqual(q.entries.value,[])
 })
 
 test('fast credits exhausted from pause stop the clock without extra normal ticks',()=>{

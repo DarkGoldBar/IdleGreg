@@ -5,7 +5,8 @@ import type {CraftPlan} from '../contracts/queries.ts'
 import type {ItemId,ToolId,Need,ReadView} from '../contracts/model.ts'
 import {matches} from '../content/compile.ts'
 import {fail,take,add,wear} from './inventory.ts'
-export function planCraft(w:World,c:Catalog,r:ReadView<RecipeDef>,choices?:Choices):CraftPlan{
+export function planCraft(w:World,c:Catalog,r:ReadView<RecipeDef>,choices?:Choices,creative=false):CraftPlan{
+ if(creative&&r.kind==='hand')return {take:[],wear:[],give:r.outputs.map(s=>({...s}))}
  if(!w.progress.eras.includes(r.era))fail('LOCKED',r.id)
  if(r.kind!=='hand'&&r.kind!=='tap')fail('WRONG_ACTION',r.id)
  const left={...w.bag.counts},taken:Record<string,number>={},assigned:Record<string,number>={}

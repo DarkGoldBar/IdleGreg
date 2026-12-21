@@ -40,8 +40,9 @@ export type RecipeDef = Process & {
   id: RecipeId; era: EraId; inputs: Need[]; outputs: Stack[]; source: Source
 }
 export interface QuestDef {
-  id: QuestId; titleKey: string; textKey: string; chapter: string
-  line: 'main' | 'side'; after: QuestId[]; needs: Need[]; unlock?: EraId
+  id: QuestId; titleKey: string; textKey: string; chapter: EraId
+  line: 'main' | 'side'; branch?: string[]; after: QuestId[]; needs: Need[]
+  rewards: Stack[]; unlock?: EraId
 }
 export interface EraDef { id: EraId; rank: number; marker?: ItemId }
 export interface StartNode {

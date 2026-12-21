@@ -13,7 +13,7 @@ export function useToastQueue(){
   if(timer!==undefined)clearTimeout(timer)
   timers.delete(id);entries.value=entries.value.filter(entry=>entry.id!==id)
  }
- function push(text:string,kind:ToastKind='message',duration=2000){
+ function push(text:string,kind:ToastKind='message',duration=kind==='quest'?5000:2000){
   const id=++sequence
   entries.value=[{id,text,kind},...entries.value]
   timers.set(id,setTimeout(()=>remove(id),duration))

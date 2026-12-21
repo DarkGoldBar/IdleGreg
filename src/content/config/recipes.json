@@ -114,13 +114,13 @@
     }
   },
   {
-    "id": "recipe:stone_hammer",
-    "era": "era:primitive",
+    "id": "recipe:bronze_hammer",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
         "match": {
-          "item": "item:cobble"
+          "item": "item:bronze"
         },
         "count": 6
       },
@@ -133,7 +133,7 @@
     ],
     "outputs": [
       {
-        "item": "item:stone_hammer",
+        "item": "item:bronze_hammer",
         "count": 1
       }
     ],
@@ -146,7 +146,7 @@
   },
   {
     "id": "recipe:gravel",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -165,7 +165,7 @@
     "tools": [
       {
         "match": {
-          "item": "item:stone_hammer"
+          "tag": "tag:crushing_hammers"
         },
         "wear": 1
       }
@@ -178,7 +178,7 @@
   },
   {
     "id": "recipe:sand",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -197,7 +197,7 @@
     "tools": [
       {
         "match": {
-          "item": "item:stone_hammer"
+          "tag": "tag:crushing_hammers"
         },
         "wear": 1
       }
@@ -210,7 +210,7 @@
   },
   {
     "id": "recipe:dust",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -229,7 +229,7 @@
     "tools": [
       {
         "match": {
-          "item": "item:stone_hammer"
+          "tag": "tag:crushing_hammers"
         },
         "wear": 1
       }
@@ -323,7 +323,7 @@
   },
   {
     "id": "recipe:flint",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -355,7 +355,7 @@
   },
   {
     "id": "recipe:clay_ball",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -380,7 +380,7 @@
   },
   {
     "id": "recipe:chest",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -625,7 +625,7 @@
   },
   {
     "id": "recipe:planter",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -650,7 +650,7 @@
   },
   {
     "id": "recipe:hopper",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -681,7 +681,7 @@
   },
   {
     "id": "recipe:hopper_planter",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -1041,7 +1041,7 @@
   },
   {
     "id": "recipe:smelt_brick",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "furnace",
     "device": "device:furnace",
     "durationMc": 200,
@@ -1067,7 +1067,7 @@
   },
   {
     "id": "recipe:clay",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "tap",
     "device": "device:cobble_gen",
     "surface": "water",
@@ -1141,6 +1141,37 @@
       "origin": "idlegreg",
       "ref": "docs/IdleGreg-Plan-v1.0.md",
       "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:sample_ore",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:cobble"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "tag": "tag:planks"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "count": 1,
+        "item": "item:sample_ore"
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.2-Patch.md",
+      "reason": "M1.2.1"
     }
   }
 ]

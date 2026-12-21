@@ -10,6 +10,8 @@ export interface Choices {
 export interface Link { from: Endpoint; to: Endpoint; material: ItemId }
 export type GameCommand =
   | { type: 'craft'; recipe: RecipeId; choices?: Choices }
+  | { type: 'completeQuest'; quest: QuestId }
+  | { type: 'claimQuest'; quest: QuestId }
   | { type: 'collect'; node: NodeId; item?: never; count?: never }
   | { type: 'collect'; node: NodeId; item: ItemId; count: number }
   | { type: 'convert'; node: NodeId; recipe: RecipeId; choices?: Choices }
@@ -49,6 +51,7 @@ export type Result<T> = { ok: true; value: T } | { ok: false; error: Fault }
 export type GameEvent =
   | { type: 'bagAdded'; cargo: Cargo }
   | { type: 'questDone'; quest: QuestId }
+  | { type: 'questRewardClaimed'; quest: QuestId }
   | { type: 'eraOpened'; era: EraId }
   | { type: 'placed'; node: NodeId }
   | { type: 'connected'; edge: EdgeId }

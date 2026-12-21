@@ -38,7 +38,7 @@ export function collectMachine(w:World,c:Catalog,m:Machine,cmd:Extract<GameComma
   return
  }
  if(r.kind==='hopperPlanter'){
-  const stocks=Object.entries(m.slots).filter(([,s])=>!!s) as [string,Stack][]
+  const stocks=c.devices[m.device]!.slots.filter(s=>s.role==='output'&&m.slots[s.id]).map(s=>[s.id,m.slots[s.id]!] as [string,Stack])
   let left=wanted(stocks.map(([,s])=>s))
   for(const [id,s] of stocks){
    if(target&&s.item!==target)continue

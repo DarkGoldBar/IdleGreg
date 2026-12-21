@@ -3,10 +3,11 @@ import type {Catalog} from '../contracts/content.ts'
 import {matches} from '../content/compile.ts'
 import {harvest} from './random.ts'
 import {putBatch,remove} from './slots.ts'
+import {plantedCrop} from './planter.ts'
 export function produce(w:World,c:Catalog,m:Machine){
  const d=c.devices[m.device]!,r=m.runtime
  if(r.kind==='cobble'){const g=d.generator!;if((m.slots['out.0']?.count??0)>=64)return;r.elapsedMc+=4;while(r.elapsedMc>=g.everyMc){if(!putBatch(c,m,'out',[g.output]))break;r.elapsedMc-=g.everyMc}return}
- if(r.kind==='planter'||r.kind==='hopperPlanter'){if(!r.crop)return;const crop=c.crops[r.crop]!;if(r.harvest===null){r.elapsedMc+=4;if(r.elapsedMc>=crop.growthMc)r.harvest=harvest(w,c,r.crop)}if(r.kind==='hopperPlanter'&&r.harvest&&putBatch(c,m,'out',r.harvest)){r.harvest=null;r.elapsedMc=0}return}
+ if(r.kind==='planter'||r.kind==='hopperPlanter'){const crop=plantedCrop(c,m);if(crop&&r.harvest===null){r.elapsedMc=Math.min(crop.growthMc,r.elapsedMc+4);if(r.elapsedMc>=crop.growthMc)r.harvest=harvest(w,c,crop.id)}if(r.kind==='hopperPlanter'&&r.harvest&&putBatch(c,m,'out',r.harvest)){r.harvest=null;r.elapsedMc=0}return}
  if(r.kind!=='furnace')return
  let budget=4
  while(budget>0){

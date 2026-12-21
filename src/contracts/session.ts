@@ -42,12 +42,15 @@ export type Notice =
   | { kind: 'saved'; generation: number }
   | { kind: 'status'; fault?: Fault }
 export interface GameSession {
+  readonly creative: boolean
+  readonly hasLegacySave: boolean
   readonly queries: Queries
   snapshot(): Snapshot
   dispatch(request: Request): Result<Commit>
   subscribe(listener: (state: Snapshot, notice: Notice) => void): () => void
   save(): Promise<Result<number>>
   exportJson(): Result<string>
+  exportLegacyJson(): Result<string>
   importJson(text: string): Promise<Result<Commit>>
   restoreBackup(): Promise<Result<Commit>>
   hardReset(): Promise<Result<Commit>>

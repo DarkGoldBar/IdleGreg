@@ -1,4 +1,4 @@
-# IdleGreg v1.0 改进意见
+# IdleGreg v1.1 改进意见
 
 ## 全局修改
 

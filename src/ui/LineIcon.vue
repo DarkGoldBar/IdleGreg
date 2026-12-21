@@ -26,4 +26,12 @@ defineProps<{name:string}>()
  <g v-else-if="name==='play'" fill="currentColor" stroke="none"><path d="M7 4.5 19 12 7 19.5Z"/></g>
  <g v-else-if="name==='pause'" fill="currentColor" stroke="none"><rect x="6" y="5" width="4" height="14" rx="0.7"/><rect x="14" y="5" width="4" height="14" rx="0.7"/></g>
  <g v-else-if="name==='fast-forward'" fill="currentColor" stroke="none"><path d="M3 5 13 12 3 19Z M13 5 23 12 13 19Z"/></g>
+ <path v-else-if="name==='chevron-right'" d="m9 5 7 7-7 7" stroke-width="2"/>
+ <path v-else-if="name==='chevron-down'" d="m5 9 7 7 7-7" stroke-width="2"/>
+ <path v-else-if="name==='minus'" d="M6 12h12" stroke-width="2"/>
+ <path v-else-if="name==='close'" d="m6 6 12 12M18 6 6 18" stroke-width="2"/>
+ <path v-else-if="name==='check'" d="m5 12 4.5 4.5L19 7" stroke-width="2"/>
+ <circle v-else-if="name==='circle'" cx="12" cy="12" r="6"/>
+ <g v-else-if="name==='lock'"><rect x="6.5" y="10.5" width="11" height="9" rx="1.5"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></g>
+ <g v-else-if="name==='pin'||name==='pin-filled'"><path d="M8 3h8l-1 3v5l3 3v2H6v-2l3-3V6Z" :fill="name==='pin-filled'?'currentColor':'none'"/><path d="M12 16v5"/></g>
 </svg></template>
