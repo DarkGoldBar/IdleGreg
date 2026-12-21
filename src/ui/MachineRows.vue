@@ -1,0 +1,54 @@
+<script setup lang="ts">
+import {computed} from 'vue'
+import type {ReadView,ItemId,NodeId,Stack} from '../contracts/model.ts'
+import type {Machine} from '../contracts/state.ts'
+import type {TapSurface} from '../contracts/content.ts'
+import {catalog,matches} from '../content/compile.ts'
+import {item} from '../content/catalog.ts'
+import type {Hand} from './hand.ts'
+import ItemIcon from './ItemIcon.vue'
+import BufferRow from './BufferRow.vue'
+import MachineProgress from './MachineProgress.vue'
+const p=defineProps<{node:ReadView<Machine>;plain:boolean;hand:Hand|null}>()
+const emit=defineEmits<{buffer:[NodeId,string,boolean];collect:[NodeId,ItemId,number,boolean];tap:[NodeId,TapSurface];plant:[NodeId]}>()
+const r=computed(()=>p.node.runtime)
+const def=computed(()=>catalog.devices[p.node.device]!)
+const isPlanter=computed(()=>r.value.kind==='planter'||r.value.kind==='hopperPlanter')
+const planted=computed(()=>isPlanter.value&&'crop' in r.value&&!!r.value.crop)
+const crop=computed(()=>('crop' in r.value&&r.value.crop)?catalog.crops[r.value.crop]:null)
+const harvest=computed<readonly ReadView<Stack>[]>(()=>r.value.kind==='planter'?r.value.harvest??[]:r.value.kind==='hopperPlanter'?Object.values(p.node.slots).filter((x):x is ReadView<Stack>=>!!x):[])
+const outputs=computed(()=>{const totals=new Map<ItemId,number>();for(const st of harvest.value)totals.set(st.item,(totals.get(st.item)??0)+st.count);return [...totals].map(([item,count])=>({item,count}))})
+const totalMc=computed(()=>{if(r.value.kind!=='furnace'||!r.value.batch)return 0;const rec=catalog.recipes[r.value.batch.recipe];return rec?.kind==='furnace'?rec.durationMc:0})
+const sample=computed(()=>p.node.slots['sample.0'])
+function handTap(surface:TapSurface){const h=p.hand;return !!h&&(catalog.byDevice[p.node.device]??[]).some(id=>{const rec=catalog.recipes[id];return rec?.kind==='tap'&&rec.surface===surface&&h.count>=rec.inputs[0].count&&matches(rec.inputs[0].match,h.item,catalog)})}
+</script>
+<template><div class="machine-rows">
+ <template v-if="r.kind==='cobble'">
+  <button class="tap-surface lavaTap" :class="{compatible:handTap('lava')}" aria-label="熔岩" title="手持空桶点击取得熔岩桶" @click.stop="emit('tap',node.id,'lava')" @contextmenu.prevent.stop="emit('tap',node.id,'lava')">熔岩</button>
+  <BufferRow :node="node" :plain="plain" slot="out.0" :expected="item('cobble')" @activate="half=>emit('buffer',node.id,'out.0',half)"/>
+  <button class="tap-surface waterTap" :class="{compatible:handTap('water')}" aria-label="水" title="手持尘土或空桶点击一次" @click.stop="emit('tap',node.id,'water')" @contextmenu.prevent.stop="emit('tap',node.id,'water')">水</button>
+ </template>
+ <template v-else-if="r.kind==='planter'||r.kind==='hopperPlanter'">
+  <MachineProgress label="生长进度" :elapsed="r.elapsedMc" :total="crop?.growthMc??0" :status="!planted?'未种植':r.harvest?'已成熟 / 待出料':undefined"/>
+  <button v-if="!planted" class="buffer-row" @click.stop="emit('plant',node.id)" title="使用背包中的一株树苗和一份泥土">种植橡胶树（树苗 + 泥土）</button>
+  <div class="buffer-row buffer-output harvest-buffer">
+   <span class="buffer-caption">输出缓冲</span><span v-if="!outputs.length" class="muted">空</span>
+   <button v-for="st in outputs" :key="st.item" class="harvest-item item-line" title="左键取出（最多 64），右键取一半" @click.stop="emit('collect',node.id,st.item,st.count,false)" @contextmenu.prevent.stop="emit('collect',node.id,st.item,st.count,true)"><ItemIcon :id="st.item" :count="st.count" :plain="plain"/></button>
+  </div>
+ </template>
+ <template v-else-if="r.kind==='randomOre'"><button class="buffer-row buffer-output" @click.stop="r.nextOre&&emit('collect',node.id,r.nextOre,1,false)" @contextmenu.prevent.stop="r.nextOre&&emit('collect',node.id,r.nextOre,1,true)"><span class="buffer-caption">输出</span><span v-if="r.nextOre" class="buffer-material item-line"><ItemIcon :id="r.nextOre" :plain="plain"/></span><span class="buffer-count">1</span></button></template>
+ <template v-else-if="r.kind==='sampleOre'">
+  <BufferRow :node="node" :plain="plain" slot="sample.0" caption="样本（不消耗）" @activate="half=>emit('buffer',node.id,'sample.0',half)"/>
+  <button class="buffer-row buffer-output" @click.stop="sample&&emit('collect',node.id,sample.item,1,false)" @contextmenu.prevent.stop="sample&&emit('collect',node.id,sample.item,1,true)"><span class="buffer-caption">输出</span><span v-if="sample" class="buffer-material item-line"><ItemIcon :id="sample.item" :plain="plain"/></span><span v-else class="muted">未设样本</span><span class="buffer-count">{{sample?1:0}}</span></button>
+ </template>
+ <template v-else-if="r.kind==='furnace'">
+  <BufferRow :node="node" :plain="plain" slot="in.0" caption="进料" @activate="half=>emit('buffer',node.id,'in.0',half)"/>
+  <MachineProgress label="加工进度" :elapsed="totalMc-(r.batch?.remainingMc??0)" :total="totalMc" :status="r.batch?.phase==='blocked'?'出料堵塞':undefined"/>
+  <MachineProgress label="燃烧时间" :elapsed="r.fuelMc" :total="r.fuelTotalMc??r.fuelMc" reverse />
+  <BufferRow :node="node" :plain="plain" slot="fuel.0" caption="燃料" @activate="half=>emit('buffer',node.id,'fuel.0',half)"/>
+  <BufferRow :node="node" :plain="plain" slot="out.0" caption="出料" @activate="half=>emit('buffer',node.id,'out.0',half)"/>
+ </template>
+ <template v-else-if="r.kind==='chest'">
+  <BufferRow v-for="(s,i) in def.slots" :key="s.id" :node="node" :plain="plain" :slot="s.id" :caption="'存储 '+(i+1)" @activate="half=>emit('buffer',node.id,s.id,half)"/>
+ </template>
+</div></template>

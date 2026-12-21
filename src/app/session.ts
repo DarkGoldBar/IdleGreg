@@ -1,0 +1,116 @@
+import type {Catalog} from '../contracts/content.ts'
+import type {Payload,Snapshot,Workspace,World} from '../contracts/state.ts'
+import type {Speed} from '../contracts/model.ts'
+import type {Request,Result,Commit,GameCommand,GameEvent,Changes,Fault} from '../contracts/commands.ts'
+import type {GameSession,Notice,SaveDocument,StoredRecord} from '../contracts/session.ts'
+import {FactoryEngine,newWorld,emptyChanges,normalizeRuntime} from '../core/engine.ts'
+import {readPayload} from './saveMigration.ts'
+import {queries} from '../core/queries.ts'
+import {advance,change,offline} from './clock.ts'
+import {openDb,Records} from '../platform/indexedDb.ts'
+const BAD=(code:Fault['code'],subject?:string):Result<never>=>({ok:false,error:{code,subject}})
+export const AUTO_SAVE_MS=60_000
+export function initial(c:Catalog,seed=1):Payload{return{world:newWorld(c,seed),clock:{speed:'normal',credits:0,fractionMs:0,offlineRemainderMs:0},ui:{positions:Object.fromEntries(c.start.nodes.map(n=>[n.id,{...n.position}])),viewport:{x:0,y:0,zoom:1},active:'tasks',sidebar:{open:true,width:320},panes:{},pins:[],tracked:[],prefs:{textOnly:true,motion:true}}}}
+/** Keep display preferences, but start a new factory, clock and workspace layout. */
+export function resetProgress(c:Catalog,previous:Workspace,seed:number):Payload{
+ const p=initial(c,seed)
+ p.ui.prefs={...previous.prefs};p.ui.sidebar.width=previous.sidebar.width
+ return p
+}
+export class Session implements GameSession{
+ private engine:FactoryEngine;private ui:Workspace;private clock:Payload['clock'];private revision=0
+ private status:Snapshot['status']='ready';private listeners=new Set<(s:Snapshot,n:Notice)=>void>()
+ private last=performance.now();private timer:number|undefined;private saveTimer:number|undefined;private pending:Promise<Result<number>>|null=null
+ private hidden=document.hidden;private cached!:Snapshot;private busy=false;private closed=false
+ private resumeSpeed:Exclude<Speed,'fast'>='normal'
+ private record:StoredRecord|null;readonly queries;private releaseLock:()=>void;private owner:string;private epoch:number
+ constructor(private c:Catalog,p:Payload,private records:Records,record:StoredRecord|null,owner:string,epoch:number,release:()=>void,readonlyMode:boolean){
+  this.engine=new FactoryEngine(c,p.world);this.ui=p.ui;this.clock=p.clock;this.record=record;this.owner=owner;this.epoch=epoch;this.releaseLock=release;if(readonlyMode)this.status='readonly'
+  this.queries=queries(c,()=>this.engine.world(),()=>this.ui.pins,()=>this.ui.tracked);this.updateCache()
+  this.timer=window.setInterval(()=>this.wake(),60);if(!readonlyMode)this.saveTimer=window.setInterval(()=>void this.save(),AUTO_SAVE_MS)
+  document.addEventListener('visibilitychange',this.visibility);window.addEventListener('pagehide',this.leaving)
+ }
+ private payload():Payload{return{world:this.engine.world(),ui:this.ui,clock:this.clock}}
+ private updateCache(){this.cached={...this.payload(),revision:this.revision,status:this.status}}
+ snapshot(){return this.cached}
+ subscribe(fn:(s:Snapshot,n:Notice)=>void){this.listeners.add(fn);return()=>{this.listeners.delete(fn)}}
+ private emit(n:Notice){this.updateCache();for(const cb of this.listeners)cb(this.cached,n)}
+ private commit(changed:Changes,events:GameEvent[]=[]):Commit{const commit={revision:++this.revision,changed,events};this.emit({kind:'commit',commit});return commit}
+ private visibility=()=>{this.wake();this.hidden=document.hidden;if(this.hidden&&this.clock.speed==='fast'){this.clock=change(this.clock,this.resumeSpeed);const ch=emptyChanges();ch.clock=true;this.commit(ch)}if(this.hidden)void this.save()}
+ private leaving=()=>{this.wake();void this.save()}
+ private wake(){const now=performance.now(),elapsed=Math.max(0,now-this.last);if(this.closed||this.busy||this.status==='readonly'){this.last=now;return}this.last=now
+  const priorSpeed=this.clock.speed,plan=advance(this.clock,elapsed,this.resumeSpeed);this.clock=plan.next;const total=plan.normalSteps+plan.fastSteps;if(!total&&priorSpeed===this.clock.speed)return
+  const ch=emptyChanges(),events:GameEvent[]=[]
+  for(let n=0;n<total;n++){const step=this.engine.step();for(const id of step.changed.nodes)if(!ch.nodes.includes(id))ch.nodes.push(id);for(const ev of step.events){events.push(ev);if(events.length>500)events.shift()}}
+  ch.nodes=[...new Set(ch.nodes)];ch.clock=true;this.commit(ch,events.slice(-500))
+ }
+ dispatch(req:Request):Result<Commit>{
+  if(this.closed)return BAD('CLOSED');if(this.busy)return BAD('BUSY');this.wake()
+  if(req.expectedRevision!==undefined&&req.expectedRevision!==this.revision)return BAD('STALE')
+  const cmd=req.command,ch=emptyChanges();if(this.status==='readonly')return BAD('READ_ONLY')
+  if(cmd.type==='speed'){if(cmd.speed==='fast'){if(this.hidden||!this.clock.credits)return BAD(this.hidden?'BACKGROUND':'NO_CREDITS');if(this.clock.speed!=='fast')this.resumeSpeed=this.clock.speed}this.clock=change(this.clock,cmd.speed);ch.clock=true;return{ok:true,value:this.commit(ch,[{type:'speedChanged',speed:cmd.speed}])}}
+  let u=structuredClone(this.ui)
+  switch(cmd.type){
+   case 'move':if(!this.engine.world().nodes[cmd.node]||!Number.isFinite(cmd.at.x)||!Number.isFinite(cmd.at.y))return BAD('INVALID');u.positions[cmd.node]={...cmd.at};break
+   case 'view':if(!Number.isFinite(cmd.viewport.zoom)||cmd.viewport.zoom<=0)return BAD('INVALID');u.viewport={...cmd.viewport};break
+   case 'sidebar':u.active=cmd.active;u.sidebar={open:cmd.open,width:Math.max(240,Math.min(600,cmd.width))};break
+   case 'pane':u.panes[cmd.key]=cmd.state;break
+   case 'pin':u.pins=u.pins.filter(i=>i!==cmd.item);if(cmd.enabled)u.pins.push(cmd.item);break
+   case 'track':u.tracked=u.tracked.filter(i=>i!==cmd.quest);if(cmd.enabled&&this.c.quests[cmd.quest]?.line==='side')u.tracked.push(cmd.quest);break
+   case 'preferences':u.prefs=cmd.prefs;break
+   default:{
+    const r=this.engine.execute(cmd as GameCommand);if(!r.ok)return r
+    if(cmd.type==='place'){const e=r.value.events.find(e=>e.type==='placed');if(e?.type==='placed'){u.positions[e.node]={...cmd.at};r.value.changed.layout=true}}
+    if(cmd.type==='dismantle'){delete u.positions[cmd.node];r.value.changed.layout=true}
+    this.ui=u;return{ok:true,value:this.commit(r.value.changed,r.value.events)}
+   }
+  }
+  this.ui=u;ch.layout=true;return{ok:true,value:this.commit(ch)}
+ }
+ private document(p=this.payload()):SaveDocument{const data=structuredClone(p);if(data.clock.speed==='fast')data.clock=change(data.clock,this.resumeSpeed);return{format:'IdleGreg',schema:1,contentVersion:this.c.version,savedAtMs:Date.now(),data}}
+ async save():Promise<Result<number>>{
+  if(this.status==='readonly')return BAD('READ_ONLY');if(this.closed)return BAD('CLOSED');if(this.busy)return BAD('BUSY');if(this.pending)return this.pending
+  this.wake();const doc=this.document()
+  const job=(async():Promise<Result<number>>=>{try{this.record=await this.records.write(this.owner,this.epoch,this.record?.generation??0,doc,Math.max(this.record?.settledAtMs??0,doc.savedAtMs));this.emit({kind:'saved',generation:this.record.generation});return {ok:true,value:this.record.generation}}catch(e){const conflict=String(e).includes('SAVE_CONFLICT');if(conflict){this.status='readonly';this.releaseLock()}this.emit({kind:'status',fault:{code:conflict?'SAVE_CONFLICT':'STORAGE_FAILED'}});return BAD(conflict?'SAVE_CONFLICT':'STORAGE_FAILED')}})()
+  this.pending=job;try{return await job}finally{this.pending=null}
+ }
+ exportJson():Result<string>{return {ok:true,value:JSON.stringify(this.document(),null,2)}}
+ async importJson(text:string):Promise<Result<Commit>>{
+  if(this.status==='readonly')return BAD('READ_ONLY');if(this.busy||this.closed)return BAD('BUSY')
+  let doc:SaveDocument;try{doc=JSON.parse(text)}catch{return BAD('INVALID_SAVE')}
+  if(!doc||doc.format!=='IdleGreg'||doc.schema!==1||doc.contentVersion!==this.c.version)return BAD('UNSUPPORTED_VERSION')
+  const p=readPayload(doc,this.c);if(!p)return BAD('INVALID_SAVE')
+  this.busy=true;try{if(this.pending)await this.pending;normalizeRuntime(p.world,this.c);if(p.clock.speed==='fast')p.clock.speed='normal';const next=this.document(p);this.record=await this.records.write(this.owner,this.epoch,this.record?.generation??0,next,Math.max(this.record?.settledAtMs??0,next.savedAtMs));this.engine=new FactoryEngine(this.c,p.world);this.ui=p.ui;this.clock=p.clock;this.last=performance.now();const ch=emptyChanges();ch.reset=true;return{ok:true,value:this.commit(ch,[{type:'restored'}])}}catch{return BAD('STORAGE_FAILED')}finally{this.busy=false}
+ }
+ async hardReset():Promise<Result<Commit>>{
+  if(this.status==='readonly')return BAD('READ_ONLY');if(this.closed)return BAD('CLOSED');if(this.busy)return BAD('BUSY')
+  this.busy=true
+  try{
+   if(this.pending){const result=await this.pending;if(!result.ok)return result}
+   const p=resetProgress(this.c,this.ui,crypto.getRandomValues(new Uint32Array(1))[0]||1),doc=this.document(p)
+   // Persist the fresh world and clear its previous backup in the same transaction.
+   this.record=await this.records.write(this.owner,this.epoch,this.record?.generation??0,doc,doc.savedAtMs,'clear')
+   this.engine=new FactoryEngine(this.c,p.world);this.ui=p.ui;this.clock=p.clock;this.last=performance.now()
+   const ch=emptyChanges();ch.reset=true;return{ok:true,value:this.commit(ch,[{type:'hardReset'}])}
+  }catch(e){
+   const conflict=String(e).includes('SAVE_CONFLICT')
+   if(conflict){this.status='readonly';this.releaseLock();this.emit({kind:'status',fault:{code:'SAVE_CONFLICT'}})}
+   return BAD(conflict?'SAVE_CONFLICT':'STORAGE_FAILED')
+  }finally{this.busy=false}
+ }
+ async restoreBackup(){if(!this.record?.backup)return BAD('NOT_FOUND');return this.importJson(JSON.stringify(this.record.backup))}
+ async close():Promise<Result<void>>{if(this.closed)return{ok:true,value:undefined};if(this.status!=='readonly'){const s=await this.save();if(!s.ok)return s}this.closed=true;clearInterval(this.timer);clearInterval(this.saveTimer);document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('pagehide',this.leaving);this.releaseLock();this.status='closed';this.emit({kind:'status'});return{ok:true,value:undefined}}
+}
+export async function openSession(c:Catalog):Promise<Session>{
+ const records=new Records(await openDb());let release=()=>{},writable=false
+ const owner=crypto.randomUUID(),seed=crypto.getRandomValues(new Uint32Array(1))[0]||1
+ if(navigator.locks){await new Promise<void>((resolve,reject)=>{void navigator.locks.request('idlegreg:writer:main',{mode:'exclusive',ifAvailable:true},async lock=>{if(!lock){resolve();return}writable=true;await new Promise<void>(unlock=>{release=unlock;resolve()})}).catch(reject)})}
+ else throw Error('当前浏览器未提供 Web Locks；请使用现代 Chrome/Edge 或 localhost。')
+ try{let record=await records.read();let p:Payload,epoch=0;const now=Date.now()
+ if(record){const restored=readPayload(record.current,c)??readPayload(record.backup,c);if(!restored)throw Error('存档无效且没有可恢复的备份');p=restored;if(writable)p.clock=offline(p.clock,now-record.settledAtMs)}
+ else p=initial(c,seed)
+ normalizeRuntime(p.world,c);
+ if(writable){epoch=await records.claim(owner);const doc:SaveDocument={format:'IdleGreg',schema:1,contentVersion:c.version,savedAtMs:now,data:p};record=await records.write(owner,epoch,record?.generation??0,doc,Math.max(record?.settledAtMs??0,now),'keep')}
+ return new Session(c,p,records,record,owner,epoch,release,!writable)
+ }catch(e){release();throw e}
+}

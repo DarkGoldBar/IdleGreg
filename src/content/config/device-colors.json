@@ -1,0 +1,12 @@
+{
+  "defaultColor": "#345b80",
+  "tags": {
+    "非自动节点": "#191c1f"
+  },
+  "devices": {
+    "device:cobble_gen": ["非自动节点"],
+    "device:planter": ["非自动节点"],
+    "device:random_ore": ["非自动节点"],
+    "device:sample_ore": ["非自动节点"]
+  }
+}

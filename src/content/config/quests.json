@@ -1,0 +1,207 @@
+[
+  {
+    "id": "quest:hammer",
+    "titleKey": "quest:hammer",
+    "textKey": "text:hammer",
+    "chapter": "起步 · 青铜",
+    "line": "main",
+    "after": [],
+    "needs": [
+      {
+        "match": {
+          "item": "item:stone_hammer"
+        },
+        "count": 1
+      }
+    ],
+    "title": "石制粉碎锤",
+    "text": "点击物品查看配方。"
+  },
+  {
+    "id": "quest:furnace",
+    "titleKey": "quest:furnace",
+    "textKey": "text:furnace",
+    "chapter": "起步 · 青铜",
+    "line": "main",
+    "after": [
+      "quest:hammer"
+    ],
+    "needs": [
+      {
+        "match": {
+          "item": "item:furnace"
+        },
+        "count": 1
+      }
+    ],
+    "title": "熔炉",
+    "text": "用木材点燃熔炉。"
+  },
+  {
+    "id": "quest:mortar",
+    "titleKey": "quest:mortar",
+    "textKey": "text:mortar",
+    "chapter": "起步 · 青铜",
+    "line": "main",
+    "after": [
+      "quest:furnace"
+    ],
+    "needs": [
+      {
+        "match": {
+          "item": "item:mortar"
+        },
+        "count": 1
+      }
+    ],
+    "title": "研钵",
+    "text": "用石研钵加工材料。"
+  },
+  {
+    "id": "quest:metals",
+    "titleKey": "quest:metals",
+    "textKey": "text:metals",
+    "chapter": "起步 · 青铜",
+    "line": "main",
+    "after": [
+      "quest:mortar"
+    ],
+    "needs": [
+      {
+        "match": {
+          "item": "item:copper"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:tin"
+        },
+        "count": 1
+      }
+    ],
+    "title": "铜与锡",
+    "text": "熔炼粗铜和粗锡。"
+  },
+  {
+    "id": "quest:alloy",
+    "titleKey": "quest:alloy",
+    "textKey": "text:alloy",
+    "chapter": "起步 · 青铜",
+    "line": "main",
+    "after": [
+      "quest:metals"
+    ],
+    "needs": [
+      {
+        "match": {
+          "item": "item:bronze_dust"
+        },
+        "count": 1
+      }
+    ],
+    "title": "青铜粉",
+    "text": "混合铜粉和锡粉。"
+  },
+  {
+    "id": "quest:bronze",
+    "titleKey": "quest:bronze",
+    "textKey": "text:bronze",
+    "chapter": "起步 · 青铜",
+    "line": "main",
+    "after": [
+      "quest:alloy"
+    ],
+    "needs": [
+      {
+        "match": {
+          "item": "item:bronze"
+        },
+        "count": 1
+      }
+    ],
+    "unlock": "era:bronze",
+    "title": "青铜时代",
+    "text": "取得第一块青铜锭。"
+  },
+  {
+    "id": "quest:clay",
+    "titleKey": "quest:clay",
+    "textKey": "text:clay",
+    "chapter": "支线",
+    "line": "side",
+    "after": [
+      "quest:hammer"
+    ],
+    "needs": [
+      {
+        "match": {
+          "item": "item:clay"
+        },
+        "count": 1
+      }
+    ],
+    "title": "黏土",
+    "text": "砂砾、沙子、尘土与水。"
+  },
+  {
+    "id": "quest:pipe",
+    "titleKey": "quest:pipe",
+    "textKey": "text:pipe",
+    "chapter": "支线",
+    "line": "side",
+    "after": [
+      "quest:furnace"
+    ],
+    "needs": [
+      {
+        "match": {
+          "item": "item:tin_pipe"
+        },
+        "count": 1
+      }
+    ],
+    "title": "管道",
+    "text": "锡物品管道可以转移机器槽内物品。"
+  },
+  {
+    "id": "quest:chest",
+    "titleKey": "quest:chest",
+    "textKey": "text:chest",
+    "chapter": "支线",
+    "line": "side",
+    "after": [
+      "quest:mortar"
+    ],
+    "needs": [
+      {
+        "match": {
+          "item": "item:chest"
+        },
+        "count": 1
+      }
+    ],
+    "title": "箱子",
+    "text": "制作一个物流箱子。"
+  },
+  {
+    "id": "quest:hopper",
+    "titleKey": "quest:hopper",
+    "textKey": "text:hopper",
+    "chapter": "支线",
+    "line": "side",
+    "after": [
+      "quest:furnace"
+    ],
+    "needs": [
+      {
+        "match": {
+          "item": "item:hopper_planter"
+        },
+        "count": 1
+      }
+    ],
+    "title": "漏斗盆栽",
+    "text": "可以将盆栽升级为自动输出设备。"
+  }
+]

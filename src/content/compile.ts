@@ -1,0 +1,29 @@
+import type {Catalog,ContentSource,CompileContent} from '../contracts/content.ts'
+import type {ItemId,Match,RecipeId,DeviceId,QuestId} from '../contracts/model.ts'
+import {content} from './catalog.ts'
+export const compile:CompileContent=(src)=>{
+ const issues:{path:string;rule:string;message:string}[]=[]
+ const index=<T extends {id:string}>(arr:T[])=>Object.fromEntries(arr.map(x=>[x.id,x]))
+ for(const key of ['items','devices','recipes','crops','quests','eras'] as const){const arr=src[key];if(new Set(arr.map(x=>x.id)).size!==arr.length)issues.push({path:key,rule:'unique',message:'重复 ID'})}
+ const items=index(src.items),devices=index(src.devices),recipes=index(src.recipes),crops=index(src.crops),quests=index(src.quests),eras=index(src.eras)
+ const producers:Record<string,RecipeId[]>={},consumers:Record<string,RecipeId[]>={},byDevice:Record<string,RecipeId[]>={},dependents:Record<string,QuestId[]>={}
+ function ids(m:Match):readonly ItemId[]{return m.item?[m.item]:src.tags[m.tag!]??[]}
+ for(const r of src.recipes){
+  if(!eras[r.era])issues.push({path:r.id,rule:'era',message:'未知时代'})
+  for(const o of r.outputs){if(!items[o.item]||!Number.isSafeInteger(o.count)||o.count<1)issues.push({path:r.id,rule:'output',message:'无效产物'});(producers[o.item]??=[]).push(r.id)}
+  for(const n of r.inputs){if(!ids(n.match).length||ids(n.match).some(i=>!items[i])||!Number.isSafeInteger(n.count)||n.count<1)issues.push({path:r.id,rule:'input',message:'无效材料'});for(const i of ids(n.match))(consumers[i]??=[]).push(r.id)}
+  if(r.kind==='hand')for(const t of r.tools)for(const i of ids(t.match))(consumers[i]??=[]).push(r.id)
+  else {if(!devices[r.device])issues.push({path:r.id,rule:'device',message:'未知设备'});if(r.kind==='tap'&&!['water','lava'].includes(r.surface))issues.push({path:r.id,rule:'surface',message:'无效的流体操作区'});(byDevice[r.device]??=[]).push(r.id)}
+ }
+ for(const q of src.quests)for(const a of q.after){if(!quests[a])issues.push({path:q.id,rule:'dependency',message:'任务不存在'});(dependents[a]??=[]).push(q.id)}
+ const visit=(id:QuestId,path:Set<QuestId>)=>{if(path.has(id)){issues.push({path:id,rule:'cycle',message:'任务循环'});return}const q=quests[id];if(q)for(const q0 of q.after)visit(q0,new Set([...path,id]))}
+ for(const q of src.quests)visit(q.id,new Set())
+ for(const [tag,ids] of Object.entries(src.tags))if(!ids?.length||ids.some(i=>!items[i]))issues.push({path:tag,rule:'tag',message:'空或未知物品标签'})
+ if(!src.start.nodes.length||new Set(src.start.nodes.map(n=>n.id)).size!==src.start.nodes.length||src.start.nodes.some(n=>!devices[n.device]||devices[n.device].ports.length))issues.push({path:'start',rule:'start',message:'开局装置必须存在、ID 唯一且不可连线'})
+ if(issues.length)return {ok:false,issues}
+ return {ok:true,catalog:{version:src.version,items,devices,recipes,crops,quests,eras,tags:src.tags,ores:src.ores,start:src.start,producers,consumers,byDevice,dependents} as Catalog}
+}
+const compiled=compile(content)
+if(!compiled.ok)throw Error(JSON.stringify(compiled.issues))
+export const catalog=compiled.catalog
+export const matches=(m:Match,id:ItemId,c:Catalog=catalog)=>m.item===id||!!(m.tag&&c.tags[m.tag]?.includes(id))

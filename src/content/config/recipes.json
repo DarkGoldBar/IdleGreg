@@ -1,0 +1,1146 @@
+[
+  {
+    "id": "recipe:planks",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "tag": "tag:logs"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:plank",
+        "count": 2
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:saw_planks",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "tag": "tag:logs"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:plank",
+        "count": 4
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:saw"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:sticks",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "tag": "tag:planks"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:stick",
+        "count": 2
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:saw_sticks",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "tag": "tag:planks"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:stick",
+        "count": 4
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:saw"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:stone_hammer",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:cobble"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:stone_hammer",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:gravel",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:cobble"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gravel",
+        "count": 1
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:stone_hammer"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:sand",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gravel"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:sand",
+        "count": 1
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:stone_hammer"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:dust",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:sand"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:dust",
+        "count": 1
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:stone_hammer"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:dirt",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "tag": "tag:leaves"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:dirt",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:furnace",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:cobble"
+        },
+        "count": 8
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:furnace",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:mortar",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:stone"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:mortar",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:flint",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gravel"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:flint",
+        "count": 1
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:mortar"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:clay_ball",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:clay"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:clay_ball",
+        "count": 4
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:chest",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:plank"
+        },
+        "count": 8
+      },
+      {
+        "match": {
+          "item": "item:flint"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:chest",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:tin_plate",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_plate",
+        "count": 1
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:smith_hammer"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:iron_plate",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_plate",
+        "count": 1
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:smith_hammer"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smith_hammer",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:smith_hammer",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:wrench",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 6
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrench",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:saw",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:saw",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:tin_pipe",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_pipe",
+        "count": 2
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:smith_hammer"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "item": "item:wrench"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:bucket",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bucket",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:planter",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:brick"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:planter",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:hopper",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 5
+      },
+      {
+        "match": {
+          "item": "item:chest"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:hopper",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:hopper_planter",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:planter"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:hopper"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:hopper_planter",
+        "count": 1
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:copper_dust",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper_dust",
+        "count": 1
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:mortar"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:tin_dust",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_dust",
+        "count": 1
+      }
+    ],
+    "tools": [
+      {
+        "match": {
+          "item": "item:mortar"
+        },
+        "wear": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:bronze_dust",
+    "era": "era:primitive",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper_dust"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:tin_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_dust",
+        "count": 4
+      }
+    ],
+    "tools": [],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smelt_coal",
+    "era": "era:primitive",
+    "kind": "furnace",
+    "device": "device:furnace",
+    "durationMc": 200,
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_coal"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coal",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smelt_copper",
+    "era": "era:primitive",
+    "kind": "furnace",
+    "device": "device:furnace",
+    "durationMc": 200,
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_copper"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smelt_tin",
+    "era": "era:primitive",
+    "kind": "furnace",
+    "device": "device:furnace",
+    "durationMc": 200,
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_tin"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smelt_iron",
+    "era": "era:primitive",
+    "kind": "furnace",
+    "device": "device:furnace",
+    "durationMc": 200,
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_iron"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smelt_lead",
+    "era": "era:primitive",
+    "kind": "furnace",
+    "device": "device:furnace",
+    "durationMc": 200,
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_lead"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smelt_nickel",
+    "era": "era:primitive",
+    "kind": "furnace",
+    "device": "device:furnace",
+    "durationMc": 200,
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_nickel"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:nickel",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smelt_stone",
+    "era": "era:primitive",
+    "kind": "furnace",
+    "device": "device:furnace",
+    "durationMc": 200,
+    "inputs": [
+      {
+        "match": {
+          "item": "item:cobble"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:stone",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smelt_charcoal",
+    "era": "era:primitive",
+    "kind": "furnace",
+    "device": "device:furnace",
+    "durationMc": 200,
+    "inputs": [
+      {
+        "match": {
+          "item": "item:log"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:charcoal",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smelt_bronze",
+    "era": "era:primitive",
+    "kind": "furnace",
+    "device": "device:furnace",
+    "durationMc": 200,
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:smelt_brick",
+    "era": "era:primitive",
+    "kind": "furnace",
+    "device": "device:furnace",
+    "durationMc": 200,
+    "inputs": [
+      {
+        "match": {
+          "item": "item:clay_ball"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:brick",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:clay",
+    "era": "era:primitive",
+    "kind": "tap",
+    "device": "device:cobble_gen",
+    "surface": "water",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:clay",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:water",
+    "era": "era:primitive",
+    "kind": "tap",
+    "device": "device:cobble_gen",
+    "surface": "water",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bucket"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:water_bucket",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  },
+  {
+    "id": "recipe:lava",
+    "era": "era:primitive",
+    "kind": "tap",
+    "device": "device:cobble_gen",
+    "surface": "lava",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bucket"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lava_bucket",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v1.0.md",
+      "reason": "M1 curated rules and initial balance"
+    }
+  }
+]
