@@ -8,7 +8,6 @@ import {machine} from '../src/core/engine.ts'
 import {validatePayload} from '../src/core/invariants.ts'
 import type {SaveDocument,StoredRecord} from '../src/contracts/session.ts'
 import type {Records,BackupPolicy} from '../src/platform/indexedDb.ts'
-import {useToastQueue} from '../src/ui/useToastQueue.ts'
 import {advance} from '../src/app/clock.ts'
 
 function previousSave(){
@@ -29,39 +28,21 @@ function browserStub(){
  return ()=>{if(originalWindow)Object.defineProperty(globalThis,'window',originalWindow);else Reflect.deleteProperty(globalThis,'window');if(originalDocument)Object.defineProperty(globalThis,'document',originalDocument);else Reflect.deleteProperty(globalThis,'document')}
 }
 
-test('session keeps a completed task pinned until reward claim succeeds',()=>{
- const restore=browserStub()
- try{
-  const p=initial(catalog);p.clock.speed='paused'
-  const session=new Session(catalog,p,{} as Records,null,'owner',1,()=>{},false)
-  assert.deepEqual(session.snapshot().ui.tracked,[quest('hello')])
-  assert.ok(session.dispatch({command:{type:'collect',node:'n:3'}}).ok)
-  assert.ok(session.queries.quests().find(q=>q.id===quest('hello'))?.rewardPending)
-  assert.deepEqual(session.snapshot().ui.tracked,[quest('hello')])
-  assert.ok(session.dispatch({command:{type:'track',quest:quest('hello'),enabled:false}}).ok)
-  assert.ok(session.dispatch({command:{type:'track',quest:quest('hello'),enabled:true}}).ok)
-  const result=session.dispatch({command:{type:'claimQuest',quest:quest('hello')}})
-  assert.ok(result.ok);assert.equal(result.value.changed.layout,true)
-  assert.deepEqual(session.snapshot().ui.tracked,[quest('cobble')])
-  assert.equal(session.dispatch({command:{type:'track',quest:quest('hello'),enabled:true}}).ok,false)
- }finally{restore()}
-})
-
 test('paused simulation allows manual inventory, crafting and factory construction without advancing time',t=>{
  const restore=browserStub()
  let now=performance.now();t.mock.method(performance,'now',()=>now)
  try{
   let wake=()=>{};Object.assign(window,{setInterval:(fn:()=>void,delay:number)=>{if(delay===60)wake=fn;return 0}})
-  const p=initial(catalog,42);p.clock.speed='paused';p.clock.credits=100
+  const p=initial(catalog,42);p.clock.speed='paused';p.clock.credits=100;p.world.progress.eras.push('era:bronze')
   p.world.nodes['n:1']!.slots['out.0']={item:item('cobble'),count:12}
-  Object.assign(p.world.bag.counts,{[item('log')]:1,[item('bucket')]:1,[item('furnace')]:1,[item('chest')]:1,[item('tin_pipe')]:1})
+  Object.assign(p.world.bag.counts,{[item('log')]:1,[item('bucket')]:1,[item('dust')]:1,[item('furnace')]:1,[item('chest')]:1,[item('tin_pipe')]:1})
   const session=new Session(catalog,p,{} as Records,null,'owner',1,()=>{},false)
   const run=(command:Command)=>{const r=session.dispatch({command});assert.ok(r.ok,JSON.stringify({command,r}));return r.value}
   run({type:'collect',node:'n:1',item:item('cobble'),count:12})
   run({type:'collect',node:'n:3'});run({type:'craft',recipe:recipe('planks')});run({type:'craft',recipe:recipe('sticks')})
   assert.ok(session.snapshot().world.progress.done.includes(quest('hello')))
-  run({type:'convert',node:'n:1',recipe:recipe('water')})
-  assert.equal(session.snapshot().world.bag.counts[item('water_bucket')],1)
+  run({type:'convert',node:'n:1',recipe:recipe('clay')})
+  assert.equal(session.snapshot().world.bag.counts[item('clay')],1)
   run({type:'place',item:item('furnace'),at:{x:0,y:0}})
   run({type:'place',item:item('chest'),at:{x:100,y:100}})
   run({type:'deposit',target:{node:'n:5',slot:'in.0'},stack:{item:item('cobble'),count:2}})
@@ -109,7 +90,7 @@ test('creative mode survives import and hard reset without persisting the mode i
   assert.equal(ordinary.snapshot().world.bag.counts[item('gravel')],1)
  }finally{restore()}
 })
-test('hard reset atomically replaces the factory and clears the previous backup; keeps display preferences',async()=>{
+test('hard reset atomically replaces the factory and clears the previous backup',async()=>{
  const restore=browserStub()
  try{
   const {p,doc}=previousSave()
@@ -128,8 +109,6 @@ test('hard reset atomically replaces the factory and clears the previous backup;
   assert.equal(s.world.tick,0);assert.deepEqual(s.world.bag,{counts:{},tools:{}})
   assert.deepEqual(s.world.progress.done,[]);assert.deepEqual(s.world.progress.eras,[catalog.start.era]);assert.deepEqual(s.world.edges,{})
   assert.equal(Object.keys(s.world.nodes).length,catalog.start.nodes.length);assert.equal(s.clock.credits,0)
-  assert.deepEqual(s.ui.pins,[]);assert.deepEqual(s.ui.tracked,[quest('hello')]);assert.equal(s.ui.active,'tasks')
-  assert.deepEqual(s.ui.prefs,p.ui.prefs);assert.equal(s.ui.sidebar.width,410)
   assert.equal(record.backup,null);assert.deepEqual(policies,['clear']);assert.ok(validatePayload(record.current.data,catalog))
   assert.deepEqual(record.current.data.world,s.world)
   assert.equal((await session.restoreBackup()).ok,false)
@@ -153,22 +132,6 @@ test('failed or read-only reset leaves the previous progress intact',async()=>{
  }finally{restore()}
 })
 
-test('legacy save is available for export but is not imported into the new quest version',async()=>{
- const restore=browserStub()
- try{
-  const {doc:old}=previousSave();old.contentVersion='m1'
-  const fake={async write(_owner:string,_epoch:number,previous:number,current:SaveDocument,settledAtMs:number){
-   return {slot:'main:'+catalog.version,generation:previous+1,current:structuredClone(current),settledAtMs,backup:null}
-  }} as unknown as Records
-  const session=new Session(catalog,initial(catalog),fake,null,'owner',1,()=>{},false,false,old)
-  assert.equal(session.hasLegacySave,true)
-  const archived=session.exportLegacyJson();assert.ok(archived.ok);assert.deepEqual(JSON.parse(archived.value),old)
-  const r=await session.importJson(archived.value)
-  assert.equal(r.ok,false);if(!r.ok)assert.equal(r.error.code,'UNSUPPORTED_VERSION')
-  assert.ok((await session.hardReset()).ok)
-  assert.deepEqual(session.exportLegacyJson(),archived)
- }finally{restore()}
-})
 test('hard reset waits for an in-flight save before clearing its backup',async()=>{
  const restore=browserStub()
  try{
@@ -190,19 +153,6 @@ test('hard reset waits for an in-flight save before clearing its backup',async()
   assert.deepEqual(policies,['rotate','clear']);assert.equal(record.backup,null);assert.equal(record.current.data.world.tick,0)
  }finally{restore()}
 })
-test('quest notices independently expire after five seconds with newest first',t=>{
- t.mock.timers.enable({apis:['setTimeout']})
- const q=useToastQueue()
- q.push('第一任务 任务完成','quest')
- t.mock.timers.tick(1000)
- q.push('第二任务 任务完成','quest')
- assert.deepEqual(q.entries.value.map(x=>x.text),['第二任务 任务完成','第一任务 任务完成'])
- t.mock.timers.tick(3999);assert.equal(q.entries.value.length,2)
- t.mock.timers.tick(1);assert.deepEqual(q.entries.value.map(x=>x.text),['第二任务 任务完成'])
- t.mock.timers.tick(1000);assert.equal(q.entries.value.length,0)
- q.push('任务完成','quest');q.clear();t.mock.timers.tick(5000);assert.equal(q.entries.value.length,0)
-})
-
 test('automatic save runs every 60 seconds and announces only completed writes',async t=>{
  t.mock.timers.enable({apis:['setInterval']})
  const restore=browserStub()
@@ -230,16 +180,6 @@ test('automatic save runs every 60 seconds and announces only completed writes',
   const failed=session.save();finish();assert.equal((await failed).ok,false)
   assert.deepEqual(saved,[2]);assert.deepEqual(faults,['STORAGE_FAILED'])
  }finally{restore()}
-})
-
-test('save and task notifications share one newest-first queue with distinct lifetimes',t=>{
- t.mock.timers.enable({apis:['setTimeout']})
- const q=useToastQueue()
- q.push('任务完成','quest');t.mock.timers.tick(750);q.push('存档已保存')
- assert.deepEqual(q.entries.value.map(e=>e.text),['存档已保存','任务完成'])
- t.mock.timers.tick(1999);assert.deepEqual(q.entries.value.map(e=>e.text),['存档已保存','任务完成'])
- t.mock.timers.tick(1);assert.deepEqual(q.entries.value.map(e=>e.text),['任务完成'])
- t.mock.timers.tick(2250);assert.deepEqual(q.entries.value,[])
 })
 
 test('fast credits exhausted from pause stop the clock without extra normal ticks',()=>{

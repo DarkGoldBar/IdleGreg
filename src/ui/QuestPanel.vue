@@ -60,7 +60,7 @@ const statusText={open:'进行中',done:'已完成',closed:'未完成前置任�
        <div class="task-section-label">完成所需物品</div>
        <button v-if="!catalog.quests[row.node.view.id]!.needs.length" class="task-complete" :disabled="readonly||row.node.status!=='open'" @click="execute({type:'completeQuest',quest:row.node.view.id})">{{row.node.status==='done'?'已完成':'点击完成任务'}}</button>
        <template v-for="(need,i) in catalog.quests[row.node.view.id]!.needs" :key="i">
-        <button v-if="need.match.tag" class="item-line task-need" @click="emit('browseTag',need.match.tag)"><span class="item-symbol task-tag-symbol">#</span><span class="item-text">{{label(need.match.tag)}}</span><span :class="row.node.view.requirements[i]?.met?'green':'muted'">{{row.node.view.requirements[i]?.met?'✓ '+need.count:row.node.view.requirements[i]?.held+' / '+need.count}}</span></button>
+        <button v-if="need.match.tag" class="item-line task-need" @click="emit('browseTag',need.match.tag)"><span class="item-symbol task-tag-symbol">#</span><span class="item-text">任意{{label(need.match.tag)}}</span><span :class="row.node.view.requirements[i]?.met?'green':'muted'">{{row.node.view.requirements[i]?.met?'✓ '+need.count:row.node.view.requirements[i]?.held+' / '+need.count}}</span></button>
         <button v-else-if="need.match.item" class="item-line task-need" @click="emit('browse',need.match.item,'source')" @contextmenu.prevent="emit('browse',need.match.item,'uses')"><ItemIcon :id="need.match.item"/><span :class="row.node.view.requirements[i]?.met?'green':'muted'">{{row.node.view.requirements[i]?.met?'✓ '+need.count:row.node.view.requirements[i]?.held+' / '+need.count}}</span></button>
        </template>
       </div>

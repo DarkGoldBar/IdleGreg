@@ -121,3 +121,10 @@
 .notification-dot.unseen{animation:none}
 .craft-button{display:grid;place-items:center;line-height:1}
 .craft-button>span:not(.sr-only){display:grid;place-items:center;width:100%;height:100%}
+.fluid-track{height:28px;flex:1;min-width:0;position:relative;background:#232a30;border:1px solid #4c606e;border-radius:2px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:10px}
+.fluid-tank{display:flex;align-items:center;gap:4px;height:29px;min-width:0}
+.fluid-track i{position:absolute;inset:0 auto 0 0;background:#537d99;opacity:.65}
+.fluid-tank.steam .fluid-track i{background:#a3bac6}.fluid-tank.creosote .fluid-track i{background:#986542}
+.fluid-track span{position:relative;white-space:nowrap}.fluid-tank button{font-size:10px;padding:4px}
+.port.fluid{background:#83c4db;border-color:#34586a}.edge-visible.fluid{stroke:#79bfdd;stroke-width:2.6}
+.market-panel{padding:10px}.market-card{padding:10px;display:grid;gap:10px;background:#23282c;border:1px solid #414950}.market-card>button{background:#38503e}.recipe-output{flex-wrap:wrap}.recipe-output .item-line{min-width:90px}

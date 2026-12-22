@@ -1,6 +1,7 @@
 // src/contracts/state.ts
 import type { ItemId, RecipeId, DeviceId, QuestId, EraId, ToolId, NodeId,
   EdgeId, SlotId, Dict, Stack, Tool, Endpoint, Point, Viewport, Speed, ReadView } from './model'
+import type {Fluid} from './content'
 
 export interface Inventory { counts: Dict<ItemId,number>; tools: Dict<ToolId,Tool> }
 export interface Batch {
@@ -14,8 +15,13 @@ export type Runtime =
   | { kind: 'furnace'; fuelMc: number; fuelTotalMc?: number; batch: Batch | null; carryMc: number }
   | { kind: 'randomOre'; nextOre?: ItemId }
   | { kind: 'sampleOre' | 'chest' }
+  | { kind: 'process'; batch: Batch | null }
+  | { kind: 'pump' | 'tank' }
+  | { kind: 'boiler'; fuelMc: number; fuelTotalMc: number; dry: number }
+  | { kind: 'autoOre'; elapsedMc: number }
 export interface Machine {
   id: NodeId; device: DeviceId; slots: Dict<SlotId,Stack | null>; runtime: Runtime
+  fluids?: Dict<string,{fluid:Fluid;amount:number}|null>
 }
 export interface Pipe {
   id: EdgeId; from: Endpoint; to: Endpoint; material: ItemId
@@ -26,13 +32,16 @@ export interface Rotation {
 }
 export interface Progress {
   done: QuestId[]; met: Dict<QuestId,number[]>; eras: EraId[]; claimed: QuestId[]
+  highest?: Dict<QuestId,number[]>
+  /** Marks saves using the merged steam era and general-purpose hammer. */
+  unifiedHammer?: true
 }
 export interface World {
   tick: number; randomState: number; next: { node: number; edge: number; tool: number }
   bag: Inventory; nodes: Dict<NodeId,Machine>; edges: Dict<EdgeId,Pipe>
   rotation: Rotation; progress: Progress
 }
-export type Directory = 'tasks' | 'inventory' | 'recipes' | 'settings'
+export type Directory = 'tasks' | 'inventory' | 'recipes' | 'market' | 'settings'
 export interface Workspace {
   positions: Dict<NodeId,Point>; viewport: Viewport
   active: Directory; sidebar: { open: boolean; width: number }

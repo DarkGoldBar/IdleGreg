@@ -8,12 +8,23 @@ export const compile:CompileContent=(src)=>{
  const items=index(src.items),devices=index(src.devices),recipes=index(src.recipes),crops=index(src.crops),quests=index(src.quests),eras=index(src.eras)
  const producers:Record<string,RecipeId[]>={},consumers:Record<string,RecipeId[]>={},byDevice:Record<string,RecipeId[]>={},dependents:Record<string,QuestId[]>={}
  function ids(m:Match):readonly ItemId[]{return m.item?[m.item]:src.tags[m.tag!]??[]}
+ for(const d of src.devices){
+  for(const t of d.tanks??[])if(!Number.isSafeInteger(t.capacity)||t.capacity<1||!t.accepts.length||t.accepts.some(f=>!['water','steam','creosote'].includes(f)))issues.push({path:d.id,rule:'tank',message:'无效流体槽'})
+  if(new Set((d.tanks??[]).map(t=>t.id)).size!==(d.tanks?.length??0))issues.push({path:d.id,rule:'tank',message:'重复流体槽'})
+  for(const p of d.ports)if(p.medium==='fluid'&&!d.tanks?.some(t=>t.id===p.group))issues.push({path:d.id,rule:'port',message:'流体端口缺少储槽'})
+ }
  for(const r of src.recipes){
   if(!eras[r.era])issues.push({path:r.id,rule:'era',message:'未知时代'})
-  for(const o of r.outputs){if(!items[o.item]||!Number.isSafeInteger(o.count)||o.count<1)issues.push({path:r.id,rule:'output',message:'无效产物'});(producers[o.item]??=[]).push(r.id)}
-  for(const n of r.inputs){if(!ids(n.match).length||ids(n.match).some(i=>!items[i])||!Number.isSafeInteger(n.count)||n.count<1)issues.push({path:r.id,rule:'input',message:'无效材料'});for(const i of ids(n.match))(consumers[i]??=[]).push(r.id)}
-  if(r.kind==='hand')for(const t of r.tools)for(const i of ids(t.match))(consumers[i]??=[]).push(r.id)
-  else {if(!devices[r.device])issues.push({path:r.id,rule:'device',message:'未知设备'});if(r.kind==='tap'&&!['water','lava'].includes(r.surface))issues.push({path:r.id,rule:'surface',message:'无效的流体操作区'});(byDevice[r.device]??=[]).push(r.id)}
+  for(const o of [...r.outputs,...r.chanceOutputs??[]]){if(!items[o.item]||!Number.isSafeInteger(o.count)||o.count<1)issues.push({path:r.id,rule:'output',message:'无效产物'});(producers[o.item]??=[]).push(r.id)}
+  for(const n of [...r.inputs,...r.catalysts??[]]){if(!ids(n.match).length||ids(n.match).some(i=>!items[i])||!Number.isSafeInteger(n.count)||n.count<1)issues.push({path:r.id,rule:'input',message:'无效材料'});for(const i of ids(n.match))(consumers[i]??=[]).push(r.id)}
+  if(r.kind==='furnace'||r.kind==='process'){if(!Number.isSafeInteger(r.durationMc)||r.durationMc<1||devices[r.device]?.handler!==r.kind)issues.push({path:r.id,rule:'process',message:'无效加工工艺'})}
+  if(r.kind==='process'){const d=devices[r.device];if(r.steamPerMc!==undefined&&(!Number.isSafeInteger(r.steamPerMc)||r.steamPerMc<1||!d?.tanks?.some(t=>t.accepts.includes('steam'))))issues.push({path:r.id,rule:'steam',message:'无效蒸汽消耗'})
+   if(r.fluidOutput&&(!Number.isSafeInteger(r.fluidOutput.amount)||r.fluidOutput.amount<1||!d?.tanks?.some(t=>t.id===r.fluidOutput!.fluid&&t.accepts.includes(r.fluidOutput!.fluid)&&t.capacity>=r.fluidOutput!.amount)))issues.push({path:r.id,rule:'fluid',message:'无效流体产物'})
+  }
+  for(const st of r.chanceOutputs??[])if(!Number.isSafeInteger(st.chanceBps)||st.chanceBps<1||st.chanceBps>10000)issues.push({path:r.id,rule:'chance',message:'无效产物概率'})
+  for(const q of r.after??[])if(!quests[q])issues.push({path:r.id,rule:'dependency',message:'配方前置任务不存在'})
+  if(r.kind==='hand'){for(const t of r.tools){if(!ids(t.match).length||ids(t.match).some(i=>items[i]?.kind!=='tool'))issues.push({path:r.id,rule:'tool',message:'无效工具'});for(const i of ids(t.match))(consumers[i]??=[]).push(r.id)}}
+  else {if(!devices[r.device])issues.push({path:r.id,rule:'device',message:'未知设备'});if(r.kind==='tap'&&!['water','lava','creosote'].includes(r.surface))issues.push({path:r.id,rule:'surface',message:'无效的流体操作区'});(byDevice[r.device]??=[]).push(r.id)}
  }
  for(const q of src.quests){
   if(!eras[q.chapter]||q.unlock&&!eras[q.unlock])issues.push({path:q.id,rule:'era',message:'未知任务时代'})

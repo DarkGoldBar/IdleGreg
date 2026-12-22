@@ -7,6 +7,7 @@ import type { Choices, Fault, Link, Result } from './commands'
 export type Acquisition =
   | { kind: 'recipe'; recipe: RecipeId }
   | { kind: 'gather'; device: DeviceId; crop?: CropId }
+  | { kind: 'market'; item: ItemId }
 export interface ItemRow {
   id: ItemId; held: number; pinned: boolean; canCraft: boolean
 }

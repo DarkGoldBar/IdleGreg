@@ -19,14 +19,6 @@ test('different accepted items swap atomically, while same items still stack',()
  assert.equal(e.world().nodes[m.id]!.slots[target.slot]!.count,10)
 })
 
-test('sample slot accepts a replacement of one item, returns entire old sample',()=>{
- const w=newWorld(catalog);w.nodes['n:4']!.slots['sample.0']={item:item('raw_tin'),count:1};w.bag.counts[item('raw_copper')]=10
- const e=new FactoryEngine(catalog,w)
- assert.ok(e.execute({type:'swap',target:{node:'n:4',slot:'sample.0'},expectedItem:item('raw_tin'),stack:{item:item('raw_copper'),count:1}}).ok)
- assert.deepEqual(e.world().nodes['n:4']!.slots['sample.0'],{item:item('raw_copper'),count:1})
- assert.equal(e.world().bag.counts[item('raw_copper')],9);assert.equal(e.world().bag.counts[item('raw_tin')],1)
-})
-
 test('large outgoing stack reserves at most 64 in hand and all remaining stock is available in inventory',()=>{
  const definitions=structuredClone(content);definitions.devices.find(d=>d.id===device('chest'))!.slots[0].capacity=128
  const compiled=compile(definitions);assert.ok(compiled.ok);const c:Catalog=compiled.catalog

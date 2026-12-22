@@ -1,12 +1,62 @@
 {
   "defaultColor": "#345b80",
   "tags": {
-    "非自动节点": "#191c1f"
+    "非自动节点": "#191c1f",
+    "蒸汽设备": "#416579",
+    "多方块结构": "#635441",
+    "流体储存": "#375f5e"
   },
   "devices": {
-    "device:cobble_gen": ["非自动节点"],
-    "device:planter": ["非自动节点"],
-    "device:random_ore": ["非自动节点"],
-    "device:sample_ore": ["非自动节点"]
+    "device:cobble_gen": [
+      "非自动节点"
+    ],
+    "device:planter": [
+      "非自动节点"
+    ],
+    "device:random_ore": [
+      "非自动节点"
+    ],
+    "device:sample_ore": [
+      "非自动节点"
+    ],
+    "device:coke_oven": [
+      "多方块结构"
+    ],
+    "device:primitive_pump": [
+      "多方块结构"
+    ],
+    "device:primitive_blast_furnace": [
+      "多方块结构"
+    ],
+    "device:steel_blast_furnace": [
+      "多方块结构"
+    ],
+    "device:steam_boiler": [
+      "蒸汽设备"
+    ],
+    "device:high_steam_boiler": [
+      "蒸汽设备"
+    ],
+    "device:alloy_smelter": [
+      "蒸汽设备"
+    ],
+    "device:compressor": [
+      "蒸汽设备"
+    ],
+    "device:macerator": [
+      "蒸汽设备"
+    ],
+    "device:extractor": [
+      "蒸汽设备"
+    ],
+    "device:firebrick_mixer": [
+      "蒸汽设备"
+    ],
+    "device:steam_hammer": [
+      "蒸汽设备"
+    ],
+    "device:bronze_tank": [
+      "流体储存"
+    ]
   }
 }

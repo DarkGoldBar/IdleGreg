@@ -2,12 +2,13 @@ import type {World,Machine} from '../contracts/state.ts'
 import type {Catalog,SlotDef} from '../contracts/content.ts'
 import type {Stack,SlotRef,ItemId,ReadView} from '../contracts/model.ts'
 import {matches} from '../content/compile.ts'
+import {available} from './crafting.ts'
 import {fail,positive} from './inventory.ts'
 export function getSlot(w:World,c:Catalog,ref:SlotRef){const m=w.nodes[ref.node];if(!m)fail('NOT_FOUND',ref.node);const d=c.devices[m.device]!,s=d.slots.find(s=>s.id===ref.slot);if(!s)fail('NOT_FOUND',ref.slot);return {m,d,s}}
-export function compatible(c:Catalog,m:Machine,s:ReadView<SlotDef>,id:ItemId,automatic=false){const i=c.items[id];if(!i||i.kind==='tool'||(automatic&&s.role==='output'))return false;if(s.accepts&&!s.accepts.some(x=>matches(x,id,c)))return false
- if(s.role==='fuel')return !!i.fuelMc
- if(s.role==='sample')return c.ores.some(o=>o.raw===id)
- if(m.runtime.kind==='furnace'&&s.role==='input')return (c.byDevice[m.device]??[]).some(r=>{const x=c.recipes[r]!;return x.kind==='furnace'&&matches(x.inputs[0].match,id,c)})
+export function compatible(c:Catalog,m:Machine,s:ReadView<SlotDef>,id:ItemId,automatic=false,w?:World){const i=c.items[id];if(!i||i.kind==='tool'||(automatic&&s.role==='output'))return false;if(s.accepts&&!s.accepts.some(x=>matches(x,id,c)))return false
+ if(s.role==='fuel')return !!i.fuelMc&&(m.runtime.kind!=='boiler'||id!=='item:lava_bucket')
+ if(s.role==='sample')return c.ores.some(o=>o.raw===id&&(!w||!o.era||w.progress.eras.includes(o.era)))
+ if((m.runtime.kind==='furnace'||m.runtime.kind==='process')&&s.role==='input')return (c.byDevice[m.device]??[]).some(r=>{const x=c.recipes[r]!;return (!w||available(w,x))&&(s.group==='mold'?x.catalysts??[]:x.inputs).some(n=>matches(n.match,id,c))})
  return true}
 export function room(c:Catalog,m:Machine,s:ReadView<SlotDef>,id:ItemId){const st=m.slots[s.id];return compatible(c,m,s,id)&&(!st||st.item===id)?s.capacity-(st?.count??0):0}
 export function put(m:Machine,slot:string,s:Stack){positive(s.count);const old=m.slots[slot];if(old&&old.item!==s.item)fail('REJECTED_ITEM',s.item);m.slots[slot]={item:s.item,count:(old?.count??0)+s.count}}

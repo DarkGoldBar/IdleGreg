@@ -17,27 +17,32 @@ export interface Drop {
 export interface CropDef {
   id: CropId; seed: ItemId; soil: Match; growthMc: number; drops: Drop[]; source: Source
 }
-export interface OreDef { raw: ItemId; ore: ItemId; weight: number }
+export interface OreDef { raw: ItemId; ore: ItemId; weight: number; era?: EraId }
 export interface SlotDef {
   id: SlotId; group: string; role: 'input' | 'output' | 'fuel' | 'storage' | 'sample'
   capacity: number; accepts?: Match[]
 }
+export type Fluid = 'water' | 'steam' | 'creosote'
+export interface TankDef { id: string; capacity: number; accepts: Fluid[] }
 export interface PortDef {
   id: PortId; direction: 'in' | 'out'; medium: Medium; group: string
 }
 export type Handler = 'cobble' | 'planter' | 'hopperPlanter' | 'randomOre'
-  | 'sampleOre' | 'furnace' | 'chest'
+  | 'sampleOre' | 'furnace' | 'chest' | 'process' | 'pump' | 'boiler' | 'tank' | 'autoOre'
 export interface DeviceDef {
   id: DeviceId; item: ItemId; handler: Handler; slots: SlotDef[]; ports: PortDef[]
+  tanks?: TankDef[]; multiblock?: boolean; steamRate?: number
   generator?: { everyMc: number; output: Stack }; source: Source
 }
-export type TapSurface = 'water' | 'lava'
+export type TapSurface = 'water' | 'lava' | 'creosote'
 export type Process =
   | { kind: 'hand'; tools: ToolUse[] }
   | { kind: 'furnace'; device: DeviceId; durationMc: number }
+  | { kind: 'process'; device: DeviceId; durationMc: number; steamPerMc?: number; fluidOutput?: {fluid:Fluid;amount:number} }
   | { kind: 'tap'; device: DeviceId; surface: TapSurface }
 export type RecipeDef = Process & {
   id: RecipeId; era: EraId; inputs: Need[]; outputs: Stack[]; source: Source
+  after?: QuestId[]; catalysts?: Need[]; chanceOutputs?: (Stack & {chanceBps:number})[]
 }
 export interface QuestDef {
   id: QuestId; titleKey: string; textKey: string; chapter: EraId

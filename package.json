@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5173 --strictPort",
+    "dev:agent": "vite --port 5174 --strictPort",
     "build": "npm run typecheck && vite build",
     "typecheck": "vue-tsc --noEmit",
     "test": "node --experimental-transform-types --test tests/*.test.ts",

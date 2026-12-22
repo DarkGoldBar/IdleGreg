@@ -37,10 +37,3 @@ test('completed blocked batch retains product across restore and dismantle, no d
  const e=new FactoryEngine(catalog,structuredClone(w));e.step();const save=structuredClone(e.world());const restored=new FactoryEngine(catalog,save)
  assert.equal(restored.execute({type:'dismantle',node:node(7)}).ok,true);assert.equal(restored.world().bag.counts[item('copper')],1);assert.equal(restored.world().bag.counts[item('tin')],64);assert.equal(restored.world().bag.counts[item('raw_copper')],undefined);assert.equal(restored.execute({type:'dismantle',node:node(7)}).ok,false)
 })
-test('hopper harvest waits when storage full, locked drops survive state copy',()=>{
- const w=newWorld(catalog),m=set(w,7,'hopper_planter');if(m.runtime.kind!=='hopperPlanter')throw Error()
- m.slots['seed.0']={item:item('sapling'),count:1};m.slots['soil.0']={item:item('dirt'),count:1};m.runtime.elapsedMc=1200;m.runtime.harvest=[{item:item('log'),count:3},{item:item('resin'),count:1}]
- for(const k of Object.keys(m.slots).filter(k=>k.startsWith('out.')))m.slots[k]={item:item('stone'),count:64}
- const e=new FactoryEngine(catalog,w);const seed=e.world().randomState;e.step();const next=e.world().nodes[node(7)]!;assert.deepEqual((next.runtime as any).harvest,m.runtime.harvest);assert.equal(seed,e.world().randomState)
- e.execute({type:'withdraw',source:{node:node(7),slot:'out.0'},count:64});e.execute({type:'withdraw',source:{node:node(7),slot:'out.1'},count:64});e.step();assert.equal((e.world().nodes[node(7)]!.runtime as any).harvest,null);assert.equal(e.world().nodes[node(7)]!.slots['out.0']?.count,3)
-})

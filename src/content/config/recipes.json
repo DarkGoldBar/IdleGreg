@@ -26,7 +26,7 @@
   },
   {
     "id": "recipe:saw_planks",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -45,7 +45,7 @@
     "tools": [
       {
         "match": {
-          "item": "item:saw"
+          "tag": "tag:saws"
         },
         "wear": 1
       }
@@ -83,7 +83,7 @@
   },
   {
     "id": "recipe:saw_sticks",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -102,7 +102,7 @@
     "tools": [
       {
         "match": {
-          "item": "item:saw"
+          "tag": "tag:saws"
         },
         "wear": 1
       }
@@ -165,7 +165,7 @@
     "tools": [
       {
         "match": {
-          "tag": "tag:crushing_hammers"
+          "tag": "tag:hammers"
         },
         "wear": 1
       }
@@ -197,7 +197,7 @@
     "tools": [
       {
         "match": {
-          "tag": "tag:crushing_hammers"
+          "tag": "tag:hammers"
         },
         "wear": 1
       }
@@ -229,7 +229,7 @@
     "tools": [
       {
         "match": {
-          "tag": "tag:crushing_hammers"
+          "tag": "tag:hammers"
         },
         "wear": 1
       }
@@ -342,7 +342,7 @@
     "tools": [
       {
         "match": {
-          "item": "item:mortar"
+          "tag": "tag:mortars"
         },
         "wear": 1
       }
@@ -411,7 +411,7 @@
   },
   {
     "id": "recipe:tin_plate",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -430,7 +430,7 @@
     "tools": [
       {
         "match": {
-          "item": "item:smith_hammer"
+          "tag": "tag:hammers"
         },
         "wear": 1
       }
@@ -443,7 +443,7 @@
   },
   {
     "id": "recipe:iron_plate",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -462,7 +462,7 @@
     "tools": [
       {
         "match": {
-          "item": "item:smith_hammer"
+          "tag": "tag:hammers"
         },
         "wear": 1
       }
@@ -474,39 +474,8 @@
     }
   },
   {
-    "id": "recipe:smith_hammer",
-    "era": "era:primitive",
-    "kind": "hand",
-    "inputs": [
-      {
-        "match": {
-          "item": "item:iron"
-        },
-        "count": 6
-      },
-      {
-        "match": {
-          "item": "item:stick"
-        },
-        "count": 1
-      }
-    ],
-    "outputs": [
-      {
-        "item": "item:smith_hammer",
-        "count": 1
-      }
-    ],
-    "tools": [],
-    "source": {
-      "origin": "idlegreg",
-      "ref": "docs/IdleGreg-Plan-v1.0.md",
-      "reason": "M1 curated rules and initial balance"
-    }
-  },
-  {
     "id": "recipe:wrench",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -531,7 +500,7 @@
   },
   {
     "id": "recipe:saw",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -562,7 +531,7 @@
   },
   {
     "id": "recipe:tin_pipe",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -581,13 +550,13 @@
     "tools": [
       {
         "match": {
-          "item": "item:smith_hammer"
+          "tag": "tag:hammers"
         },
         "wear": 1
       },
       {
         "match": {
-          "item": "item:wrench"
+          "tag": "tag:wrenches"
         },
         "wear": 1
       }
@@ -600,7 +569,7 @@
   },
   {
     "id": "recipe:bucket",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "hand",
     "inputs": [
       {
@@ -731,7 +700,7 @@
     "tools": [
       {
         "match": {
-          "item": "item:mortar"
+          "tag": "tag:mortars"
         },
         "wear": 1
       }
@@ -763,7 +732,7 @@
     "tools": [
       {
         "match": {
-          "item": "item:mortar"
+          "tag": "tag:mortars"
         },
         "wear": 1
       }
@@ -885,7 +854,7 @@
   },
   {
     "id": "recipe:smelt_iron",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "furnace",
     "device": "device:furnace",
     "durationMc": 200,
@@ -911,7 +880,7 @@
   },
   {
     "id": "recipe:smelt_lead",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "furnace",
     "device": "device:furnace",
     "durationMc": 200,
@@ -937,7 +906,7 @@
   },
   {
     "id": "recipe:smelt_nickel",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "furnace",
     "device": "device:furnace",
     "durationMc": 200,
@@ -1093,9 +1062,9 @@
   },
   {
     "id": "recipe:water",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "tap",
-    "device": "device:cobble_gen",
+    "device": "device:primitive_pump",
     "surface": "water",
     "inputs": [
       {
@@ -1119,7 +1088,7 @@
   },
   {
     "id": "recipe:lava",
-    "era": "era:primitive",
+    "era": "era:bronze",
     "kind": "tap",
     "device": "device:cobble_gen",
     "surface": "lava",
@@ -1173,5 +1142,8990 @@
       "ref": "docs/IdleGreg-Plan-v1.2-Patch.md",
       "reason": "M1.2.1"
     }
+  },
+  {
+    "id": "recipe:smelt_gold",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_gold"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gold",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:smelt_redstone",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_redstone"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:redstone_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:smelt_diamond",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_diamond"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:diamond",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:smelt_calcite",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_calcite"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:calcite_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:smelt_gypsum",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_gypsum"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gypsum_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:smelt_sulfur",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_sulfur"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:sulfur_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:iron_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_bolt",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_bolt",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_screw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_bolt"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_screw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_long_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_long_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_ring",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_ring",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_rotor",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:iron_screw"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:iron_ring"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_rotor",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_gear",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:iron_rod"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_gear",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_small_gear",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:iron_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_small_gear",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_spring",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_long_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_spring",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_file",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_plate"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_file",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:iron_knife",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_plate"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_knife",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_screwdriver",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_screwdriver",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_wire_cutter",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_plate"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:iron_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:iron_screw"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_wire_cutter",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:iron_mortar",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stone"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_mortar",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:iron_hammer",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_hammer",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:wrought_iron_plate",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_bolt",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_bolt",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_screw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_bolt"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_screw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_long_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_long_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_ring",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_ring",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_rotor",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:wrought_iron_screw"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:wrought_iron_ring"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_rotor",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_gear",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:wrought_iron_rod"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_gear",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_small_gear",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:wrought_iron_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_small_gear",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_spring",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_long_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_spring",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_file",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_plate"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_file",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:wrought_iron_knife",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_plate"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_knife",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_screwdriver",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_screwdriver",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_wire_cutter",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_plate"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:wrought_iron_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:wrought_iron_screw"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_wire_cutter",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wrought_iron_saw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_saw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:wrought_iron_wrench",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 6
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_wrench",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:wrought_iron_mortar",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stone"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_mortar",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:wrought_iron_hammer",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_hammer",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:bronze_plate",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_bolt",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_bolt",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_screw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_bolt"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_screw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_long_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_long_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_ring",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_ring",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_rotor",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:bronze_screw"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:bronze_ring"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_rotor",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_gear",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:bronze_rod"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_gear",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_small_gear",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_small_gear",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_spring",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_long_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_spring",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_file",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_file",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:bronze_knife",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_knife",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_screwdriver",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_screwdriver",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_wire_cutter",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:bronze_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:bronze_screw"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_wire_cutter",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_saw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_saw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:bronze_wrench",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze"
+        },
+        "count": 6
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_wrench",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:bronze_mortar",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stone"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_mortar",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:copper_plate",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:copper_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:copper_bolt",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper_bolt",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:copper_screw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper_bolt"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper_screw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:copper_long_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper_long_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:copper_wire",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper_wire",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:copper_cable",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper_wire"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:rubber_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper_cable",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:tin_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:tin_bolt",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_bolt",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:tin_screw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin_bolt"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_screw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:tin_long_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_long_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:tin_wire",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_wire",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:tin_cable",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin_wire"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:rubber_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_cable",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:nickel_plate",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:nickel"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:nickel_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:nickel_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:nickel"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:nickel_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:nickel_bolt",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:nickel_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:nickel_bolt",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:nickel_screw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:nickel_bolt"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:nickel_screw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:nickel_long_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:nickel_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:nickel_long_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_plate",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_bolt",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_bolt",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_screw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead_bolt"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_screw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_long_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_long_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_ring",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_ring",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_rotor",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:lead_screw"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:lead_ring"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_rotor",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_gear",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:lead_rod"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_gear",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_small_gear",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:lead_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_small_gear",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_spring",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead_long_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_spring",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_wire",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_wire",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:lead_cable",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead_wire"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:rubber_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_cable",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:gold_plate",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gold"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gold_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:gold_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gold"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gold_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:gold_bolt",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gold_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gold_bolt",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:gold_screw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gold_bolt"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gold_screw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:gold_long_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gold_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gold_long_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:gold_wire",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gold_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gold_wire",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:gold_cable",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gold_wire"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:rubber_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gold_cable",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steel_plate",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_bolt",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_bolt",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_screw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_bolt"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_screw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_long_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_long_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_ring",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_ring",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_rotor",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:steel_screw"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:steel_ring"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_rotor",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_gear",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:steel_rod"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_gear",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_small_gear",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_small_gear",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_spring",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_long_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_spring",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_wire",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_wire",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_cable",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_wire"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:rubber_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_cable",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steel_file",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_file",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steel_knife",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_knife",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_screwdriver",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_screwdriver",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_wire_cutter",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:steel_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:steel_screw"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_wire_cutter",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_saw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_saw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steel_wrench",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel"
+        },
+        "count": 6
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_wrench",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steel_mortar",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:stone"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_mortar",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steel_hammer",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_hammer",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:red_alloy_plate",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:red_alloy"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:red_alloy_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:red_alloy_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:red_alloy"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:red_alloy_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:red_alloy_bolt",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:red_alloy_rod"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:red_alloy_bolt",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:red_alloy_screw",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:red_alloy_bolt"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:red_alloy_screw",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:red_alloy_long_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:red_alloy_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:red_alloy_long_rod",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:red_alloy_wire",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:red_alloy_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:red_alloy_wire",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wire_cutters"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:red_alloy_cable",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:red_alloy_wire"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:rubber_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:red_alloy_cable",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:wood_mallet",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:plank"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wood_mallet",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:bronze_fluid_pipe",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_fluid_pipe",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:nickel_pipe",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:nickel_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:nickel_pipe",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:smelt_wrought_iron",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:smelt_back_iron",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:iron_nugget",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_nugget",
+        "count": 9
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:smelt_wrought_nugget",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_nugget"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_nugget",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:fence",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:plank"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:stick"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:fence",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:piston",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:plank"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:cobble"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:fence"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:iron_small_gear"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:red_alloy_plate"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:piston",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:bricks",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:brick"
+        },
+        "count": 8
+      },
+      {
+        "match": {
+          "item": "item:water_bucket"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bricks",
+        "count": 2
+      },
+      {
+        "item": "item:bucket",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:bronze_hull",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 8
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_hull",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:bronze_brick_hull",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 5
+      },
+      {
+        "match": {
+          "item": "item:bricks"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_brick_hull",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wood_form",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:plank"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wood_form",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:brick_form",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wood_form"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:brick_form",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:knives"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:compressed_coke_clay",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:clay_ball"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:sand"
+        },
+        "count": 5
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:compressed_coke_clay",
+        "count": 3
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [],
+    "catalysts": [
+      {
+        "match": {
+          "item": "item:brick_form"
+        },
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:smelt_coke_brick",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:compressed_coke_clay"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coke_brick",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:coke_bricks",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:coke_brick"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coke_bricks",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:coke_controller",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:coke_bricks"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:iron_plate"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coke_controller",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:coke_oven",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:coke_controller"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coke_bricks"
+        },
+        "count": 25
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coke_oven",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:wood_drum",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:plank"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:iron_long_rod"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:resin"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wood_drum",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mallets"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:coke_hatch",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:chest"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coke_bricks"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:wood_drum"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coke_hatch",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:coke_oven_hatches",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:coke_controller"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coke_bricks"
+        },
+        "count": 22
+      },
+      {
+        "match": {
+          "item": "item:coke_hatch"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coke_oven",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:coal_coke",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:coal"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coke",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:coke_oven",
+    "durationMc": 900,
+    "fluidOutput": {
+      "fluid": "creosote",
+      "amount": 500
+    }
+  },
+  {
+    "id": "recipe:creosote",
+    "era": "era:bronze",
+    "kind": "tap",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bucket"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:creosote_bucket",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:coke_oven",
+    "surface": "creosote"
+  },
+  {
+    "id": "recipe:treated_plank",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:plank"
+        },
+        "count": 8
+      },
+      {
+        "match": {
+          "item": "item:creosote_bucket"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:treated_plank",
+        "count": 8
+      },
+      {
+        "item": "item:bucket",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:treated_rod",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:treated_plank"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:treated_rod",
+        "count": 4
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:treated_frame",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:treated_rod"
+        },
+        "count": 8
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:treated_frame",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:wood_pipe",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:plank"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wood_pipe",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:mallets"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:large_wood_pipe",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:plank"
+        },
+        "count": 6
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:large_wood_pipe",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:saws"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:mallets"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:cobble_slab",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:cobble"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:cobble_slab",
+        "count": 6
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:pump_controller",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_ring"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:wood_pipe"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:iron_screw"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:iron_rotor"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:treated_plank"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:cobble_slab"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:large_wood_pipe"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:pump_controller",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:pump_deck",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_screw"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:treated_plank"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:cobble_slab"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:pump_deck",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:pump_hatch",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_screw"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:iron_ring"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:treated_plank"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:large_wood_pipe"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:cobble_slab"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:pump_hatch",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:primitive_pump",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:pump_controller"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:pump_deck"
+        },
+        "count": 10
+      },
+      {
+        "match": {
+          "item": "item:treated_frame"
+        },
+        "count": 10
+      },
+      {
+        "match": {
+          "item": "item:pump_hatch"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:primitive_pump",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steam_boiler",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 5
+      },
+      {
+        "match": {
+          "item": "item:bricks"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:furnace"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steam_boiler",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ],
+    "after": [
+      "quest:primitive_pump"
+    ]
+  },
+  {
+    "id": "recipe:alloy_smelter",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_brick_hull"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:bronze_fluid_pipe"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:furnace"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:alloy_smelter",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:compressor",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_hull"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:bronze_fluid_pipe"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:piston"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:compressor",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:macerator",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_hull"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:bronze_fluid_pipe"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:piston"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:diamond"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:macerator",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:extractor",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_hull"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:bronze_fluid_pipe"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:piston"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:glass"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:extractor",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:firebrick_mixer",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_hull"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:bronze_fluid_pipe"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:iron_small_gear"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:water_bucket"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:firebrick_mixer",
+        "count": 1
+      },
+      {
+        "item": "item:bucket",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:alloy_copper_tin",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:tin"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze",
+        "count": 4
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 200,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:alloy_copper_tin_dust",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:tin_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze",
+        "count": 4
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 200,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:alloy_red_copper",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:redstone_dust"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:red_alloy",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 50,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:alloy_copper_dust_tin",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper_dust"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:tin"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze",
+        "count": 4
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 200,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:alloy_copper_dust_tin_dust",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper_dust"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:tin_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze",
+        "count": 4
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 200,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:alloy_red_copper_dust",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper_dust"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:redstone_dust"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:red_alloy",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 50,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:alloy_coke_brick",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:sand"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:clay_ball"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coke_brick",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 150,
+    "steamPerMc": 8
+  },
+  {
+    "id": "recipe:grind_bricks",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bricks"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:brick_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mortars"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:macerate_bricks",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bricks"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:brick_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:grind_clay",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:clay"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:clay_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mortars"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:macerate_clay",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:clay"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:clay_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:grind_sand",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:sand"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:quartz_sand_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mortars"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:macerate_sand",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:sand"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:quartz_sand_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:grind_flint",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:flint"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:flint_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mortars"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:macerate_flint",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:flint"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:flint_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:grind_coal",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:coal"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coal_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mortars"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:macerate_coal",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:coal"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coal_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:grind_charcoal",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:charcoal"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:charcoal_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mortars"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:macerate_charcoal",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:charcoal"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:charcoal_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:grind_stone",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:stone"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:stone_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mortars"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:macerate_stone",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:stone"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:stone_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:grind_steel",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mortars"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:macerate_steel",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:macerate_cobble",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:cobble"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:stone_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:fireclay_dust",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:brick_dust"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:clay_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:fireclay_dust",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:compress_fireclay",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:fireclay_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:compressed_fireclay",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:compressor",
+    "durationMc": 80,
+    "steamPerMc": 4
+  },
+  {
+    "id": "recipe:smelt_firebrick",
+    "era": "era:bronze",
+    "kind": "furnace",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:compressed_fireclay"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:firebrick",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:furnace",
+    "durationMc": 200
+  },
+  {
+    "id": "recipe:compress_bricks",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:brick"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bricks",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:compressor",
+    "durationMc": 300,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:compress_wrought",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron_nugget"
+        },
+        "count": 9
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:compressor",
+    "durationMc": 300,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:compress_iron_block",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 9
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_block",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:compressor",
+    "durationMc": 300,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:rough_concrete_dust",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:calcite_dust"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:clay_dust"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:quartz_sand_dust"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:stone_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:rough_concrete_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mix_firebricks",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:rough_concrete_dust"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:gypsum_dust"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:firebrick"
+        },
+        "count": 6
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:firebricks",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:firebrick_mixer",
+    "durationMc": 100,
+    "steamPerMc": 8
+  },
+  {
+    "id": "recipe:blast_controller",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:firebricks"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:iron_plate"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:iron_rod"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:iron_screw"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:blast_controller",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:primitive_blast_furnace",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:blast_controller"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:firebricks"
+        },
+        "count": 32
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:primitive_blast_furnace",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:primitive_blast_furnace_iron_coal",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coal"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      },
+      {
+        "item": "item:tiny_dark_ash",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:primitive_blast_furnace",
+    "durationMc": 1800
+  },
+  {
+    "id": "recipe:primitive_blast_furnace_iron_charcoal",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:charcoal"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      },
+      {
+        "item": "item:tiny_dark_ash",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:primitive_blast_furnace",
+    "durationMc": 1800
+  },
+  {
+    "id": "recipe:primitive_blast_furnace_iron_coke",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coke"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:primitive_blast_furnace",
+    "durationMc": 1500,
+    "chanceOutputs": [
+      {
+        "item": "item:ash_dust",
+        "count": 1,
+        "chanceBps": 1111
+      }
+    ]
+  },
+  {
+    "id": "recipe:primitive_blast_furnace_wrought_iron_coal",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coal"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      },
+      {
+        "item": "item:tiny_dark_ash",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:primitive_blast_furnace",
+    "durationMc": 800
+  },
+  {
+    "id": "recipe:primitive_blast_furnace_wrought_iron_charcoal",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:charcoal"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      },
+      {
+        "item": "item:tiny_dark_ash",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:primitive_blast_furnace",
+    "durationMc": 800
+  },
+  {
+    "id": "recipe:primitive_blast_furnace_wrought_iron_coke",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coke"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:primitive_blast_furnace",
+    "durationMc": 600,
+    "chanceOutputs": [
+      {
+        "item": "item:ash_dust",
+        "count": 1,
+        "chanceBps": 1111
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_blast_furnace_iron_coal",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coal"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      },
+      {
+        "item": "item:tiny_dark_ash",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steel_blast_furnace",
+    "durationMc": 1350
+  },
+  {
+    "id": "recipe:steel_blast_furnace_iron_charcoal",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:charcoal"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      },
+      {
+        "item": "item:tiny_dark_ash",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steel_blast_furnace",
+    "durationMc": 1350
+  },
+  {
+    "id": "recipe:steel_blast_furnace_iron_coke",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coke"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steel_blast_furnace",
+    "durationMc": 1125,
+    "chanceOutputs": [
+      {
+        "item": "item:ash_dust",
+        "count": 1,
+        "chanceBps": 1111
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_blast_furnace_wrought_iron_coal",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coal"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      },
+      {
+        "item": "item:tiny_dark_ash",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steel_blast_furnace",
+    "durationMc": 600
+  },
+  {
+    "id": "recipe:steel_blast_furnace_wrought_iron_charcoal",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:charcoal"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      },
+      {
+        "item": "item:tiny_dark_ash",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steel_blast_furnace",
+    "durationMc": 600
+  },
+  {
+    "id": "recipe:steel_blast_furnace_wrought_iron_coke",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:coke"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steel_blast_furnace",
+    "durationMc": 450,
+    "chanceOutputs": [
+      {
+        "item": "item:ash_dust",
+        "count": 1,
+        "chanceBps": 1111
+      }
+    ]
+  },
+  {
+    "id": "recipe:mold_blank",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 4
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:mold_blank",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:files"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:mold_block",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:mold_blank"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:mold_block",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:mold_ball",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:mold_blank"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:mold_ball",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:mold_plate",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:mold_blank"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:mold_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:glass_dust",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:quartz_sand_dust"
+        },
+        "count": 8
+      },
+      {
+        "match": {
+          "item": "item:flint_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:glass_dust",
+        "count": 8
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:cast_glass",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:glass_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:glass",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 120,
+    "steamPerMc": 16,
+    "catalysts": [
+      {
+        "match": {
+          "item": "item:mold_block"
+        },
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:cast_glass_tube",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:glass_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:glass_tube",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 160,
+    "steamPerMc": 16,
+    "catalysts": [
+      {
+        "match": {
+          "item": "item:mold_ball"
+        },
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:paper_dust",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:sugar_cane"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:paper_dust",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mortars"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:paper",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:paper_dust"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:water_bucket"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:paper",
+        "count": 2
+      },
+      {
+        "item": "item:bucket",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:mallets"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:resistor_coal_dust",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:paper"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:resin"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:copper_wire"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:coal_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:resistor",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:resistor_charcoal_dust",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:paper"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:resin"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:copper_wire"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:charcoal_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:resistor",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:macerate_log",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:log"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wood_dust",
+        "count": 6
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 200,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:macerate_plank",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:plank"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wood_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:compress_wood",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wood_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wood_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:compressor",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:coated_board",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wood_plate"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:resin"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:coated_board",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:circuit_board",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:coated_board"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:copper_wire"
+        },
+        "count": 8
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:circuit_board",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:vacuum_tube",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:glass_tube"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:steel_bolt"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:copper_wire"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:vacuum_tube",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:extract_resin",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:resin"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_rubber",
+        "count": 3
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:extractor",
+    "durationMc": 150,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:extract_log",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:log"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_rubber",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:extractor",
+    "durationMc": 300,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:extract_sapling",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:sapling"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_rubber",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:extractor",
+    "durationMc": 300,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:rubber",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:raw_rubber"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:sulfur_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:rubber",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 100,
+    "steamPerMc": 8
+  },
+  {
+    "id": "recipe:rubber_plate",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:rubber"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:rubber_plate",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 10,
+    "steamPerMc": 8,
+    "catalysts": [
+      {
+        "match": {
+          "item": "item:mold_plate"
+        },
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:circuit",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:resistor"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:vacuum_tube"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:circuit_board"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:red_alloy_cable"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:circuit",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:bronze_tank",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:bronze_long_rod"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_tank",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:anvil",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron_block"
+        },
+        "count": 5
+      },
+      {
+        "match": {
+          "item": "item:iron_screw"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:iron_plate"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:anvil",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steam_hammer",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze_hull"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:bronze_fluid_pipe"
+        },
+        "count": 6
+      },
+      {
+        "match": {
+          "item": "item:piston"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:anvil"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steam_hammer",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:forge_plate_iron",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:iron"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:iron_plate",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_plate_wrought_iron",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:wrought_iron"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:wrought_iron_plate",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_plate_bronze",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:bronze"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:bronze_plate",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_plate_copper",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper_plate",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_plate_tin",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_plate",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_plate_nickel",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:nickel"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:nickel_plate",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_plate_lead",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:lead"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:lead_plate",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_plate_gold",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gold"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gold_plate",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_plate_steel",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_plate",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_plate_red_alloy",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:red_alloy"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:red_alloy_plate",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_cobble",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:cobble"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:gravel",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_gravel",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:gravel"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:sand",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_sand",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:sand"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 100,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:forge_paper",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:sugar_cane"
+        },
+        "count": 3
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:paper_dust",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:steam_hammer",
+    "durationMc": 20,
+    "steamPerMc": 7
+  },
+  {
+    "id": "recipe:high_steam_boiler",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 5
+      },
+      {
+        "match": {
+          "item": "item:bricks"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:furnace"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:high_steam_boiler",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:auto_ore",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_gear"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:nickel_pipe"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:sample_ore"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:lead_rotor"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:nickel_plate"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:lead_spring"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:auto_ore",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:smelting_bricks",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:firebricks"
+        },
+        "count": 2
+      },
+      {
+        "match": {
+          "item": "item:steel_dust"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:smelting_bricks",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:alloy_smelter",
+    "durationMc": 200,
+    "steamPerMc": 16
+  },
+  {
+    "id": "recipe:steel_blast_controller",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:smelting_bricks"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:steel_rod"
+        },
+        "count": 3
+      },
+      {
+        "match": {
+          "item": "item:steel_screw"
+        },
+        "count": 2
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_blast_controller",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:hammers"
+        },
+        "wear": 1
+      },
+      {
+        "match": {
+          "tag": "tag:screwdrivers"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_frame",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_rod"
+        },
+        "count": 8
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_frame",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": [
+      {
+        "match": {
+          "tag": "tag:wrenches"
+        },
+        "wear": 1
+      }
+    ]
+  },
+  {
+    "id": "recipe:steel_firebox",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_plate"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:steel_rod"
+        },
+        "count": 4
+      },
+      {
+        "match": {
+          "item": "item:steel_frame"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_firebox",
+        "count": 2
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steam_input_bus",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:chest"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:bronze_hull"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steam_input_bus",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steam_output_bus",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:chest"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:bronze_hull"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steam_output_bus",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:steel_blast_furnace",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:steel_blast_controller"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:steel_firebox"
+        },
+        "count": 9
+      },
+      {
+        "match": {
+          "item": "item:smelting_bricks"
+        },
+        "count": 21
+      },
+      {
+        "match": {
+          "item": "item:steam_input_bus"
+        },
+        "count": 1
+      },
+      {
+        "match": {
+          "item": "item:steam_output_bus"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:steel_blast_furnace",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_coal",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_coal"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_coal",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_copper",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_copper"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_copper",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_tin",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_tin"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_tin",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_iron",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_iron"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_iron",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_lead",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_lead"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_lead",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_nickel",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_nickel"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_nickel",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_gold",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_gold"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_gold",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_redstone",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_redstone"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_redstone",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_diamond",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_diamond"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_diamond",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_calcite",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_calcite"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_calcite",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_gypsum",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_gypsum"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_gypsum",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:mine_ore_sulfur",
+    "era": "era:bronze",
+    "kind": "hand",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:ore_sulfur"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:raw_sulfur",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "tools": []
+  },
+  {
+    "id": "recipe:macerate_copper",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:copper"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:copper_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
+  },
+  {
+    "id": "recipe:macerate_tin",
+    "era": "era:bronze",
+    "kind": "process",
+    "inputs": [
+      {
+        "match": {
+          "item": "item:tin"
+        },
+        "count": 1
+      }
+    ],
+    "outputs": [
+      {
+        "item": "item:tin_dust",
+        "count": 1
+      }
+    ],
+    "source": {
+      "origin": "idlegreg",
+      "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md"
+    },
+    "device": "device:macerator",
+    "durationMc": 100,
+    "steamPerMc": 2
   }
 ]

@@ -1,0 +1,1584 @@
+{
+  "items": {
+    "wrought_iron": {
+      "name": "锻铁锭",
+      "kind": "resource"
+    },
+    "gold": {
+      "name": "金锭",
+      "kind": "resource"
+    },
+    "steel": {
+      "name": "钢锭",
+      "kind": "resource"
+    },
+    "red_alloy": {
+      "name": "红色合金锭",
+      "kind": "resource"
+    },
+    "raw_gold": {
+      "name": "粗金",
+      "kind": "resource"
+    },
+    "ore_gold": {
+      "name": "金矿石",
+      "kind": "resource"
+    },
+    "raw_redstone": {
+      "name": "粗红石",
+      "kind": "resource"
+    },
+    "ore_redstone": {
+      "name": "红石矿石",
+      "kind": "resource"
+    },
+    "redstone_dust": {
+      "name": "红石粉",
+      "kind": "resource"
+    },
+    "raw_diamond": {
+      "name": "粗钻石",
+      "kind": "resource"
+    },
+    "ore_diamond": {
+      "name": "钻石矿石",
+      "kind": "resource"
+    },
+    "diamond": {
+      "name": "钻石",
+      "kind": "resource"
+    },
+    "raw_calcite": {
+      "name": "粗方解石",
+      "kind": "resource"
+    },
+    "ore_calcite": {
+      "name": "方解石矿石",
+      "kind": "resource"
+    },
+    "calcite_dust": {
+      "name": "方解石粉",
+      "kind": "resource"
+    },
+    "raw_gypsum": {
+      "name": "粗石膏",
+      "kind": "resource"
+    },
+    "ore_gypsum": {
+      "name": "石膏矿石",
+      "kind": "resource"
+    },
+    "gypsum_dust": {
+      "name": "石膏粉",
+      "kind": "resource"
+    },
+    "raw_sulfur": {
+      "name": "粗硫",
+      "kind": "resource"
+    },
+    "ore_sulfur": {
+      "name": "硫矿石",
+      "kind": "resource"
+    },
+    "sulfur_dust": {
+      "name": "硫粉",
+      "kind": "resource"
+    },
+    "bricks": {
+      "name": "砖块",
+      "kind": "resource"
+    },
+    "creosote_bucket": {
+      "name": "杂酚油桶",
+      "kind": "resource"
+    },
+    "treated_plank": {
+      "name": "防腐木板",
+      "kind": "resource"
+    },
+    "treated_rod": {
+      "name": "防腐木杆",
+      "kind": "resource"
+    },
+    "treated_frame": {
+      "name": "防腐木框架",
+      "kind": "resource"
+    },
+    "wood_pipe": {
+      "name": "普通木流体管",
+      "kind": "resource"
+    },
+    "large_wood_pipe": {
+      "name": "大型木流体管",
+      "kind": "resource"
+    },
+    "cobble_slab": {
+      "name": "圆石台阶",
+      "kind": "resource"
+    },
+    "wood_form": {
+      "name": "空白木模",
+      "kind": "resource"
+    },
+    "brick_form": {
+      "name": "制砖木模",
+      "kind": "resource"
+    },
+    "compressed_coke_clay": {
+      "name": "压缩焦炉黏土",
+      "kind": "resource"
+    },
+    "coke_brick": {
+      "name": "焦炉砖",
+      "kind": "resource"
+    },
+    "coke_bricks": {
+      "name": "焦炉砖块",
+      "kind": "resource"
+    },
+    "coke_controller": {
+      "name": "焦炉控制器",
+      "kind": "resource"
+    },
+    "coke_hatch": {
+      "name": "焦炉仓",
+      "kind": "resource"
+    },
+    "wood_drum": {
+      "name": "木储罐",
+      "kind": "resource"
+    },
+    "pump_controller": {
+      "name": "原始水泵控制器",
+      "kind": "resource"
+    },
+    "pump_deck": {
+      "name": "泵平台",
+      "kind": "resource"
+    },
+    "pump_hatch": {
+      "name": "泵仓",
+      "kind": "resource"
+    },
+    "iron_nugget": {
+      "name": "铁粒",
+      "kind": "resource"
+    },
+    "wrought_iron_nugget": {
+      "name": "锻铁粒",
+      "kind": "resource"
+    },
+    "iron_block": {
+      "name": "铁块",
+      "kind": "resource"
+    },
+    "anvil": {
+      "name": "铁砧",
+      "kind": "resource"
+    },
+    "fence": {
+      "name": "木栅栏",
+      "kind": "resource"
+    },
+    "piston": {
+      "name": "活塞",
+      "kind": "resource"
+    },
+    "bronze_hull": {
+      "name": "青铜机器外壳",
+      "kind": "resource"
+    },
+    "bronze_brick_hull": {
+      "name": "砖衬青铜机器外壳",
+      "kind": "resource"
+    },
+    "brick_dust": {
+      "name": "砖粉",
+      "kind": "resource"
+    },
+    "clay_dust": {
+      "name": "黏土粉",
+      "kind": "resource"
+    },
+    "quartz_sand_dust": {
+      "name": "石英砂粉",
+      "kind": "resource"
+    },
+    "flint_dust": {
+      "name": "燧石粉",
+      "kind": "resource"
+    },
+    "coal_dust": {
+      "name": "煤粉",
+      "kind": "resource"
+    },
+    "charcoal_dust": {
+      "name": "木炭粉",
+      "kind": "resource"
+    },
+    "stone_dust": {
+      "name": "石粉",
+      "kind": "resource"
+    },
+    "fireclay_dust": {
+      "name": "耐火黏土粉",
+      "kind": "resource"
+    },
+    "compressed_fireclay": {
+      "name": "压缩耐火黏土",
+      "kind": "resource"
+    },
+    "firebrick": {
+      "name": "耐火砖",
+      "kind": "resource"
+    },
+    "firebricks": {
+      "name": "耐火砖块",
+      "kind": "resource"
+    },
+    "rough_concrete_dust": {
+      "name": "粗混凝土粉",
+      "kind": "resource"
+    },
+    "blast_controller": {
+      "name": "原始高炉控制器",
+      "kind": "resource"
+    },
+    "tiny_dark_ash": {
+      "name": "小撮黑灰",
+      "kind": "resource"
+    },
+    "ash_dust": {
+      "name": "灰粉",
+      "kind": "resource"
+    },
+    "mold_blank": {
+      "name": "空白铸模",
+      "kind": "resource"
+    },
+    "mold_block": {
+      "name": "方块铸模",
+      "kind": "resource"
+    },
+    "mold_ball": {
+      "name": "球形铸模",
+      "kind": "resource"
+    },
+    "mold_plate": {
+      "name": "板铸模",
+      "kind": "resource"
+    },
+    "glass_dust": {
+      "name": "玻璃粉",
+      "kind": "resource"
+    },
+    "glass": {
+      "name": "玻璃",
+      "kind": "resource"
+    },
+    "glass_tube": {
+      "name": "玻璃管",
+      "kind": "resource"
+    },
+    "paper_dust": {
+      "name": "纸屑",
+      "kind": "resource"
+    },
+    "paper": {
+      "name": "纸",
+      "kind": "resource"
+    },
+    "resistor": {
+      "name": "电阻",
+      "kind": "resource"
+    },
+    "wood_dust": {
+      "name": "木浆",
+      "kind": "resource"
+    },
+    "wood_plate": {
+      "name": "压制木板",
+      "kind": "resource"
+    },
+    "coated_board": {
+      "name": "覆膜基板",
+      "kind": "resource"
+    },
+    "circuit_board": {
+      "name": "树脂印刷电路板",
+      "kind": "resource"
+    },
+    "vacuum_tube": {
+      "name": "真空管",
+      "kind": "resource"
+    },
+    "raw_rubber": {
+      "name": "生橡胶浆",
+      "kind": "resource"
+    },
+    "rubber": {
+      "name": "橡胶锭",
+      "kind": "resource"
+    },
+    "rubber_plate": {
+      "name": "橡胶板",
+      "kind": "resource"
+    },
+    "circuit": {
+      "name": "电路",
+      "kind": "resource"
+    },
+    "steel_dust": {
+      "name": "钢粉",
+      "kind": "resource"
+    },
+    "smelting_bricks": {
+      "name": "原始冶炼砖",
+      "kind": "resource"
+    },
+    "steel_blast_controller": {
+      "name": "钢制高炉控制器",
+      "kind": "resource"
+    },
+    "steel_frame": {
+      "name": "钢框架",
+      "kind": "resource"
+    },
+    "steel_firebox": {
+      "name": "钢制火箱",
+      "kind": "resource"
+    },
+    "steam_input_bus": {
+      "name": "蒸汽输入总线",
+      "kind": "resource"
+    },
+    "steam_output_bus": {
+      "name": "蒸汽输出总线",
+      "kind": "resource"
+    },
+    "coke": {
+      "name": "焦炭",
+      "kind": "resource",
+      "fuelMc": 3200
+    },
+    "bronze_fluid_pipe": {
+      "name": "小型青铜流体管",
+      "kind": "pipe",
+      "medium": "fluid",
+      "unitsPerTick": 120
+    },
+    "nickel_pipe": {
+      "name": "镍小型物品管",
+      "kind": "pipe",
+      "medium": "item",
+      "unitsPerTick": 2
+    },
+    "iron_rod": {
+      "name": "铁杆",
+      "kind": "resource"
+    },
+    "iron_bolt": {
+      "name": "铁螺栓",
+      "kind": "resource"
+    },
+    "iron_screw": {
+      "name": "铁螺丝",
+      "kind": "resource"
+    },
+    "iron_long_rod": {
+      "name": "铁长杆",
+      "kind": "resource"
+    },
+    "iron_ring": {
+      "name": "铁环",
+      "kind": "resource"
+    },
+    "iron_rotor": {
+      "name": "铁转子",
+      "kind": "resource"
+    },
+    "iron_gear": {
+      "name": "铁齿轮",
+      "kind": "resource"
+    },
+    "iron_small_gear": {
+      "name": "铁小型齿轮",
+      "kind": "resource"
+    },
+    "iron_spring": {
+      "name": "铁弹簧",
+      "kind": "resource"
+    },
+    "iron_file": {
+      "name": "铁锉刀",
+      "kind": "tool",
+      "maxDurability": 256,
+      "toolGroup": "files"
+    },
+    "iron_knife": {
+      "name": "铁小刀",
+      "kind": "tool",
+      "maxDurability": 256,
+      "toolGroup": "knives"
+    },
+    "iron_screwdriver": {
+      "name": "铁螺丝刀",
+      "kind": "tool",
+      "maxDurability": 256,
+      "toolGroup": "screwdrivers"
+    },
+    "iron_wire_cutter": {
+      "name": "铁剪线钳",
+      "kind": "tool",
+      "maxDurability": 256,
+      "toolGroup": "wire_cutters"
+    },
+    "iron_mortar": {
+      "name": "铁研钵",
+      "kind": "tool",
+      "maxDurability": 256,
+      "toolGroup": "mortars"
+    },
+    "iron_hammer": {
+      "name": "铁锤",
+      "kind": "tool",
+      "maxDurability": 256,
+      "toolGroup": "hammers"
+    },
+    "wrought_iron_plate": {
+      "name": "锻铁板",
+      "kind": "resource"
+    },
+    "wrought_iron_rod": {
+      "name": "锻铁杆",
+      "kind": "resource"
+    },
+    "wrought_iron_bolt": {
+      "name": "锻铁螺栓",
+      "kind": "resource"
+    },
+    "wrought_iron_screw": {
+      "name": "锻铁螺丝",
+      "kind": "resource"
+    },
+    "wrought_iron_long_rod": {
+      "name": "锻铁长杆",
+      "kind": "resource"
+    },
+    "wrought_iron_ring": {
+      "name": "锻铁环",
+      "kind": "resource"
+    },
+    "wrought_iron_rotor": {
+      "name": "锻铁转子",
+      "kind": "resource"
+    },
+    "wrought_iron_gear": {
+      "name": "锻铁齿轮",
+      "kind": "resource"
+    },
+    "wrought_iron_small_gear": {
+      "name": "锻铁小型齿轮",
+      "kind": "resource"
+    },
+    "wrought_iron_spring": {
+      "name": "锻铁弹簧",
+      "kind": "resource"
+    },
+    "wrought_iron_file": {
+      "name": "锻铁锉刀",
+      "kind": "tool",
+      "maxDurability": 384,
+      "toolGroup": "files"
+    },
+    "wrought_iron_knife": {
+      "name": "锻铁小刀",
+      "kind": "tool",
+      "maxDurability": 384,
+      "toolGroup": "knives"
+    },
+    "wrought_iron_screwdriver": {
+      "name": "锻铁螺丝刀",
+      "kind": "tool",
+      "maxDurability": 384,
+      "toolGroup": "screwdrivers"
+    },
+    "wrought_iron_wire_cutter": {
+      "name": "锻铁剪线钳",
+      "kind": "tool",
+      "maxDurability": 384,
+      "toolGroup": "wire_cutters"
+    },
+    "wrought_iron_saw": {
+      "name": "锻铁锯",
+      "kind": "tool",
+      "maxDurability": 384,
+      "toolGroup": "saws"
+    },
+    "wrought_iron_wrench": {
+      "name": "锻铁扳手",
+      "kind": "tool",
+      "maxDurability": 384,
+      "toolGroup": "wrenches"
+    },
+    "wrought_iron_mortar": {
+      "name": "锻铁研钵",
+      "kind": "tool",
+      "maxDurability": 384,
+      "toolGroup": "mortars"
+    },
+    "wrought_iron_hammer": {
+      "name": "锻铁锤",
+      "kind": "tool",
+      "maxDurability": 384,
+      "toolGroup": "hammers"
+    },
+    "bronze_plate": {
+      "name": "青铜板",
+      "kind": "resource"
+    },
+    "bronze_rod": {
+      "name": "青铜杆",
+      "kind": "resource"
+    },
+    "bronze_bolt": {
+      "name": "青铜螺栓",
+      "kind": "resource"
+    },
+    "bronze_screw": {
+      "name": "青铜螺丝",
+      "kind": "resource"
+    },
+    "bronze_long_rod": {
+      "name": "青铜长杆",
+      "kind": "resource"
+    },
+    "bronze_ring": {
+      "name": "青铜环",
+      "kind": "resource"
+    },
+    "bronze_rotor": {
+      "name": "青铜转子",
+      "kind": "resource"
+    },
+    "bronze_gear": {
+      "name": "青铜齿轮",
+      "kind": "resource"
+    },
+    "bronze_small_gear": {
+      "name": "青铜小型齿轮",
+      "kind": "resource"
+    },
+    "bronze_spring": {
+      "name": "青铜弹簧",
+      "kind": "resource"
+    },
+    "bronze_file": {
+      "name": "青铜锉刀",
+      "kind": "tool",
+      "maxDurability": 320,
+      "toolGroup": "files"
+    },
+    "bronze_knife": {
+      "name": "青铜小刀",
+      "kind": "tool",
+      "maxDurability": 320,
+      "toolGroup": "knives"
+    },
+    "bronze_screwdriver": {
+      "name": "青铜螺丝刀",
+      "kind": "tool",
+      "maxDurability": 320,
+      "toolGroup": "screwdrivers"
+    },
+    "bronze_wire_cutter": {
+      "name": "青铜剪线钳",
+      "kind": "tool",
+      "maxDurability": 320,
+      "toolGroup": "wire_cutters"
+    },
+    "bronze_saw": {
+      "name": "青铜锯",
+      "kind": "tool",
+      "maxDurability": 320,
+      "toolGroup": "saws"
+    },
+    "bronze_wrench": {
+      "name": "青铜扳手",
+      "kind": "tool",
+      "maxDurability": 320,
+      "toolGroup": "wrenches"
+    },
+    "bronze_mortar": {
+      "name": "青铜研钵",
+      "kind": "tool",
+      "maxDurability": 320,
+      "toolGroup": "mortars"
+    },
+    "copper_plate": {
+      "name": "铜板",
+      "kind": "resource"
+    },
+    "copper_rod": {
+      "name": "铜杆",
+      "kind": "resource"
+    },
+    "copper_bolt": {
+      "name": "铜螺栓",
+      "kind": "resource"
+    },
+    "copper_screw": {
+      "name": "铜螺丝",
+      "kind": "resource"
+    },
+    "copper_long_rod": {
+      "name": "铜长杆",
+      "kind": "resource"
+    },
+    "copper_wire": {
+      "name": "铜单股裸线",
+      "kind": "resource"
+    },
+    "copper_cable": {
+      "name": "铜单股线缆",
+      "kind": "resource"
+    },
+    "tin_rod": {
+      "name": "锡杆",
+      "kind": "resource"
+    },
+    "tin_bolt": {
+      "name": "锡螺栓",
+      "kind": "resource"
+    },
+    "tin_screw": {
+      "name": "锡螺丝",
+      "kind": "resource"
+    },
+    "tin_long_rod": {
+      "name": "锡长杆",
+      "kind": "resource"
+    },
+    "tin_wire": {
+      "name": "锡单股裸线",
+      "kind": "resource"
+    },
+    "tin_cable": {
+      "name": "锡单股线缆",
+      "kind": "resource"
+    },
+    "nickel_plate": {
+      "name": "镍板",
+      "kind": "resource"
+    },
+    "nickel_rod": {
+      "name": "镍杆",
+      "kind": "resource"
+    },
+    "nickel_bolt": {
+      "name": "镍螺栓",
+      "kind": "resource"
+    },
+    "nickel_screw": {
+      "name": "镍螺丝",
+      "kind": "resource"
+    },
+    "nickel_long_rod": {
+      "name": "镍长杆",
+      "kind": "resource"
+    },
+    "lead_plate": {
+      "name": "铅板",
+      "kind": "resource"
+    },
+    "lead_rod": {
+      "name": "铅杆",
+      "kind": "resource"
+    },
+    "lead_bolt": {
+      "name": "铅螺栓",
+      "kind": "resource"
+    },
+    "lead_screw": {
+      "name": "铅螺丝",
+      "kind": "resource"
+    },
+    "lead_long_rod": {
+      "name": "铅长杆",
+      "kind": "resource"
+    },
+    "lead_ring": {
+      "name": "铅环",
+      "kind": "resource"
+    },
+    "lead_rotor": {
+      "name": "铅转子",
+      "kind": "resource"
+    },
+    "lead_gear": {
+      "name": "铅齿轮",
+      "kind": "resource"
+    },
+    "lead_small_gear": {
+      "name": "铅小型齿轮",
+      "kind": "resource"
+    },
+    "lead_spring": {
+      "name": "铅弹簧",
+      "kind": "resource"
+    },
+    "lead_wire": {
+      "name": "铅单股裸线",
+      "kind": "resource"
+    },
+    "lead_cable": {
+      "name": "铅单股线缆",
+      "kind": "resource"
+    },
+    "gold_plate": {
+      "name": "金板",
+      "kind": "resource"
+    },
+    "gold_rod": {
+      "name": "金杆",
+      "kind": "resource"
+    },
+    "gold_bolt": {
+      "name": "金螺栓",
+      "kind": "resource"
+    },
+    "gold_screw": {
+      "name": "金螺丝",
+      "kind": "resource"
+    },
+    "gold_long_rod": {
+      "name": "金长杆",
+      "kind": "resource"
+    },
+    "gold_wire": {
+      "name": "金单股裸线",
+      "kind": "resource"
+    },
+    "gold_cable": {
+      "name": "金单股线缆",
+      "kind": "resource"
+    },
+    "steel_plate": {
+      "name": "钢板",
+      "kind": "resource"
+    },
+    "steel_rod": {
+      "name": "钢杆",
+      "kind": "resource"
+    },
+    "steel_bolt": {
+      "name": "钢螺栓",
+      "kind": "resource"
+    },
+    "steel_screw": {
+      "name": "钢螺丝",
+      "kind": "resource"
+    },
+    "steel_long_rod": {
+      "name": "钢长杆",
+      "kind": "resource"
+    },
+    "steel_ring": {
+      "name": "钢环",
+      "kind": "resource"
+    },
+    "steel_rotor": {
+      "name": "钢转子",
+      "kind": "resource"
+    },
+    "steel_gear": {
+      "name": "钢齿轮",
+      "kind": "resource"
+    },
+    "steel_small_gear": {
+      "name": "钢小型齿轮",
+      "kind": "resource"
+    },
+    "steel_spring": {
+      "name": "钢弹簧",
+      "kind": "resource"
+    },
+    "steel_wire": {
+      "name": "钢单股裸线",
+      "kind": "resource"
+    },
+    "steel_cable": {
+      "name": "钢单股线缆",
+      "kind": "resource"
+    },
+    "steel_file": {
+      "name": "钢锉刀",
+      "kind": "tool",
+      "maxDurability": 512,
+      "toolGroup": "files"
+    },
+    "steel_knife": {
+      "name": "钢小刀",
+      "kind": "tool",
+      "maxDurability": 512,
+      "toolGroup": "knives"
+    },
+    "steel_screwdriver": {
+      "name": "钢螺丝刀",
+      "kind": "tool",
+      "maxDurability": 512,
+      "toolGroup": "screwdrivers"
+    },
+    "steel_wire_cutter": {
+      "name": "钢剪线钳",
+      "kind": "tool",
+      "maxDurability": 512,
+      "toolGroup": "wire_cutters"
+    },
+    "steel_saw": {
+      "name": "钢锯",
+      "kind": "tool",
+      "maxDurability": 512,
+      "toolGroup": "saws"
+    },
+    "steel_wrench": {
+      "name": "钢扳手",
+      "kind": "tool",
+      "maxDurability": 512,
+      "toolGroup": "wrenches"
+    },
+    "steel_mortar": {
+      "name": "钢研钵",
+      "kind": "tool",
+      "maxDurability": 512,
+      "toolGroup": "mortars"
+    },
+    "steel_hammer": {
+      "name": "钢锤",
+      "kind": "tool",
+      "maxDurability": 512,
+      "toolGroup": "hammers"
+    },
+    "red_alloy_plate": {
+      "name": "红色合金板",
+      "kind": "resource"
+    },
+    "red_alloy_rod": {
+      "name": "红色合金杆",
+      "kind": "resource"
+    },
+    "red_alloy_bolt": {
+      "name": "红色合金螺栓",
+      "kind": "resource"
+    },
+    "red_alloy_screw": {
+      "name": "红色合金螺丝",
+      "kind": "resource"
+    },
+    "red_alloy_long_rod": {
+      "name": "红色合金长杆",
+      "kind": "resource"
+    },
+    "red_alloy_wire": {
+      "name": "红色合金单股裸线",
+      "kind": "resource"
+    },
+    "red_alloy_cable": {
+      "name": "红色合金单股线缆",
+      "kind": "resource"
+    },
+    "wood_mallet": {
+      "name": "木软锤",
+      "kind": "tool",
+      "maxDurability": 128,
+      "toolGroup": "mallets"
+    }
+  },
+  "devices": [
+    {
+      "id": "device:coke_oven",
+      "item": "item:coke_oven",
+      "name": "焦炉",
+      "handler": "process",
+      "slots": [
+        {
+          "id": "in.0",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "direction": "in",
+          "group": "in",
+          "medium": "item"
+        },
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "out",
+          "medium": "item"
+        },
+        {
+          "id": "creosote",
+          "direction": "out",
+          "group": "creosote",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "creosote",
+          "capacity": 16000,
+          "accepts": [
+            "creosote"
+          ]
+        }
+      ],
+      "multiblock": true
+    },
+    {
+      "id": "device:primitive_pump",
+      "item": "item:primitive_pump",
+      "name": "原始水泵",
+      "handler": "pump",
+      "slots": [],
+      "ports": [
+        {
+          "id": "water",
+          "direction": "out",
+          "group": "water",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "water",
+          "capacity": 16000,
+          "accepts": [
+            "water"
+          ]
+        }
+      ],
+      "multiblock": true
+    },
+    {
+      "id": "device:steam_boiler",
+      "item": "item:steam_boiler",
+      "name": "低压固体燃料锅炉",
+      "handler": "boiler",
+      "slots": [
+        {
+          "id": "fuel.0",
+          "group": "fuel",
+          "role": "fuel",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "fuel",
+          "direction": "in",
+          "group": "fuel",
+          "medium": "item"
+        },
+        {
+          "id": "water",
+          "direction": "in",
+          "group": "water",
+          "medium": "fluid"
+        },
+        {
+          "id": "steam",
+          "direction": "out",
+          "group": "steam",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "water",
+          "capacity": 16000,
+          "accepts": [
+            "water"
+          ]
+        },
+        {
+          "id": "steam",
+          "capacity": 16000,
+          "accepts": [
+            "steam"
+          ]
+        }
+      ],
+      "steamRate": 6
+    },
+    {
+      "id": "device:high_steam_boiler",
+      "item": "item:high_steam_boiler",
+      "name": "高压固体燃料锅炉",
+      "handler": "boiler",
+      "slots": [
+        {
+          "id": "fuel.0",
+          "group": "fuel",
+          "role": "fuel",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "fuel",
+          "direction": "in",
+          "group": "fuel",
+          "medium": "item"
+        },
+        {
+          "id": "water",
+          "direction": "in",
+          "group": "water",
+          "medium": "fluid"
+        },
+        {
+          "id": "steam",
+          "direction": "out",
+          "group": "steam",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "water",
+          "capacity": 16000,
+          "accepts": [
+            "water"
+          ]
+        },
+        {
+          "id": "steam",
+          "capacity": 16000,
+          "accepts": [
+            "steam"
+          ]
+        }
+      ],
+      "steamRate": 15
+    },
+    {
+      "id": "device:alloy_smelter",
+      "item": "item:alloy_smelter",
+      "name": "低压合金冶炼炉",
+      "handler": "process",
+      "slots": [
+        {
+          "id": "in.0",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "in.1",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "mold.0",
+          "group": "mold",
+          "role": "input",
+          "capacity": 1,
+          "accepts": [
+            {
+              "tag": "tag:molds"
+            }
+          ]
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "direction": "in",
+          "group": "in",
+          "medium": "item"
+        },
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "out",
+          "medium": "item"
+        },
+        {
+          "id": "steam",
+          "direction": "in",
+          "group": "steam",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "steam",
+          "capacity": 16000,
+          "accepts": [
+            "steam"
+          ]
+        }
+      ],
+      "multiblock": false
+    },
+    {
+      "id": "device:compressor",
+      "item": "item:compressor",
+      "name": "低压蒸汽压缩机",
+      "handler": "process",
+      "slots": [
+        {
+          "id": "in.0",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "direction": "in",
+          "group": "in",
+          "medium": "item"
+        },
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "out",
+          "medium": "item"
+        },
+        {
+          "id": "steam",
+          "direction": "in",
+          "group": "steam",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "steam",
+          "capacity": 16000,
+          "accepts": [
+            "steam"
+          ]
+        }
+      ],
+      "multiblock": false
+    },
+    {
+      "id": "device:macerator",
+      "item": "item:macerator",
+      "name": "低压蒸汽粉碎机",
+      "handler": "process",
+      "slots": [
+        {
+          "id": "in.0",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "direction": "in",
+          "group": "in",
+          "medium": "item"
+        },
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "out",
+          "medium": "item"
+        },
+        {
+          "id": "steam",
+          "direction": "in",
+          "group": "steam",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "steam",
+          "capacity": 16000,
+          "accepts": [
+            "steam"
+          ]
+        }
+      ],
+      "multiblock": false
+    },
+    {
+      "id": "device:extractor",
+      "item": "item:extractor",
+      "name": "低压蒸汽提取机",
+      "handler": "process",
+      "slots": [
+        {
+          "id": "in.0",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "direction": "in",
+          "group": "in",
+          "medium": "item"
+        },
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "out",
+          "medium": "item"
+        },
+        {
+          "id": "steam",
+          "direction": "in",
+          "group": "steam",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "steam",
+          "capacity": 16000,
+          "accepts": [
+            "steam"
+          ]
+        }
+      ],
+      "multiblock": false
+    },
+    {
+      "id": "device:firebrick_mixer",
+      "item": "item:firebrick_mixer",
+      "name": "低压耐火砖搅拌机",
+      "handler": "process",
+      "slots": [
+        {
+          "id": "in.0",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "in.1",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "in.2",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "direction": "in",
+          "group": "in",
+          "medium": "item"
+        },
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "out",
+          "medium": "item"
+        },
+        {
+          "id": "steam",
+          "direction": "in",
+          "group": "steam",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "steam",
+          "capacity": 16000,
+          "accepts": [
+            "steam"
+          ]
+        }
+      ],
+      "multiblock": false
+    },
+    {
+      "id": "device:steam_hammer",
+      "item": "item:steam_hammer",
+      "name": "低压蒸汽锻造锤",
+      "handler": "process",
+      "slots": [
+        {
+          "id": "in.0",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "direction": "in",
+          "group": "in",
+          "medium": "item"
+        },
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "out",
+          "medium": "item"
+        },
+        {
+          "id": "steam",
+          "direction": "in",
+          "group": "steam",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "steam",
+          "capacity": 16000,
+          "accepts": [
+            "steam"
+          ]
+        }
+      ],
+      "multiblock": false
+    },
+    {
+      "id": "device:primitive_blast_furnace",
+      "item": "item:primitive_blast_furnace",
+      "name": "原始高炉",
+      "handler": "process",
+      "slots": [
+        {
+          "id": "in.0",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "in.1",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        },
+        {
+          "id": "out.1",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [],
+      "multiblock": true
+    },
+    {
+      "id": "device:steel_blast_furnace",
+      "item": "item:steel_blast_furnace",
+      "name": "钢制高炉",
+      "handler": "process",
+      "slots": [
+        {
+          "id": "in.0",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "in.1",
+          "group": "in",
+          "role": "input",
+          "capacity": 64
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        },
+        {
+          "id": "out.1",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "direction": "in",
+          "group": "in",
+          "medium": "item"
+        },
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "out",
+          "medium": "item"
+        }
+      ],
+      "multiblock": true
+    },
+    {
+      "id": "device:bronze_tank",
+      "item": "item:bronze_tank",
+      "name": "青铜储罐",
+      "handler": "tank",
+      "slots": [],
+      "ports": [
+        {
+          "id": "in",
+          "direction": "in",
+          "group": "store",
+          "medium": "fluid"
+        },
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "store",
+          "medium": "fluid"
+        }
+      ],
+      "tanks": [
+        {
+          "id": "store",
+          "capacity": 64000,
+          "accepts": [
+            "water",
+            "steam",
+            "creosote"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "device:auto_ore",
+      "item": "item:auto_ore",
+      "name": "自动矿石生成器",
+      "handler": "autoOre",
+      "slots": [
+        {
+          "id": "sample.0",
+          "group": "sample",
+          "role": "sample",
+          "capacity": 1
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "out",
+          "medium": "item"
+        }
+      ]
+    }
+  ],
+  "ores": [
+    {
+      "raw": "item:raw_gold",
+      "ore": "item:ore_gold",
+      "weight": 1,
+      "era": "era:bronze"
+    },
+    {
+      "raw": "item:raw_redstone",
+      "ore": "item:ore_redstone",
+      "weight": 1,
+      "era": "era:bronze"
+    },
+    {
+      "raw": "item:raw_diamond",
+      "ore": "item:ore_diamond",
+      "weight": 1,
+      "era": "era:bronze"
+    },
+    {
+      "raw": "item:raw_calcite",
+      "ore": "item:ore_calcite",
+      "weight": 1,
+      "era": "era:bronze"
+    },
+    {
+      "raw": "item:raw_gypsum",
+      "ore": "item:ore_gypsum",
+      "weight": 1,
+      "era": "era:bronze"
+    },
+    {
+      "raw": "item:raw_sulfur",
+      "ore": "item:ore_sulfur",
+      "weight": 1,
+      "era": "era:bronze"
+    }
+  ]
+}

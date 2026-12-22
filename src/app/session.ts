@@ -36,13 +36,30 @@ export class Session implements GameSession{
  snapshot(){return this.cached}
  subscribe(fn:(s:Snapshot,n:Notice)=>void){this.listeners.add(fn);return()=>{this.listeners.delete(fn)}}
  private emit(n:Notice){this.updateCache();for(const cb of this.listeners)cb(this.cached,n)}
- private commit(changed:Changes,events:GameEvent[]=[]):Commit{const commit={revision:++this.revision,changed,events};this.emit({kind:'commit',commit});return commit}
+ private commit(changed:Changes,events:GameEvent[]=[]):Commit{
+  // Change the chapter folders only when a new era is unlocked, not on every
+  // render or save restore: players can still reopen older chapters manually.
+  if(changed.catalogFilter&&!changed.reset){
+   const eras=this.engine.world().progress.eras,previous=this.cached.world.progress.eras
+   const rank=Math.max(-Infinity,...eras.filter(id=>!previous.includes(id)).map(id=>this.c.eras[id]!.rank))
+   if(Number.isFinite(rank)){
+    const panes={...this.ui.panes}
+    for(const id of eras){const r=this.c.eras[id]!.rank;if(r>rank)continue;const key='tasks:chapters:'+id;panes[key]={height:180,scroll:0,...panes[key],collapsed:r<rank}}
+    this.ui={...this.ui,panes};changed.layout=true
+   }
+  }
+  const commit={revision:++this.revision,changed,events};this.emit({kind:'commit',commit});return commit
+ }
  private visibility=()=>{this.wake();this.hidden=document.hidden;if(this.hidden&&this.clock.speed==='fast'){this.clock=change(this.clock,this.resumeSpeed);const ch=emptyChanges();ch.clock=true;this.commit(ch)}if(this.hidden)void this.save()}
  private leaving=()=>{this.wake();void this.save()}
  private wake(){const now=performance.now(),elapsed=Math.max(0,now-this.last);if(this.closed||this.busy||this.status==='readonly'){this.last=now;return}this.last=now
   const priorSpeed=this.clock.speed,plan=advance(this.clock,elapsed,this.resumeSpeed);this.clock=plan.next;const total=plan.normalSteps+plan.fastSteps;if(!total&&priorSpeed===this.clock.speed)return
-  const ch=emptyChanges(),events:GameEvent[]=[]
-  for(let n=0;n<total;n++){const step=this.engine.step();for(const id of step.changed.nodes)if(!ch.nodes.includes(id))ch.nodes.push(id);for(const ev of step.events){events.push(ev);if(events.length>500)events.shift()}}
+  const ch=emptyChanges(),events:GameEvent[]=[],before=this.engine.world()
+  for(let n=0;n<total;n++){const step=this.engine.step();for(const key of ['nodes','edges','items','quests'] as const){for(const id of step.changed[key])if(!(ch[key] as string[]).includes(id))(ch[key] as string[]).push(id)}ch.catalogFilter ||= step.changed.catalogFilter
+   for(const ev of step.events){events.push(ev);if(ev.type==='exploded'){this.ui=structuredClone(this.ui);delete this.ui.positions[ev.node];delete this.ui.panes['node:'+ev.node];ch.layout=true}}
+   if(step.events.some(e=>e.type==='boilerWarning'||e.type==='exploded')){this.clock={...change(this.clock,'paused'),credits:this.clock.credits+Math.max(0,plan.fastSteps-n-1)};break}
+  }
+  if(events.some(e=>e.type==='questDone')){this.ui={...this.ui,tracked:advanceTracked(this.c,this.engine.world(),this.ui.tracked,before)};ch.layout=true}
   ch.nodes=[...new Set(ch.nodes)];ch.clock=true;this.commit(ch,events.slice(-500))
  }
  dispatch(req:Request):Result<Commit>{
@@ -108,18 +125,20 @@ export class Session implements GameSession{
  async restoreBackup(){if(!this.record?.backup)return BAD('NOT_FOUND');return this.importJson(JSON.stringify(this.record.backup))}
  async close():Promise<Result<void>>{if(this.closed)return{ok:true,value:undefined};if(this.status!=='readonly'){const s=await this.save();if(!s.ok)return s}this.closed=true;clearInterval(this.timer);clearInterval(this.saveTimer);document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('pagehide',this.leaving);this.releaseLock();this.status='closed';this.emit({kind:'status'});return{ok:true,value:undefined}}
 }
-export async function openSession(c:Catalog,creative=false):Promise<Session>{
- // M1.2.1 changes the startup inventory and quest IDs. Keep the original slot
+export async function openSession(c:Catalog,creative=false,allowConcurrent=import.meta.env?.DEV??false):Promise<Session>{
+ // v2.0 changes progression and fluid storage. Keep the previous slot
  // intact and use a versioned slot, rather than attempting a lossy migration.
- const db=await openDb(),records=new Records(db,'main:'+c.version);let release=()=>{},writable=false
+ const db=await openDb(),records=new Records(db,'main:'+c.version,!allowConcurrent);let release=()=>{},writable=allowConcurrent
  const owner=crypto.randomUUID(),seed=crypto.getRandomValues(new Uint32Array(1))[0]||1
- if(navigator.locks){await new Promise<void>((resolve,reject)=>{void navigator.locks.request('idlegreg:writer:'+records.slot,{mode:'exclusive',ifAvailable:true},async lock=>{if(!lock){resolve();return}writable=true;await new Promise<void>(unlock=>{release=unlock;resolve()})}).catch(reject)})}
- else throw Error('当前浏览器未提供 Web Locks；请使用现代 Chrome/Edge 或 localhost。')
- try{const legacy=(await new Records(db).read())?.current??null;let record=await records.read();let p:Payload,epoch=0;const now=Date.now()
+ if(!allowConcurrent){
+  if(navigator.locks){await new Promise<void>((resolve,reject)=>{void navigator.locks.request('idlegreg:writer:'+records.slot,{mode:'exclusive',ifAvailable:true},async lock=>{if(!lock){resolve();return}writable=true;await new Promise<void>(unlock=>{release=unlock;resolve()})}).catch(reject)})}
+  else throw Error('当前浏览器未提供 Web Locks；请使用现代 Chrome/Edge 或 localhost。')
+ }
+ try{const legacy=(await new Records(db,'main:m1.2.1').read())?.current??(await new Records(db).read())?.current??null;let record=await records.read();let p:Payload,epoch=0;const now=Date.now()
  if(record){const restored=readPayload(record.current,c)??readPayload(record.backup,c);if(!restored)throw Error('存档无效且没有可恢复的备份');p=restored;if(writable)p.clock=offline(p.clock,now-record.settledAtMs)}
  else p=initial(c,seed)
  normalizeRuntime(p.world,c);
- if(writable){epoch=await records.claim(owner);const doc:SaveDocument={format:'IdleGreg',schema:1,contentVersion:c.version,savedAtMs:now,data:p};record=await records.write(owner,epoch,record?.generation??0,doc,Math.max(record?.settledAtMs??0,now),'keep')}
+ if(writable){if(!allowConcurrent)epoch=await records.claim(owner);const doc:SaveDocument={format:'IdleGreg',schema:1,contentVersion:c.version,savedAtMs:now,data:p};record=await records.write(owner,epoch,record?.generation??0,doc,Math.max(record?.settledAtMs??0,now),'keep')}
  return new Session(c,p,records,record,owner,epoch,release,!writable,creative,legacy)
  }catch(e){release();throw e}
 }

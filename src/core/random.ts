@@ -6,6 +6,6 @@ export function harvest(w:World,c:Catalog,crop:CropId):Stack[]{return c.crops[cr
 
 /** Reserve the next output, so other machines consuming RNG cannot change a displayed ore. */
 export function rollOre(w:World,c:Catalog):ItemId{
- let n=nextInt(w,c.ores.reduce((a,o)=>a+o.weight,0))
- return c.ores.find(o=>(n-=o.weight)<0)!.raw
+ const ores=c.ores.filter(o=>!o.era||w.progress.eras.includes(o.era));let n=nextInt(w,ores.reduce((a,o)=>a+o.weight,0))
+ return ores.find(o=>(n-=o.weight)<0)!.raw
 }

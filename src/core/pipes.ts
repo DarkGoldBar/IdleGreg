@@ -8,6 +8,7 @@ export function validateLink(w:World,c:Catalog,l:Link,replacing?:EdgeId){
  const a=c.devices[from.device]!.ports.find(p=>p.id===l.from.port),b=c.devices[to.device]!.ports.find(p=>p.id===l.to.port)
  if(!a||!b)fail('BAD_PORT');if(a.direction!=='out'||b.direction!=='in'||from.id===to.id)fail('BAD_DIRECTION')
  const mat=c.items[l.material];if(!mat||mat.kind!=='pipe'||mat.medium!==a.medium||a.medium!==b.medium)fail('MEDIUM_MISMATCH')
+ if(a.medium==='fluid'){const x=c.devices[from.device]!.tanks?.find(t=>t.id===a.group),y=c.devices[to.device]!.tanks?.find(t=>t.id===b.group);if(!x?.accepts.some(f=>y?.accepts.includes(f)))fail('MEDIUM_MISMATCH')}
  if(Object.values(w.edges).some(e=>e&&e.id!==replacing&&e.from.node===from.id&&e.from.port===a.id&&e.to.node===to.id&&e.to.port===b.id))fail('DUPLICATE_EDGE')
  if(w.edges[replacing!]?.material!==l.material&&(w.bag.counts[l.material]??0)<1)fail('PIPE_REQUIRED',l.material,1,w.bag.counts[l.material]??0)
 }

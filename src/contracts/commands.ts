@@ -10,6 +10,8 @@ export interface Choices {
 export interface Link { from: Endpoint; to: Endpoint; material: ItemId }
 export type GameCommand =
   | { type: 'craft'; recipe: RecipeId; choices?: Choices }
+  | { type: 'buy'; item: ItemId }
+  | { type: 'drain'; node: NodeId; tank: string }
   | { type: 'completeQuest'; quest: QuestId }
   | { type: 'claimQuest'; quest: QuestId }
   | { type: 'collect'; node: NodeId; item?: never; count?: never }
@@ -56,6 +58,9 @@ export type GameEvent =
   | { type: 'placed'; node: NodeId }
   | { type: 'connected'; edge: EdgeId }
   | { type: 'transferred'; edge: EdgeId; stack: Stack; tick: number }
+  | { type: 'fluidTransferred'; edge: EdgeId; tick: number }
+  | { type: 'boilerWarning'; node: NodeId }
+  | { type: 'exploded'; node: NodeId }
   | { type: 'speedChanged'; speed: Speed }
   | { type: 'restored' }
   | { type: 'hardReset' }
