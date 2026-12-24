@@ -5,7 +5,7 @@ import type {ItemId} from '../contracts/model.ts'
 import {compatible,put,remove} from './slots.ts'
 const order=(s:string)=>Number(s.split(':').at(-1))
 function cycle<T>(arr:T[],key:(v:T)=>string,last?:string){const i=arr.findIndex(v=>key(v)===last);return i<0?arr:[...arr.slice(i+1),...arr.slice(0,i+1)]}
-export function transport(w:World,c:Catalog,events:GameEvent[]){
+export function transport(w:World,c:Catalog,events:GameEvent[],creative=false){
  const edges=Object.values(w.edges).filter((e):e is Pipe=>!!e&&((mat)=>mat?.kind==='pipe'&&mat.medium==='item')(c.items[e.material])).sort((a,b)=>order(a.id)-order(b.id));if(!edges.length)return
  const remaining:Record<string,number>={},reserved:Record<string,{item:ItemId,count:number}>={},band:Record<string,number>={}
  const groups=new Map<string,Pipe[]>()
@@ -15,7 +15,7 @@ export function transport(w:World,c:Catalog,events:GameEvent[]){
   if(!band[e.id])return false;const a=w.nodes[e.from.node]!,b=w.nodes[e.to.node]!,ad=c.devices[a.device]!,bd=c.devices[b.device]!,p=ad.ports.find(p=>p.id===e.from.port)!,q=bd.ports.find(p=>p.id===e.to.port)!
   const key=e.from.node+'/'+p.id;const slots=cycle(ad.slots.filter(s=>s.group===p.group),s=>s.id,w.rotation.lastSlot[key])
   for(const s of slots){const st=a.slots[s.id];if(!st)continue;const k=a.id+'/'+s.id;const left=remaining[k]??st.count;if(!left)continue
-   for(const t of bd.slots.filter(s=>s.group===q.group)){const dest=b.id+'/'+t.id,old=b.slots[t.id],res=reserved[dest];if((old&&old.item!==st.item)||(res&&res.item!==st.item)||!compatible(c,b,t,st.item,true,w)||(old?.count??0)+(res?.count??0)>=t.capacity)continue
+   for(const t of bd.slots.filter(s=>s.group===q.group)){const dest=b.id+'/'+t.id,old=b.slots[t.id],res=reserved[dest];if((old&&old.item!==st.item)||(res&&res.item!==st.item)||!compatible(c,b,t,st.item,true,w,creative)||(old?.count??0)+(res?.count??0)>=t.capacity)continue
     if(dry)return true;remaining[k]=left-1;reserved[dest]={item:st.item,count:(res?.count??0)+1};band[e.id]--;moves.push({e,source:s.id,target:t.id,item:st.item});w.rotation.lastEdge[key]=e.id;w.rotation.lastSlot[key]=s.id;w.rotation.lastSender[b.id+'/'+q.group]=e.id;return true
    }
   }return false

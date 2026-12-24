@@ -6,10 +6,12 @@ import type {RecipeDef} from '../contracts/content.ts'
 import type {Snapshot} from '../contracts/state.ts'
 import type {GameSession} from '../contracts/session.ts'
 import type {Command,Choices} from '../contracts/commands.ts'
-import {catalog,matches} from '../content/compile.ts'
-import {label} from '../content/catalog.ts'
+import {matches} from '../content/compiler.ts'
+import {useCatalog} from './useCatalog.ts'
+import {label} from '../content/labels.ts'
 import ItemIcon from './ItemIcon.vue'
 import {useCraftHold} from './useCraftHold.ts'
+const catalog=useCatalog()
 const p=defineProps<{recipe:ReadView<RecipeDef>;session:GameSession;snapshot:Snapshot;execute:(cmd:Command)=>boolean}>()
 const emit=defineEmits<{browse:[ItemId,'source'|'uses'];browseTag:[TagId]}>()
 const r=computed(()=>p.recipe)
@@ -19,8 +21,8 @@ const enabled=computed(()=>p.snapshot.status!=='readonly'&&preview.value.ok&&r.v
 function action(){return r.value.kind==='hand'&&p.execute({type:'craft',recipe:r.value.id})}
 const hold=useCraftHold(action,()=>enabled.value)
 watch(enabled,v=>{if(!v)hold.stop()})
-const candidates=(match:Match)=>Object.keys(catalog.items).filter(i=>matches(match,i as ItemId,catalog)) as ItemId[]
-const selectedTool=(match:Match,wear:number)=>Object.values(p.snapshot.world.bag.tools).filter(t=>t&&matches(match,t.item,catalog)&&t.durability>=wear).sort((a,b)=>a!.durability-b!.durability||a!.id.localeCompare(b!.id))[0]
+const candidates=(match:Match)=>Object.keys(catalog.value.items).filter(i=>matches(match,i as ItemId,catalog.value)) as ItemId[]
+const selectedTool=(match:Match,wear:number)=>Object.values(p.snapshot.world.bag.tools).filter(t=>t&&matches(match,t.item,catalog.value)&&t.durability>=wear).sort((a,b)=>a!.durability-b!.durability||a!.id.localeCompare(b!.id))[0]
 function browseTool(match:Match,wear:number){
  if(match.tag&&match.tag!=='tag:mortars')emit('browseTag',match.tag)
  else emit('browse',selectedTool(match,wear)?.item??candidates(match)[0],'source')

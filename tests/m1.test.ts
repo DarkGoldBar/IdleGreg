@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {catalog} from '../src/content/compile.ts'
+import {basicCatalog} from '../src/content/basic.ts'
 import {item,recipe,quest,device} from '../src/content/catalog.ts'
 import {FactoryEngine,newWorld,machine} from '../src/core/engine.ts'
 import {initial} from '../src/app/session.ts'
@@ -10,8 +11,8 @@ import {validatePayload} from '../src/core/invariants.ts'
 import type {GameCommand} from '../src/contracts/commands.ts'
 import type {ItemId,NodeId} from '../src/contracts/model.ts'
 const n=(i:number)=>`n:${i}` as NodeId
-function helper(seed=7){
- const e=new FactoryEngine(catalog,newWorld(catalog,seed)),w=()=>e.world()
+function helper(seed=7,c=catalog){
+ const e=new FactoryEngine(c,newWorld(c,seed)),w=()=>e.world()
  const doCmd=(cmd:GameCommand)=>{const r=e.execute(cmd);assert.ok(r.ok,JSON.stringify({cmd,r}));return r}
  const qty=(s:string)=>w().bag.counts[item(s)]??0
  const step=(t:number)=>{for(let i=0;i<t;i++)e.step()}
@@ -32,7 +33,7 @@ function helper(seed=7){
  const bronze=(f:NodeId)=>{acquire('raw_copper',3);acquire('raw_tin',1);planks(12);deposit(f,'fuel.0','plank',12);smelt(f,'raw_copper',3);smelt(f,'raw_tin',1);cobble(3);smelt(f,'cobble',3);sticks(1);craft('mortar');craft('copper_dust',3);craft('tin_dust');craft('bronze_dust');smelt(f,'bronze_dust',1);assert.ok(w().progress.done.includes(quest('bronze')));assert.ok(w().progress.eras.includes('era:bronze'));assert.equal(qty('bronze'),1)}
  return {e,w,doCmd,qty,step,craft,collect,place,deposit,withdraw,acquire,smelt,wood,planks,sticks,cobble,bootstrap,start,bronze,claim}
 }
-test('M1: empty backpack to bronze using only one furnace and public commands',()=>{const h=helper();const f=h.start();h.bronze(f);assert.equal(Object.keys(h.w().edges).length,0)})
+test('M1: empty backpack to bronze using only the basic pack, one furnace and public commands',()=>{const h=helper(7,basicCatalog);const f=h.start();h.bronze(f);assert.equal(Object.keys(h.w().edges).length,0)})
 test('v2: tin pipe reward before bronze and crafted pipes after bronze, with two-furnace fuel line',()=>{
  const h=helper(13),a=h.start()
  h.claim('furnace');assert.equal(h.qty('tin_pipe'),1);h.acquire('raw_iron',12);assert.equal(h.e.execute({type:'deposit',target:{node:a,slot:'in.0'},stack:{item:item('raw_iron'),count:1}}).ok,false);h.bronze(a);h.planks(18);h.deposit(a,'fuel.0','plank',18);h.smelt(a,'raw_iron',12)

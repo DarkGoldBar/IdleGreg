@@ -14,7 +14,7 @@ import {transportFluids,fluidAmount,drain} from './fluids.ts'
 import {produce} from './production.ts'
 import {collectMachine} from './collection.ts'
 import {transport} from './logistics.ts'
-import {matches} from '../content/compile.ts'
+import {matches} from '../content/compiler.ts'
 import {completeQuest,claimQuest,settle} from './quests.ts'
 import {SEED_SLOT,SOIL_SLOT,resetPlantingInput} from './planter.ts'
 export function machine(c:Catalog,id:NodeId,d:DeviceId):Machine{
@@ -56,10 +56,10 @@ export class FactoryEngine implements Engine{
     case 'drain':{const m=get(cmd.node);if(!c.devices[m.device]!.tanks?.some(t=>t.id===cmd.tank))fail('NOT_FOUND');drain(m,cmd.tank,fluidAmount(m,cmd.tank));break}
     case 'craft':case 'convert':{const r=c.recipes[cmd.recipe];if(!r)fail('NOT_FOUND',cmd.recipe);if(cmd.type==='craft'&&r.kind!=='hand'||cmd.type==='convert'&&(r.kind!=='tap'||get(cmd.node).device!==r.device))fail('WRONG_ACTION');const plan=planCraft(w,c,r,cmd.choices,this.creative);if(cmd.type==='convert'&&r.kind==='tap'&&(r.surface==='creosote'||r.surface==='water'&&r.device==='device:primitive_pump')){const m=get(cmd.node);if(fluidAmount(m,r.surface)<1000)fail('NOT_READY');drain(m,r.surface,1000)}applyCraft(w,c,plan);break}
     case 'collect':collectMachine(w,c,get(cmd.node),cmd);break
-    case 'deposit':{const {m,s}=getSlot(w,c,cmd.target);if(s.role==='output'||!compatible(c,m,s,cmd.stack.item,false,w))fail('REJECTED_ITEM',cmd.stack.item);if(room(c,m,s,cmd.stack.item)<positive(cmd.stack.count))fail('SLOT_FULL');take(w,cmd.stack);put(m,s.id,cmd.stack);resetPlantingInput(m,s.id);if(m.runtime.kind==='autoOre'&&s.role==='sample')m.runtime.elapsedMc=0;break}
+    case 'deposit':{const {m,s}=getSlot(w,c,cmd.target);if(s.role==='output'||!compatible(c,m,s,cmd.stack.item,false,w,this.creative))fail('REJECTED_ITEM',cmd.stack.item);if(room(c,m,s,cmd.stack.item)<positive(cmd.stack.count))fail('SLOT_FULL');take(w,cmd.stack);put(m,s.id,cmd.stack);resetPlantingInput(m,s.id);if(m.runtime.kind==='autoOre'&&s.role==='sample')m.runtime.elapsedMc=0;break}
     case 'swap':{
      const {m,s}=getSlot(w,c,cmd.target),old=m.slots[s.id]
-     if(s.role==='output'||!compatible(c,m,s,cmd.stack.item,false,w))fail('REJECTED_ITEM',cmd.stack.item)
+     if(s.role==='output'||!compatible(c,m,s,cmd.stack.item,false,w,this.creative))fail('REJECTED_ITEM',cmd.stack.item)
      if(!old||old.item!==cmd.expectedItem)fail('STALE')
      if(old.item===cmd.stack.item)fail('WRONG_ACTION')
      if(positive(cmd.stack.count)>s.capacity)fail('SLOT_FULL')
@@ -77,5 +77,5 @@ export class FactoryEngine implements Engine{
    settleDraft(w,before,c,events);const changed=changes(before,w);this.state=w;return {ok:true,value:{changed,events}}
   }catch(e){if(e instanceof Rejection)return {ok:false,error:e.fault};throw e}
  }
- step():StepResult{const a=this.state,w=structuredClone(a),events:GameEvent[]=[];transport(w,this.catalog,events);transportFluids(w,this.catalog,events);for(const m of Object.values(w.nodes).sort((a,b)=>Number(a!.id.slice(2))-Number(b!.id.slice(2))))if(m){produce(w,this.catalog,m);produceAdvanced(w,this.catalog,m,events)}for(const e of events.filter(e=>e.type==='exploded')){for(const pipe of Object.values(w.edges))if(pipe&&(pipe.from.node===e.node||pipe.to.node===e.node))disconnect(w,this.catalog,pipe.id);delete w.nodes[e.node];for(const map of [w.rotation.lastSlot,w.rotation.lastEdge,w.rotation.lastSender])for(const k of Object.keys(map))if(k.startsWith(e.node+'/'))delete map[k]}if(events.some(e=>e.type==='exploded'))settle(w,a,this.catalog,events);w.tick++;this.state=w;return {changed:changes(a,w),events}}
+ step():StepResult{const a=this.state,w=structuredClone(a),events:GameEvent[]=[];transport(w,this.catalog,events,this.creative);transportFluids(w,this.catalog,events);for(const m of Object.values(w.nodes).sort((a,b)=>Number(a!.id.slice(2))-Number(b!.id.slice(2))))if(m){produce(w,this.catalog,m,this.creative);produceAdvanced(w,this.catalog,m,events,this.creative)}for(const e of events.filter(e=>e.type==='exploded')){for(const pipe of Object.values(w.edges))if(pipe&&(pipe.from.node===e.node||pipe.to.node===e.node))disconnect(w,this.catalog,pipe.id);delete w.nodes[e.node];for(const map of [w.rotation.lastSlot,w.rotation.lastEdge,w.rotation.lastSender])for(const k of Object.keys(map))if(k.startsWith(e.node+'/'))delete map[k]}if(events.some(e=>e.type==='exploded'))settle(w,a,this.catalog,events);w.tick++;this.state=w;return {changed:changes(a,w),events}}
 }

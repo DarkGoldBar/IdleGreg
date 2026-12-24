@@ -1,7 +1,7 @@
 import type {Catalog} from '../contracts/content.ts'
 import type {Machine} from '../contracts/state.ts'
 import type {ReadView} from '../contracts/model.ts'
-import {matches} from '../content/compile.ts'
+import {matches} from '../content/compiler.ts'
 
 export const SEED_SLOT='seed.0',SOIL_SLOT='soil.0'
 

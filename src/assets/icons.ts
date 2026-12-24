@@ -1,50 +1,18 @@
 import type {ItemId} from '../contracts/model.ts'
-/** Original line silhouettes, shared by material variants. */
-export function appearance(id:ItemId):{shape:string|null;color:string}{
- const s=id.slice(5)
- let shape:string|null=null,color='#a5b1ba'
- if(s.startsWith('raw_')||s.startsWith('ore_')||s==='flint')shape='raw'
- else if(/(^|_)(stick|rod)$/.test(s))shape='rod'
- else if(s==='log'||s.endsWith('_log'))shape='log'
- else if(['stone','cobble','gravel','sand','dust','clay','dirt','log','plank','brick','clay_ball','coal','charcoal'].includes(s))shape=s==='coal'||s==='charcoal'||s==='clay_ball'?'raw':'cube'
- else if(/^(copper|tin|iron|lead|nickel|bronze|gold|steel|wrought_iron|red_alloy|.+_ingot)$/.test(s))shape='ingot'
- else if(s.endsWith('dust'))shape='dust'
- else if(s.endsWith('plate'))shape='plate'
- else if(s.includes('hammer')||s.includes('mallet'))shape='hammer'
- else if(s.includes('saw'))shape='saw'
- else if(s.includes('file')||s.includes('screwdriver')||s.includes('knife'))shape='rod'
- else if(s.includes('wire_cutter'))shape='wrench'
- else if(s.includes('wrench'))shape='wrench'
- else if(s.includes('mortar'))shape='mortar'
- else if(s.includes('bucket'))shape='bucket'
- else if(s==='leaf'||s==='sapling'||s==='resin'||s==='sugar_cane'||s==='kelp')shape='plant'
- else if(s.includes('pipe'))shape='pipe'
- else if(s==='chest')shape='chest'
- else if(s.includes('furnace'))shape='furnace'
- else if(s.includes('planter'))shape='planter'
- else if(s.includes('tap'))shape='tap'
- else if(s.includes('boiler')||s.includes('oven')||s.includes('smelter'))shape='furnace'
- else if(s.includes('mold')||s.includes('hull')||s.includes('brick')||s.includes('tank')||s.includes('pump')||s.includes('compressor')||s.includes('macerator')||s.includes('extractor')||s.includes('mixer')||s.includes('circuit'))shape='cube'
- else if(s.includes('gen')||s.includes('ore')||s==='hopper')shape='cube'
- if(s.includes('red_alloy')||s.includes('redstone'))color='#d27870'
- else if(s.includes('steel'))color='#9caeba'
- else if(s.includes('creosote')||s.includes('treated'))color='#a17b4e'
- else if(s.includes('copper'))color='#c88d6d'
- else if(s.includes('bronze'))color='#c2a064'
- else if(s.includes('gold'))color='#d9b755'
- else if(s.includes('tin'))color='#bcc9d3'
- else if(s.includes('iron')||['saw','wrench'].includes(s))color='#bec5c8'
- else if(s.includes('lead'))color='#8896b5'
- else if(s.includes('nickel'))color='#b3bc82'
- else if(s.includes('coal'))color='#87939d'
- else if(s.includes('water'))color='#77a8d6'
- else if(s.includes('lava'))color='#d89a62'
- else if(s.includes('leaf')||s.includes('sapling')||s.includes('planter')||s==='sugar_cane'||s==='kelp')color='#85ac80'
- else if(s.includes('log')||s.includes('plank')||s.includes('stick')&&!s.includes('metal')||s.includes('chest')||s==='dirt')color='#b79b76'
- else if(s==='sand'||s==='dust')color='#d0c1a0'
- else if(s.includes('clay'))color='#aeb4bc'
- else if(s==='brick')color='#ba8b79'
- else if(s==='resin')color='#d3aa65'
- return {shape,color}
+import type {Catalog,ColorSlot} from '../contracts/content.ts'
+import {basicCatalog} from '../content/basic.ts'
+
+const colorSlots:readonly ColorSlot[]=[0,1,2,3,4,5,6,7,8,9]
+const cssColor=(color:string)=>/^(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i.test(color)?`#${color}`:color
+
+export function appearance(id:ItemId,catalog:Catalog=basicCatalog){
+ const def=catalog.items[id]
+ const style=Object.fromEntries(colorSlots.map(slot=>{
+  const color=def?.colorplate[slot]?.trim()
+  const fallback=slot===0?'transparent':slot===1?'#ffffff80':'var(--icon-color-1)'
+  return [`--icon-color-${slot}`,color?cssColor(color):fallback]
+ }))
+ return {icon:def?.icon,style}
 }
+
 export const assetManifest=[{id:'line-silhouettes',origin:'IdleGreg original SVG',license:'MIT'}] as const

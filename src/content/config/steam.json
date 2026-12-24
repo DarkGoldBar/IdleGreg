@@ -1,5 +1,198 @@
 {
   "items": {
+    "gravel": {
+      "name": "砂砾",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "sand": {
+      "name": "沙子",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "dust": {
+      "name": "尘土",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "clay": {
+      "name": "黏土块",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "clay_ball": {
+      "name": "黏土球",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "brick": {
+      "name": "红砖",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "iron": {
+      "name": "铁锭",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "lead": {
+      "name": "铅锭",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "nickel": {
+      "name": "镍锭",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "flint": {
+      "name": "燧石",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "tin_plate": {
+      "name": "锡板",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "iron_plate": {
+      "name": "铁板",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "bucket": {
+      "name": "桶",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "water_bucket": {
+      "name": "水桶",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "lava_bucket": {
+      "name": "熔岩桶",
+      "kind": "resource",
+      "fuelMc": 20000,
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "hopper": {
+      "name": "漏斗",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "sugar_cane": {
+      "name": "甘蔗",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "kelp": {
+      "name": "海带",
+      "kind": "resource",
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "bronze_hammer": {
+      "name": "青铜锤",
+      "kind": "tool",
+      "maxDurability": 320,
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "saw": {
+      "name": "铁锯",
+      "kind": "tool",
+      "maxDurability": 256,
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    "wrench": {
+      "name": "铁扳手",
+      "kind": "tool",
+      "maxDurability": 256,
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
     "wrought_iron": {
       "name": "锻铁锭",
       "kind": "resource"
@@ -17,7 +210,7 @@
       "kind": "resource"
     },
     "raw_gold": {
-      "name": "粗金",
+      "name": "金粗矿",
       "kind": "resource"
     },
     "ore_gold": {
@@ -25,7 +218,7 @@
       "kind": "resource"
     },
     "raw_redstone": {
-      "name": "粗红石",
+      "name": "红石粗矿",
       "kind": "resource"
     },
     "ore_redstone": {
@@ -37,7 +230,7 @@
       "kind": "resource"
     },
     "raw_diamond": {
-      "name": "粗钻石",
+      "name": "钻石粗矿",
       "kind": "resource"
     },
     "ore_diamond": {
@@ -49,7 +242,7 @@
       "kind": "resource"
     },
     "raw_calcite": {
-      "name": "粗方解石",
+      "name": "方解石粗矿",
       "kind": "resource"
     },
     "ore_calcite": {
@@ -61,7 +254,7 @@
       "kind": "resource"
     },
     "raw_gypsum": {
-      "name": "粗石膏",
+      "name": "石膏粗矿",
       "kind": "resource"
     },
     "ore_gypsum": {
@@ -73,7 +266,7 @@
       "kind": "resource"
     },
     "raw_sulfur": {
-      "name": "粗硫",
+      "name": "硫粗矿",
       "kind": "resource"
     },
     "ore_sulfur": {
@@ -896,6 +1089,174 @@
   },
   "devices": [
     {
+      "name": "箱子",
+      "id": "device:chest",
+      "item": "item:chest",
+      "handler": "chest",
+      "slots": [
+        {
+          "id": "store.0",
+          "group": "store",
+          "role": "storage",
+          "capacity": 64
+        },
+        {
+          "id": "store.1",
+          "group": "store",
+          "role": "storage",
+          "capacity": 64
+        },
+        {
+          "id": "store.2",
+          "group": "store",
+          "role": "storage",
+          "capacity": 64
+        },
+        {
+          "id": "store.3",
+          "group": "store",
+          "role": "storage",
+          "capacity": 64
+        },
+        {
+          "id": "store.4",
+          "group": "store",
+          "role": "storage",
+          "capacity": 64
+        },
+        {
+          "id": "store.5",
+          "group": "store",
+          "role": "storage",
+          "capacity": 64
+        },
+        {
+          "id": "store.6",
+          "group": "store",
+          "role": "storage",
+          "capacity": 64
+        },
+        {
+          "id": "store.7",
+          "group": "store",
+          "role": "storage",
+          "capacity": 64
+        },
+        {
+          "id": "store.8",
+          "group": "store",
+          "role": "storage",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "in",
+          "direction": "in",
+          "group": "store",
+          "medium": "item"
+        },
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "store",
+          "medium": "item"
+        }
+      ],
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      },
+      "tags": []
+    },
+    {
+      "name": "漏斗盆栽",
+      "id": "device:hopper_planter",
+      "item": "item:hopper_planter",
+      "handler": "hopperPlanter",
+      "slots": [
+        {
+          "id": "seed.0",
+          "group": "seed",
+          "role": "input",
+          "capacity": 1,
+          "accepts": [
+            {
+              "tag": "tag:tree_seeds"
+            },
+            {
+              "item": "item:sugar_cane"
+            },
+            {
+              "item": "item:kelp"
+            }
+          ]
+        },
+        {
+          "id": "soil.0",
+          "group": "soil",
+          "role": "input",
+          "capacity": 1,
+          "accepts": [
+            {
+              "tag": "tag:soil"
+            },
+            {
+              "item": "item:sand"
+            },
+            {
+              "item": "item:water_bucket"
+            }
+          ]
+        },
+        {
+          "id": "out.0",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        },
+        {
+          "id": "out.1",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        },
+        {
+          "id": "out.2",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        },
+        {
+          "id": "out.3",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        },
+        {
+          "id": "out.4",
+          "group": "out",
+          "role": "output",
+          "capacity": 64
+        }
+      ],
+      "ports": [
+        {
+          "id": "out",
+          "direction": "out",
+          "group": "out",
+          "medium": "item"
+        }
+      ],
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      },
+      "tags": []
+    },
+    {
       "id": "device:coke_oven",
       "item": "item:coke_oven",
       "name": "焦炉",
@@ -943,7 +1304,10 @@
           ]
         }
       ],
-      "multiblock": true
+      "multiblock": true,
+      "tags": [
+        "多方块结构"
+      ]
     },
     {
       "id": "device:primitive_pump",
@@ -968,7 +1332,10 @@
           ]
         }
       ],
-      "multiblock": true
+      "multiblock": true,
+      "tags": [
+        "多方块结构"
+      ]
     },
     {
       "id": "device:steam_boiler",
@@ -1019,7 +1386,10 @@
           ]
         }
       ],
-      "steamRate": 6
+      "steamRate": 6,
+      "tags": [
+        "蒸汽设备"
+      ]
     },
     {
       "id": "device:high_steam_boiler",
@@ -1070,7 +1440,10 @@
           ]
         }
       ],
-      "steamRate": 15
+      "steamRate": 15,
+      "tags": [
+        "蒸汽设备"
+      ]
     },
     {
       "id": "device:alloy_smelter",
@@ -1137,7 +1510,10 @@
           ]
         }
       ],
-      "multiblock": false
+      "multiblock": false,
+      "tags": [
+        "蒸汽设备"
+      ]
     },
     {
       "id": "device:compressor",
@@ -1187,7 +1563,10 @@
           ]
         }
       ],
-      "multiblock": false
+      "multiblock": false,
+      "tags": [
+        "蒸汽设备"
+      ]
     },
     {
       "id": "device:macerator",
@@ -1237,7 +1616,10 @@
           ]
         }
       ],
-      "multiblock": false
+      "multiblock": false,
+      "tags": [
+        "蒸汽设备"
+      ]
     },
     {
       "id": "device:extractor",
@@ -1287,7 +1669,10 @@
           ]
         }
       ],
-      "multiblock": false
+      "multiblock": false,
+      "tags": [
+        "蒸汽设备"
+      ]
     },
     {
       "id": "device:firebrick_mixer",
@@ -1349,7 +1734,10 @@
           ]
         }
       ],
-      "multiblock": false
+      "multiblock": false,
+      "tags": [
+        "蒸汽设备"
+      ]
     },
     {
       "id": "device:steam_hammer",
@@ -1399,7 +1787,10 @@
           ]
         }
       ],
-      "multiblock": false
+      "multiblock": false,
+      "tags": [
+        "蒸汽设备"
+      ]
     },
     {
       "id": "device:primitive_blast_furnace",
@@ -1433,7 +1824,10 @@
         }
       ],
       "ports": [],
-      "multiblock": true
+      "multiblock": true,
+      "tags": [
+        "多方块结构"
+      ]
     },
     {
       "id": "device:steel_blast_furnace",
@@ -1480,7 +1874,10 @@
           "medium": "item"
         }
       ],
-      "multiblock": true
+      "multiblock": true,
+      "tags": [
+        "多方块结构"
+      ]
     },
     {
       "id": "device:bronze_tank",
@@ -1512,6 +1909,9 @@
             "creosote"
           ]
         }
+      ],
+      "tags": [
+        "流体储存"
       ]
     },
     {
@@ -1540,7 +1940,8 @@
           "group": "out",
           "medium": "item"
         }
-      ]
+      ],
+      "tags": []
     }
   ],
   "ores": [
@@ -1580,5 +1981,279 @@
       "weight": 1,
       "era": "era:bronze"
     }
-  ]
+  ],
+  "crops": [
+    {
+      "id": "crop:sugar_cane",
+      "seed": "item:sugar_cane",
+      "soil": {
+        "item": "item:sand"
+      },
+      "growthMc": 1200,
+      "drops": [
+        {
+          "item": "item:sugar_cane",
+          "min": 1,
+          "max": 1,
+          "chanceBps": 10000
+        }
+      ],
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    },
+    {
+      "id": "crop:kelp",
+      "seed": "item:kelp",
+      "soil": {
+        "item": "item:water_bucket"
+      },
+      "growthMc": 1200,
+      "drops": [
+        {
+          "item": "item:kelp",
+          "min": 1,
+          "max": 1,
+          "chanceBps": 10000
+        }
+      ],
+      "source": {
+        "origin": "idlegreg",
+        "ref": "docs/IdleGreg-Plan-v1.0.md",
+        "reason": "M1 curated rules and initial balance"
+      }
+    }
+  ],
+  "tags": {
+    "tag:ingots": {
+      "name": "锭",
+      "pinyin": "ding",
+      "items": [
+        "item:copper",
+        "item:tin",
+        "item:iron",
+        "item:lead",
+        "item:nickel",
+        "item:bronze",
+        "item:wrought_iron",
+        "item:gold",
+        "item:steel",
+        "item:red_alloy"
+      ]
+    },
+    "tag:raw_ores": {
+      "name": "粗矿",
+      "pinyin": "cu kuang",
+      "items": [
+        "item:raw_coal",
+        "item:raw_copper",
+        "item:raw_tin",
+        "item:raw_iron",
+        "item:raw_lead",
+        "item:raw_nickel",
+        "item:raw_gold",
+        "item:raw_redstone",
+        "item:raw_diamond",
+        "item:raw_calcite",
+        "item:raw_gypsum",
+        "item:raw_sulfur"
+      ]
+    },
+    "tag:plates": {
+      "name": "金属板",
+      "pinyin": "jin shu ban",
+      "items": [
+        "item:tin_plate",
+        "item:iron_plate",
+        "item:mold_plate",
+        "item:wood_plate",
+        "item:wrought_iron_plate",
+        "item:bronze_plate",
+        "item:copper_plate",
+        "item:nickel_plate",
+        "item:lead_plate",
+        "item:gold_plate",
+        "item:steel_plate",
+        "item:red_alloy_plate"
+      ]
+    },
+    "tag:tools": {
+      "name": "工具",
+      "pinyin": "gong ju",
+      "items": [
+        "item:bronze_hammer",
+        "item:mortar",
+        "item:saw",
+        "item:wrench",
+        "item:iron_file",
+        "item:iron_knife",
+        "item:iron_screwdriver",
+        "item:iron_wire_cutter",
+        "item:iron_mortar",
+        "item:iron_hammer",
+        "item:wrought_iron_file",
+        "item:wrought_iron_knife",
+        "item:wrought_iron_screwdriver",
+        "item:wrought_iron_wire_cutter",
+        "item:wrought_iron_saw",
+        "item:wrought_iron_wrench",
+        "item:wrought_iron_mortar",
+        "item:wrought_iron_hammer",
+        "item:bronze_file",
+        "item:bronze_knife",
+        "item:bronze_screwdriver",
+        "item:bronze_wire_cutter",
+        "item:bronze_saw",
+        "item:bronze_wrench",
+        "item:bronze_mortar",
+        "item:steel_file",
+        "item:steel_knife",
+        "item:steel_screwdriver",
+        "item:steel_wire_cutter",
+        "item:steel_saw",
+        "item:steel_wrench",
+        "item:steel_mortar",
+        "item:steel_hammer",
+        "item:wood_mallet"
+      ]
+    },
+    "tag:hammers": {
+      "name": "锤子",
+      "pinyin": "chui zi",
+      "items": [
+        "item:bronze_hammer",
+        "item:iron_hammer",
+        "item:wrought_iron_hammer",
+        "item:steel_hammer"
+      ]
+    },
+    "tag:mortars": {
+      "name": "研钵",
+      "pinyin": "yan bo",
+      "items": [
+        "item:mortar",
+        "item:iron_mortar",
+        "item:wrought_iron_mortar",
+        "item:bronze_mortar",
+        "item:steel_mortar"
+      ]
+    },
+    "tag:saws": {
+      "name": "锯",
+      "pinyin": "ju",
+      "items": [
+        "item:saw",
+        "item:wrought_iron_saw",
+        "item:bronze_saw",
+        "item:steel_saw"
+      ]
+    },
+    "tag:wrenches": {
+      "name": "扳手",
+      "pinyin": "ban shou",
+      "items": [
+        "item:wrench",
+        "item:wrought_iron_wrench",
+        "item:bronze_wrench",
+        "item:steel_wrench"
+      ]
+    },
+    "tag:files": {
+      "name": "锉刀",
+      "pinyin": "cuo dao",
+      "items": [
+        "item:iron_file",
+        "item:wrought_iron_file",
+        "item:bronze_file",
+        "item:steel_file"
+      ]
+    },
+    "tag:knives": {
+      "name": "小刀",
+      "pinyin": "xiao dao",
+      "items": [
+        "item:iron_knife",
+        "item:wrought_iron_knife",
+        "item:bronze_knife",
+        "item:steel_knife"
+      ]
+    },
+    "tag:screwdrivers": {
+      "name": "螺丝刀",
+      "pinyin": "luo si dao",
+      "items": [
+        "item:iron_screwdriver",
+        "item:wrought_iron_screwdriver",
+        "item:bronze_screwdriver",
+        "item:steel_screwdriver"
+      ]
+    },
+    "tag:wire_cutters": {
+      "name": "剪线钳",
+      "pinyin": "jian xian qian",
+      "items": [
+        "item:iron_wire_cutter",
+        "item:wrought_iron_wire_cutter",
+        "item:bronze_wire_cutter",
+        "item:steel_wire_cutter"
+      ]
+    },
+    "tag:mallets": {
+      "name": "软锤",
+      "pinyin": "ruan chui",
+      "items": [
+        "item:wood_mallet"
+      ]
+    },
+    "tag:molds": {
+      "name": "铸模",
+      "pinyin": "zhu mo",
+      "items": [
+        "item:mold_block",
+        "item:mold_ball",
+        "item:mold_plate"
+      ]
+    }
+  },
+  "eras": [
+    {
+      "id": "era:lv",
+      "rank": 2,
+      "marker": "item:circuit",
+      "name": "LV 时代"
+    }
+  ],
+  "slotAccepts": [
+    {
+      "device": "device:planter",
+      "slot": "seed.0",
+      "accepts": [
+        {
+          "item": "item:sugar_cane"
+        },
+        {
+          "item": "item:kelp"
+        }
+      ]
+    },
+    {
+      "device": "device:planter",
+      "slot": "soil.0",
+      "accepts": [
+        {
+          "item": "item:sand"
+        },
+        {
+          "item": "item:water_bucket"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "origin": "idlegreg",
+    "ref": "docs/IdleGreg-Plan-v2.0-Steam-Age.md",
+    "reason": "v2.0 curated steam-age balance"
+  }
 }

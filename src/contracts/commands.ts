@@ -45,7 +45,7 @@ export type ErrorCode =
   | 'BAD_PORT' | 'BAD_DIRECTION' | 'MEDIUM_MISMATCH' | 'DUPLICATE_EDGE'
   | 'PIPE_REQUIRED' | 'NO_CREDITS' | 'BACKGROUND' | 'PAUSED'
   | 'READ_ONLY' | 'BUSY' | 'CLOSED' | 'SAVE_CONFLICT' | 'INVALID_SAVE'
-  | 'UNSUPPORTED_VERSION' | 'STORAGE_FAILED'
+  | 'UNSUPPORTED_VERSION' | 'STORAGE_FAILED' | 'CONTENT_LOAD_FAILED'
 export interface Fault {
   code: ErrorCode; field?: string; subject?: string; need?: number; have?: number
 }

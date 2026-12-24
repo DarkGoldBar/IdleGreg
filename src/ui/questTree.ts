@@ -1,12 +1,13 @@
 import type {Catalog} from '../contracts/content.ts'
 import type {QuestView} from '../contracts/queries.ts'
 import type {ReadView} from '../contracts/model.ts'
-import {label} from '../content/catalog.ts'
+import {label} from '../content/labels.ts'
 
 type View=ReadView<QuestView>
 export type QuestTreeNode=
  | {kind:'quest';key:string;title:string;view:View;status:View['status'];pending:boolean}
  | {kind:'group';key:string;title:string;children:QuestTreeNode[];status:View['status'];pending:boolean}
+export type QuestTreeRow={node:QuestTreeNode;depth:number;key:string;expanded:boolean;children:QuestTreeRow[]}
 type Group=Extract<QuestTreeNode,{kind:'group'}>
 
 export const questNode=(view:View):QuestTreeNode=>({kind:'quest',key:view.id,title:label(view.id),view,status:view.status,pending:view.rewardPending})

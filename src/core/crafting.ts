@@ -3,12 +3,12 @@ import type {Catalog,RecipeDef} from '../contracts/content.ts'
 import type {Choices} from '../contracts/commands.ts'
 import type {CraftPlan} from '../contracts/queries.ts'
 import type {ItemId,ToolId,ReadView} from '../contracts/model.ts'
-import {matches} from '../content/compile.ts'
+import {matches} from '../content/compiler.ts'
 import {fail,take,add,wear} from './inventory.ts'
-export const available=(w:World,r:ReadView<RecipeDef>)=>w.progress.eras.includes(r.era)&&(r.after??[]).every(q=>w.progress.done.includes(q))
+export const available=(w:World,r:ReadView<RecipeDef>,creative=false)=>creative||w.progress.eras.includes(r.era)&&(r.after??[]).every(q=>w.progress.done.includes(q))
 export function planCraft(w:World,c:Catalog,r:ReadView<RecipeDef>,choices?:Choices,creative=false):CraftPlan{
  if(creative&&r.kind==='hand')return {take:[],wear:[],give:r.outputs.map(s=>({...s}))}
- if(!available(w,r))fail('LOCKED',r.id)
+ if(!available(w,r,creative))fail('LOCKED',r.id)
  if(r.kind!=='hand'&&r.kind!=='tap')fail('WRONG_ACTION',r.id)
  const left={...w.bag.counts},taken:Record<string,number>={},assigned:Record<string,number>={}
  const needs=r.inputs.map((n,i)=>({n,i})).sort((a,b)=>Number(!!b.n.match.item)-Number(!!a.n.match.item))

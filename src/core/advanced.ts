@@ -3,7 +3,7 @@ import type {Machine,World} from '../contracts/state.ts'
 import type {GameEvent} from '../contracts/commands.ts'
 import type {ReadView,Stack} from '../contracts/model.ts'
 import {available} from './crafting.ts'
-import {matches} from '../content/compile.ts'
+import {matches} from '../content/compiler.ts'
 import {nextInt} from './random.ts'
 import {fill,drain,fluidAmount,fluidRoom} from './fluids.ts'
 import {remove,put,room,putBatch} from './slots.ts'
@@ -17,7 +17,7 @@ function allocate(c:Catalog,m:Machine,r:Proc){
  }
  return take
 }
-export function produceAdvanced(w:World,c:Catalog,m:Machine,events:GameEvent[]){
+export function produceAdvanced(w:World,c:Catalog,m:Machine,events:GameEvent[],creative=false){
  const r=m.runtime,d=c.devices[m.device]!
  if(r.kind==='pump'){fill(m,'water','water',Math.min(120,fluidRoom(c,m,'water','water')));return}
  if(r.kind==='autoOre'){const o=c.ores.find(o=>o.raw===m.slots['sample.0']?.item&&(!o.era||w.progress.eras.includes(o.era)));if(!o){r.elapsedMc=0;return}r.elapsedMc=Math.min(20,r.elapsedMc+4);if(r.elapsedMc===20&&putBatch(c,m,'out',[{item:o.ore,count:1}]))r.elapsedMc=0;return}
@@ -43,7 +43,7 @@ export function produceAdvanced(w:World,c:Catalog,m:Machine,events:GameEvent[]){
   }
   if(!budget)return
   if(!r.batch){let inputs:Record<string,number>|null=null
-   const rec=(c.byDevice[m.device]??[]).map(id=>c.recipes[id]!).find((rec):rec is Proc=>rec.kind==='process'&&available(w,rec)&&catalysts(c,m,rec)&&(!rec.steamPerMc||fluidAmount(m,'steam')>=rec.steamPerMc)&&!!(inputs=allocate(c,m,rec)))
+   const rec=(c.byDevice[m.device]??[]).map(id=>c.recipes[id]!).find((rec):rec is Proc=>rec.kind==='process'&&available(w,rec,creative)&&catalysts(c,m,rec)&&(!rec.steamPerMc||fluidAmount(m,'steam')>=rec.steamPerMc)&&!!(inputs=allocate(c,m,rec)))
    if(!rec||!inputs)return
    const products:Stack[]=rec.outputs.map(x=>({...x}));for(const st of rec.chanceOutputs??[])if(nextInt(w,10000)<st.chanceBps)products.push({item:st.item,count:st.count})
    r.batch={recipe:rec.id,locked:Object.entries(inputs as Record<string,number>).map(([s,n])=>remove(m,s,n)),products,remainingMc:rec.durationMc,phase:'working'}

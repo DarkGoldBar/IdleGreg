@@ -3,14 +3,15 @@ import {computed,ref,watch,onBeforeUnmount} from 'vue'
 import type {Snapshot} from '../contracts/state.ts'
 import type {Command} from '../contracts/commands.ts'
 import type {TapSurface} from '../contracts/content.ts'
-import type {NodeId,EdgeId,Endpoint,ItemId,Point} from '../contracts/model.ts'
-import {catalog} from '../content/compile.ts'
-import {item,label} from '../content/catalog.ts'
+import type {NodeId,EdgeId,Endpoint,ItemId,Point,DeviceId} from '../contracts/model.ts'
+import {useCatalog} from './useCatalog.ts'
+import {item,label} from '../content/labels.ts'
 import MachineRows from './MachineRows.vue'
 import LineIcon from './LineIcon.vue'
 import deviceColors from '../content/config/device-colors.json'
 import type {Hand} from './hand.ts'
 import type {GameSession} from '../contracts/session.ts'
+const catalog=useCatalog()
 const p=defineProps<{snapshot:Snapshot;session:GameSession;execute:(c:Command)=>boolean;placing:ItemId|null;hand:Hand|null;selected:NodeId|null;flashes:Record<string,number>}>()
 const emit=defineEmits<{select:[NodeId|null];placed:[];selectEdge:[EdgeId];cancel:[];buffer:[NodeId,string,boolean];collect:[NodeId,ItemId,number,boolean];tap:[NodeId,TapSurface];pipeUsed:[ItemId]}>()
 const host=ref<HTMLElement|null>(null),temp=ref<{node:NodeId;at:Point}|null>(null),tempView=ref<{x:number;y:number;zoom:number}|null>(null)
@@ -21,17 +22,16 @@ const portStart=ref<Endpoint|null>(null),pointer=ref<Point|null>(null)
 const activeEdge=ref<EdgeId|null>(null)
 watch(()=>p.snapshot.world.nodes,()=>{if(portStart.value&&!p.snapshot.world.nodes[portStart.value.node]||activeEdge.value&&!p.snapshot.world.edges[activeEdge.value]){portStart.value=null;activeEdge.value=null;pointer.value=null}})
 const pos=(id:NodeId)=>temp.value?.node===id?temp.value.at:p.snapshot.ui.positions[id]??{x:0,y:0}
-const width=(id:NodeId)=>catalog.devices[p.snapshot.world.nodes[id]!.device]?.multiblock?327:218
+const width=(id:NodeId)=>catalog.value.devices[p.snapshot.world.nodes[id]!.device]?.multiblock?327:218
 const collapsed=(id:NodeId)=>p.snapshot.ui.panes['node:'+id]?.collapsed??false
 function toggleNode(id:NodeId){const key='node:'+id,old=p.snapshot.ui.panes[key]??{collapsed:false,height:0,scroll:0};p.execute({type:'pane',key,state:{...old,collapsed:!old.collapsed}})}
 function height(id:NodeId){return host.value?.querySelector<HTMLElement>(`[data-node-id="${id}"]`)?.offsetHeight??(collapsed(id)?34:180)}
-function tags(d:string):string[]{return (deviceColors.devices as Record<string,string[]>)[d]??[]}
-function titleColor(d:string){const colors=deviceColors.tags as Record<string,string>;return tags(d).map(t=>colors[t]).find(Boolean)??deviceColors.defaultColor}
-function portY(node:NodeId,portId:string){const d=catalog.devices[p.snapshot.world.nodes[node]!.device]!,port=d.ports.find(p=>p.id===portId)!,group=port.group;const r=p.snapshot.world.nodes[node]!.runtime;if(collapsed(node)){const peers=d.ports.filter(p=>p.direction===port.direction);return 17+(peers.indexOf(port)-(peers.length-1)/2)*12}if(r.kind==='furnace')return group==='fuel'?156:group==='out'?189:57;if(r.kind==='hopperPlanter')return 156;if(r.kind==='chest')return 57;const slots=d.slots.filter(s=>s.role!=='output'),tanks=d.tanks??[];const idx=port.medium==='fluid'?slots.length+tanks.findIndex(t=>t.id===group):port.direction==='in'?slots.findIndex(s=>s.group===group):slots.length+tanks.length+Number(['process','boiler','autoOre'].includes(r.kind));return 57+Math.max(0,idx)*33}
+function titleColor(d:DeviceId){const colors=deviceColors.tags as Record<string,string>;return catalog.value.devices[d]?.tags?.map(t=>colors[t]).find(Boolean)??deviceColors.defaultColor}
+function portY(node:NodeId,portId:string){const d=catalog.value.devices[p.snapshot.world.nodes[node]!.device]!,port=d.ports.find(p=>p.id===portId)!,group=port.group;const r=p.snapshot.world.nodes[node]!.runtime;if(collapsed(node)){const peers=d.ports.filter(p=>p.direction===port.direction);return 17+(peers.indexOf(port)-(peers.length-1)/2)*12}if(r.kind==='furnace')return group==='fuel'?156:group==='out'?189:57;if(r.kind==='hopperPlanter')return 156;if(r.kind==='chest')return 57;const slots=d.slots.filter(s=>s.role!=='output'),tanks=d.tanks??[];const idx=port.medium==='fluid'?slots.length+tanks.findIndex(t=>t.id===group):port.direction==='in'?slots.findIndex(s=>s.group===group):slots.length+tanks.length+Number(['process','boiler','autoOre'].includes(r.kind));return 57+Math.max(0,idx)*33}
 const point=(evt:PointerEvent|WheelEvent):Point=>{const r=host.value!.getBoundingClientRect();return{x:(evt.clientX-r.left-view.value.x)/view.value.zoom,y:(evt.clientY-r.top-view.value.y)/view.value.zoom}}
-function portPos(e:Endpoint){const m=p.snapshot.world.nodes[e.node]!,d=catalog.devices[m.device]!,q=d.ports.find(x=>x.id===e.port),v=pos(e.node);return{x:v.x+(q?.direction==='out'?width(e.node):0),y:v.y+portY(e.node,e.port)}}
+function portPos(e:Endpoint){const m=p.snapshot.world.nodes[e.node]!,d=catalog.value.devices[m.device]!,q=d.ports.find(x=>x.id===e.port),v=pos(e.node);return{x:v.x+(q?.direction==='out'?width(e.node):0),y:v.y+portY(e.node,e.port)}}
 function line(a:Point,b:Point){const d=Math.max(45,Math.abs(b.x-a.x)*.48);return `M ${a.x} ${a.y} C ${a.x+d} ${a.y}, ${b.x-d} ${b.y}, ${b.x} ${b.y}`}
-function finishPort(node:NodeId,port:string){if(!portStart.value)return;const from=portStart.value;const source=p.snapshot.world.nodes[from.node];if(!source)return;const medium=catalog.devices[source.device]!.ports.find(q=>q.id===from.port)?.medium;const held=p.hand?catalog.items[p.hand.item]:null;const old=activeEdge.value?p.snapshot.world.edges[activeEdge.value]:null;const material=held?.kind==='pipe'&&held.medium===medium?held.id:old?.material??(medium==='fluid'?item('bronze_fluid_pipe'):(p.snapshot.world.bag.counts[item('tin_pipe')]??0)>0?item('tin_pipe'):item('nickel_pipe'));const l={from,to:{node,port},material};const ok=p.execute(activeEdge.value?{type:'reconnect',edge:activeEdge.value,...l}:{type:'connect',...l});if(ok){if(held?.id===material&&old?.material!==material)emit('pipeUsed',material);portStart.value=null;pointer.value=null;activeEdge.value=null}}
+function finishPort(node:NodeId,port:string){if(!portStart.value)return;const from=portStart.value;const source=p.snapshot.world.nodes[from.node];if(!source)return;const medium=catalog.value.devices[source.device]!.ports.find(q=>q.id===from.port)?.medium;const held=p.hand?catalog.value.items[p.hand.item]:null;const old=activeEdge.value?p.snapshot.world.edges[activeEdge.value]:null;const material=held?.kind==='pipe'&&held.medium===medium?held.id:old?.material??(medium==='fluid'?item('bronze_fluid_pipe'):(p.snapshot.world.bag.counts[item('tin_pipe')]??0)>0?item('tin_pipe'):item('nickel_pipe'));const l={from,to:{node,port},material};const ok=p.execute(activeEdge.value?{type:'reconnect',edge:activeEdge.value,...l}:{type:'connect',...l});if(ok){if(held?.id===material&&old?.material!==material)emit('pipeUsed',material);portStart.value=null;pointer.value=null;activeEdge.value=null}}
 let cleanup:()=>void=()=>{}
 function track(move:(ev:PointerEvent)=>void,up:(ev:PointerEvent)=>void){cleanup();const finish=(ev:PointerEvent)=>{cleanup();if(ev.type==='pointercancel'){temp.value=null;tempView.value=null;portStart.value=null;activeEdge.value=null;return}up(ev)};window.addEventListener('pointermove',move);window.addEventListener('pointerup',finish);window.addEventListener('pointercancel',finish);cleanup=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',finish);window.removeEventListener('pointercancel',finish)}}
 onBeforeUnmount(()=>cleanup())

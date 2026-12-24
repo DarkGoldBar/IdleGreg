@@ -1,7 +1,7 @@
 import type {Catalog} from '../contracts/content.ts'
 import type {Payload} from '../contracts/state.ts'
 import type {SaveDocument} from '../contracts/session.ts'
-import {device,item,quest,tag} from '../content/catalog.ts'
+import {device,item,quest,tag} from '../content/labels.ts'
 import {validatePayload} from '../core/invariants.ts'
 import {advanceTracked,open,recheckQuests} from '../core/quests.ts'
 import {SEED_SLOT,SOIL_SLOT} from '../core/planter.ts'

@@ -1,22 +1,25 @@
 <script setup lang="ts">
 import {computed} from 'vue'
-import {catalog} from '../content/compile.ts'
-import {label} from '../content/catalog.ts'
+import {useCatalog} from './useCatalog.ts'
+import {label} from '../content/labels.ts'
 import type {Snapshot} from '../contracts/state.ts'
 import type {Command} from '../contracts/commands.ts'
 import type {ItemId,TagId,ReadView} from '../contracts/model.ts'
 import type {QuestView} from '../contracts/queries.ts'
-import {buildQuestTree,questNode,type QuestTreeNode} from './questTree.ts'
+import {buildQuestTree,questNode,type QuestTreeNode,type QuestTreeRow} from './questTree.ts'
 import ItemIcon from './ItemIcon.vue'
 import LineIcon from './LineIcon.vue'
+import HeightCollapse from './HeightCollapse.vue'
+import QuestTreeRows from './QuestTreeRows.vue'
+import PanelSection from './PanelSection.vue'
 
+const catalog=useCatalog()
 const p=defineProps<{snapshot:Snapshot;views:readonly ReadView<QuestView>[];execute:(command:Command)=>boolean}>()
 const emit=defineEmits<{browse:[ItemId,'source'|'uses'];browseTag:[TagId]}>()
 const readonly=computed(()=>p.snapshot.status==='readonly')
-const tree=computed(()=>buildQuestTree(catalog,p.views))
+const tree=computed(()=>buildQuestTree(catalog.value,p.views).filter(node=>node.children.length||p.snapshot.world.progress.eras.some(id=>id===node.key)))
 const pinned=computed(()=>p.snapshot.ui.tracked.flatMap(id=>{const v=p.views.find(q=>q.id===id&&(q.status!=='done'||q.rewardPending));return v?[questNode(v)]:[]}))
 const panes=computed(()=>[{key:'pinned',title:'置顶任务',nodes:pinned.value},{key:'chapters',title:'章节',nodes:tree.value}])
-type Row={node:QuestTreeNode;depth:number;key:string;expanded:boolean}
 function collapsed(key:string,fallback=false){return p.snapshot.ui.panes[key]?.collapsed??fallback}
 function toggle(key:string,fallback=false){const old=p.snapshot.ui.panes[key]??{collapsed:fallback,height:180,scroll:0};p.execute({type:'pane',key,state:{...old,collapsed:!old.collapsed}})}
 // Keep a chapter open if the player has explicitly expanded a child. In particular,
@@ -28,22 +31,19 @@ function expandedChild(pane:string,node:QuestTreeNode):boolean{
  })
 }
 const defaultCollapsed=(pane:string,node:QuestTreeNode)=>pane==='pinned'?false:node.kind==='quest'||node.key.endsWith('/optional')||node.status!=='open'&&!node.pending&&!expandedChild(pane,node)
-function rows(pane:string,nodes:QuestTreeNode[],depth=0):Row[]{
- return nodes.flatMap(node=>{
+function rows(pane:string,nodes:QuestTreeNode[],depth=0):QuestTreeRow[]{
+ return nodes.map(node=>{
   const key='tasks:'+pane+':'+node.key,expanded=!collapsed(key,defaultCollapsed(pane,node))
-  const row:Row={node,depth,key,expanded}
-  return node.kind==='group'&&expanded?[row,...rows(pane,node.children,depth+1)]:[row]
+  return {node,depth,key,expanded,children:node.kind==='group'?rows(pane,node.children,depth+1):[]}
  })
 }
 const statusText={open:'进行中',done:'已完成',closed:'未完成前置任务'}
 </script>
 <template>
- <div class="side-content tasks">
-  <template v-for="pane in panes" :key="pane.key">
-   <button class="pane-heading task-pane-heading" :aria-expanded="!collapsed('tasks:'+pane.key)" @click="toggle('tasks:'+pane.key)"><span class="task-pane-title"><LineIcon :name="collapsed('tasks:'+pane.key)?'chevron-right':'chevron-down'"/>{{pane.title}}</span></button>
-   <div v-if="!collapsed('tasks:'+pane.key)" class="task-tree">
+  <PanelSection v-for="pane in panes" :key="pane.key" :title="pane.title" :collapsed="collapsed('tasks:'+pane.key)" @toggle="toggle('tasks:'+pane.key)">
     <div v-if="!pane.nodes.length" class="task-empty">无置顶任务</div>
-    <template v-for="row in rows(pane.key,pane.nodes)" :key="row.key">
+    <QuestTreeRows :rows="rows(pane.key,pane.nodes)">
+     <template #default="{row}">
      <div class="task-tree-row" :class="[row.node.status,row.node.kind,{expanded:row.expanded,optional:row.node.key.endsWith('/optional')}]" :style="{'--depth':row.depth}">
       <button class="task-tree-title" :aria-expanded="row.expanded" :title="row.node.title" @click="toggle(row.key,defaultCollapsed(pane.key,row.node))"><LineIcon v-if="row.node.kind==='group'" :name="row.expanded?'chevron-down':'chevron-right'"/><span>{{row.node.title}}</span></button>
       <span class="task-row-actions">
@@ -53,7 +53,7 @@ const statusText={open:'进行中',done:'已完成',closed:'未完成前置任�
        <span v-else class="task-pin-space"></span>
       </span>
      </div>
-     <div v-if="row.node.kind==='quest'" class="task-detail-collapse" :class="{expanded:row.expanded}" :inert="!row.expanded" :aria-hidden="!row.expanded"><div class="task-detail-clip"><div class="task-detail">
+     <HeightCollapse v-if="row.node.kind==='quest'" :expanded="row.expanded"><div class="task-detail">
       <div class="task-detail-status" :class="row.node.status"><LineIcon :name="row.node.status==='done'?'check':row.node.status==='open'?'circle':'lock'"/>{{statusText[row.node.status]}}</div>
       <p>{{label(catalog.quests[row.node.view.id]!.textKey)}}</p>
       <div class="task-detail-section">
@@ -71,9 +71,8 @@ const statusText={open:'进行中',done:'已完成',closed:'未完成前置任�
         <span class="task-claim-status">{{row.node.view.rewardClaimed?'已领取':row.node.pending?'点击领取全部':'完成后领取'}}</span>
        </button>
       </div>
-     </div></div></div>
-    </template>
-   </div>
-  </template>
- </div>
+     </div></HeightCollapse>
+     </template>
+    </QuestTreeRows>
+  </PanelSection>
 </template>

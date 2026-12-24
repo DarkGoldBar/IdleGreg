@@ -3,6 +3,7 @@ import type { ReadView, Speed } from './model'
 import type { Payload, Snapshot, ClockState } from './state'
 import type { Commit, Request, Result, Fault } from './commands'
 import type { Queries } from './queries'
+import type { Catalog } from './content'
 
 export interface SaveDocument {
   format: 'IdleGreg'; schema: 1; contentVersion: string
@@ -42,6 +43,7 @@ export type Notice =
   | { kind: 'saved'; generation: number }
   | { kind: 'status'; fault?: Fault }
 export interface GameSession {
+  readonly catalog: Catalog
   readonly creative: boolean
   readonly hasLegacySave: boolean
   readonly queries: Queries

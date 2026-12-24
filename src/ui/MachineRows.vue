@@ -3,31 +3,35 @@ import {computed} from 'vue'
 import type {ReadView,ItemId,NodeId,Stack} from '../contracts/model.ts'
 import type {Machine} from '../contracts/state.ts'
 import type {TapSurface} from '../contracts/content.ts'
-import {catalog,matches} from '../content/compile.ts'
-import {item} from '../content/catalog.ts'
+import {matches} from '../content/compiler.ts'
+import {useCatalog} from './useCatalog.ts'
+import {item} from '../content/labels.ts'
 import {plantedCrop,SEED_SLOT,SOIL_SLOT} from '../core/planter.ts'
 import type {Hand} from './hand.ts'
 import ItemIcon from './ItemIcon.vue'
 import BufferRow from './BufferRow.vue'
 import MachineProgress from './MachineProgress.vue'
+const catalog=useCatalog()
 const p=defineProps<{node:ReadView<Machine>;plain:boolean;hand:Hand|null}>()
 const emit=defineEmits<{buffer:[NodeId,string,boolean];collect:[NodeId,ItemId,number,boolean];tap:[NodeId,TapSurface];drain:[NodeId,string]}>()
 const r=computed(()=>p.node.runtime)
-const def=computed(()=>catalog.devices[p.node.device]!)
-const crop=computed(()=>plantedCrop(catalog,p.node))
+const def=computed(()=>catalog.value.devices[p.node.device]!)
+const crop=computed(()=>plantedCrop(catalog.value,p.node))
 const plantingStatus=computed(()=>r.value.kind==='planter'||r.value.kind==='hopperPlanter'?r.value.harvest?'已成熟 / 待出料':!p.node.slots[SEED_SLOT]||!p.node.slots[SOIL_SLOT]?'未种植':!crop.value?'基质不匹配':undefined:undefined)
 const harvest=computed<readonly ReadView<Stack>[]>(()=>r.value.kind==='planter'?r.value.harvest??[]:r.value.kind==='hopperPlanter'?def.value.slots.filter(s=>s.role==='output').map(s=>p.node.slots[s.id]).filter((x):x is ReadView<Stack>=>!!x):[])
 const outputs=computed(()=>{const totals=new Map<ItemId,number>();for(const st of harvest.value)totals.set(st.item,(totals.get(st.item)??0)+st.count);return [...totals].map(([item,count])=>({item,count}))})
-const totalMc=computed(()=>{if((r.value.kind!=='furnace'&&r.value.kind!=='process')||!r.value.batch)return 0;const rec=catalog.recipes[r.value.batch.recipe];return rec?.kind==='furnace'||rec?.kind==='process'?rec.durationMc:0})
+const totalMc=computed(()=>{if((r.value.kind!=='furnace'&&r.value.kind!=='process')||!r.value.batch)return 0;const rec=catalog.value.recipes[r.value.batch.recipe];return rec?.kind==='furnace'||rec?.kind==='process'?rec.durationMc:0})
 const fluidNames={water:'水',steam:'蒸汽',creosote:'杂酚油'}
 const sample=computed(()=>p.node.slots['sample.0'])
-function handTap(surface:TapSurface){const h=p.hand;return !!h&&(catalog.byDevice[p.node.device]??[]).some(id=>{const rec=catalog.recipes[id];return rec?.kind==='tap'&&rec.surface===surface&&h.count>=rec.inputs[0].count&&matches(rec.inputs[0].match,h.item,catalog)})}
+const tapRecipes=computed(()=>(catalog.value.byDevice[p.node.device]??[]).flatMap(id=>{const rec=catalog.value.recipes[id];return rec?.kind==='tap'?[rec]:[]}))
+function hasTap(surface:TapSurface){return tapRecipes.value.some(rec=>rec.surface===surface)}
+function handTap(surface:TapSurface){const h=p.hand;return !!h&&tapRecipes.value.some(rec=>rec.surface===surface&&h.count>=rec.inputs[0].count&&matches(rec.inputs[0].match,h.item,catalog.value))}
 </script>
 <template><div class="machine-rows">
  <template v-if="r.kind==='cobble'">
-  <button class="tap-surface lavaTap" :class="{compatible:handTap('lava')}" aria-label="熔岩" title="手持空桶点击取得熔岩桶" @click.stop="emit('tap',node.id,'lava')" @contextmenu.prevent.stop="emit('tap',node.id,'lava')">熔岩</button>
+  <button v-if="hasTap('lava')" class="tap-surface lavaTap" :class="{compatible:handTap('lava')}" aria-label="熔岩" title="手持空桶点击取得熔岩桶" @click.stop="emit('tap',node.id,'lava')" @contextmenu.prevent.stop="emit('tap',node.id,'lava')">熔岩</button>
   <BufferRow :node="node" :plain="plain" slot="out.0" :expected="item('cobble')" @activate="half=>emit('buffer',node.id,'out.0',half)"/>
-  <button class="tap-surface waterTap" :class="{compatible:handTap('water')}" aria-label="水" title="手持尘土点击制黏土（不提供水桶）" @click.stop="emit('tap',node.id,'water')" @contextmenu.prevent.stop="emit('tap',node.id,'water')">水</button>
+  <button v-if="hasTap('water')" class="tap-surface waterTap" :class="{compatible:handTap('water')}" aria-label="水" title="手持尘土点击制黏土（不提供水桶）" @click.stop="emit('tap',node.id,'water')" @contextmenu.prevent.stop="emit('tap',node.id,'water')">水</button>
  </template>
  <template v-else-if="r.kind==='planter'||r.kind==='hopperPlanter'">
   <BufferRow :node="node" :plain="plain" :slot="SEED_SLOT" caption="树种" @activate="half=>emit('buffer',node.id,SEED_SLOT,half)"/>
