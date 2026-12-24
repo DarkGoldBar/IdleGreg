@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {computed,ref,shallowRef,onMounted,onBeforeUnmount,provide,watch} from 'vue'
 import type {Snapshot,Directory,Machine} from './contracts/state.ts'
-import type {ItemId,NodeId,EdgeId,RecipeId,TagId} from './contracts/model.ts'
+import type {ItemId,NodeId,EdgeId,TagId} from './contracts/model.ts'
 import type {Command,ErrorCode} from './contracts/commands.ts'
 import type {TapSurface} from './contracts/content.ts'
 import type {GameSession} from './contracts/session.ts'
@@ -29,7 +29,8 @@ const catalog=computed(()=>{void snapshot.value;return session.value?.catalog??b
 provide(catalogKey,catalog)
 const loadExpansion=()=>import('./content/compile.ts').then(module=>module.catalog)
 const error=ref(''),loading=ref(true),selected=ref<NodeId|null>(null),selectedEdge=ref<EdgeId|null>(null),hand=ref<Hand|null>(null),cursor=ref({x:0,y:0,flipX:false,flipY:false}),canvas=ref<InstanceType<typeof FactoryCanvas>|null>(null)
-const search=ref(''),focus=ref<ItemId|null>(null),mode=ref<'source'|'uses'>('source'),history=ref<{id:ItemId;mode:'source'|'uses'}[]>([])
+type RecipeMode='source'|'uses'|'process'
+const search=ref(''),focus=ref<ItemId|null>(null),mode=ref<RecipeMode>('source'),history=ref<{id:ItemId;mode:RecipeMode}[]>([])
 const flashes=ref<Record<string,number>>({})
 const inventoryNotices=useInventoryNotices()
 const {timestamps:recent,latest:inventoryNotice,order:inventoryOrder}=inventoryNotices
@@ -80,7 +81,7 @@ const dirs=computed<{id:Directory;icon:string;name:string}[]>(()=>[{id:'tasks',i
 function show(id:Directory,force=false){execute({type:'sidebar',active:id,open:force||id!==directory.value||!s.value.ui.sidebar.open,width:s.value.ui.sidebar.width})}
 function key(e:KeyboardEvent){if(!snapshot.value||resetOpen.value)return;if(e.ctrlKey&&e.key.toLowerCase()==='b'&&!['INPUT','TEXTAREA'].includes((e.target as HTMLElement)?.tagName)){e.preventDefault();show(directory.value)}if(e.key==='Escape'){cancelInventoryClick();hand.value=null;selected.value=null;selectedEdge.value=null}}
 function openPanelSection(id:Directory,paneKey:string){if(isCollapsed(paneKey))togglePane(paneKey);show(id,true)}
-function browse(id:ItemId,m:'source'|'uses'='source'){if(focus.value&&(focus.value!==id||mode.value!==m))history.value.push({id:focus.value,mode:mode.value});focus.value=id;mode.value=m;openPanelSection('recipes','recipes:query')}
+function browse(id:ItemId,m:RecipeMode='source'){if(focus.value&&(focus.value!==id||mode.value!==m))history.value.push({id:focus.value,mode:mode.value});focus.value=id;mode.value=m;openPanelSection('recipes','recipes:query')}
 function browseTag(id:TagId){focus.value=null;search.value='#'+label(id);openPanelSection('recipes','recipes:query')}
 function closeRecipe(){focus.value=null;history.value=[];mode.value='source'}
 function back(){const b=history.value.pop();focus.value=b?.id??null;mode.value=b?.mode??'source'}
@@ -91,7 +92,18 @@ const groups=computed(()=>[{name:'工具',list:bag.value.filter(i=>catalog.value
 const visiblePins=computed(()=>s.value.ui.pins.filter(id=>!!catalog.value.items[id]))
 const results=computed(()=>{void s.value.revision;return session.value?.queries.search(search.value,0,120)??[]})
 const acquisitions=computed(()=>{void s.value.revision;return focus.value?session.value!.queries.sources(focus.value):[]})
-const recipeIds=computed(()=>focus.value?(mode.value==='uses'?session.value!.queries.uses(focus.value):acquisitions.value.flatMap(x=>x.kind==='recipe'?[x.recipe]:[])):[])
+const focusedDevice=computed(()=>{
+ const entry=focus.value?catalog.value.items[focus.value]:undefined
+ return entry?.kind==='device'?entry.device:null
+})
+const recipeIds=computed(()=>{
+ void s.value.revision
+ const queries=session.value?.queries
+ if(!focus.value||!queries)return []
+ if(mode.value==='process')return focusedDevice.value?queries.processes(focusedDevice.value):[]
+ if(mode.value==='uses')return queries.uses(focus.value)
+ return acquisitions.value.flatMap(x=>x.kind==='recipe'?[x.recipe]:[])
+})
 const gatherSources=computed(()=>mode.value==='source'?acquisitions.value.filter(x=>x.kind==='gather'):[])
 const marketSource=computed(()=>mode.value==='source'&&acquisitions.value.some(x=>x.kind==='market'))
 const edge=computed(()=>selectedEdge.value?s.value.world.edges[selectedEdge.value]:null)
@@ -222,10 +234,12 @@ async function hardReset(){
      <div class="tab-row">
       <button :class="{active:mode==='source'}" @click="mode='source'">来源</button>
       <button :class="{active:mode==='uses'}" @click="mode='uses'">用途</button>
+      <button v-if="focusedDevice" :class="{active:mode==='process'}" :aria-pressed="mode==='process'" @click="mode='process'">处理</button>
      </div>
      <div v-for="g in gatherSources" :key="g.device" class="gather"><span>装置采集</span><strong>{{label(g.device)}}</strong><button @click="()=>{const n=Object.values(s.world.nodes).find(n=>n?.device===g.device);if(n)canvas?.locate(n.id)}">定位</button></div>
      <div v-if="marketSource" class="gather"><span>市场交易</span><strong>金锭 1 → 甘蔗 1</strong><button @click="openPanelSection('market','market:trade')">前往市场</button></div>
-     <RecipeCard v-for="id in recipeIds" :key="id" :recipe="catalog.recipes[id]!" :session="session" :snapshot="s" :execute="execute" @browse="browse" @browse-tag="browseTag"/><div v-if="!recipeIds.length&&!gatherSources.length&&!marketSource" class="empty">暂无当前时代的配方或来源</div>
+     <RecipeCard v-for="id in recipeIds" :key="id" :recipe="catalog.recipes[id]!" :session="session" :snapshot="s" :execute="execute" @browse="browse" @browse-tag="browseTag"/>
+     <div v-if="!recipeIds.length&&!gatherSources.length&&!marketSource" class="empty">{{mode==='process'?'该装置暂无可用的处理配方':'暂无当前时代的配方或来源'}}</div>
     </div>
     <div v-else class="search-results"><button v-for="r in results" :key="r.id" class="item-line result-item" @click="browse(r.id)" @contextmenu.prevent="browse(r.id,'uses')"><ItemIcon :id="r.id"/><span v-if="r.canCraft" class="craftable" title="可合成">⚒</span><span class="muted">{{r.held||''}}</span></button><div v-if="!results.length" class="empty">无匹配物品</div></div>
    </PanelSection>
@@ -258,7 +272,7 @@ async function hardReset(){
    <span class="clock-rate">{{s.status==='readonly'||s.clock.speed==='paused'?0:s.clock.speed==='fast'?50:5}} tick/s</span>
    <div class="clock-boost"><button :class="{active:s.clock.speed==='fast'}" :disabled="s.status==='readonly'||(!s.clock.credits&&!fastHold)" @pointerdown.prevent="pressFast" @pointerup="endFast($event.pointerId)" @pointercancel="endFast($event.pointerId)" @lostpointercapture="endFast($event.pointerId)" @keydown.space.prevent="fastKeyDown" @keydown.enter.prevent="fastKeyDown" @keyup.space.prevent="endFast($event.key)" @keyup.enter.prevent="endFast($event.key)" @blur="releaseFast" @contextmenu.prevent title="按住快进，松开恢复" aria-label="高速模拟（按住快进）" :aria-pressed="s.clock.speed==='fast'"><LineIcon name="fast-forward"/></button><span class="credits" title="可主动消耗的高速 Tick">{{s.clock.credits.toLocaleString()}} tick</span></div>
   </div></header>
- <div class="canvas-wrap"><FactoryCanvas :key="canvasGeneration" ref="canvas" :snapshot="s" :session="session" :execute="execute" :placing="placing" :hand="hand" :selected="selected" :flashes="flashes" @select="chooseNode" @select-edge="chooseEdge" @placed="consumeHand(1)" @cancel="hand=null" @buffer="buffer" @collect="collect" @tap="tap" @pipe-used="id=>{if(hand?.item===id)consumeHand(1)}"/>
+ <div class="canvas-wrap"><FactoryCanvas :key="canvasGeneration" ref="canvas" :snapshot="s" :session="session" :execute="execute" :placing="placing" :hand="hand" :selected="selected" :flashes="flashes" @select="chooseNode" @select-edge="chooseEdge" @browse-recipes="browse($event,'process')" @placed="consumeHand(1)" @cancel="hand=null" @buffer="buffer" @collect="collect" @tap="tap" @pipe-used="id=>{if(hand?.item===id)consumeHand(1)}"/>
    <aside v-if="edge" class="device-details"><div class="details-title"><strong>{{label(edge.material)}}</strong><button class="icon-button" @click="selectedEdge=null">×</button></div><p>{{label(s.world.nodes[edge.from.node]!.device)}} → {{label(s.world.nodes[edge.to.node]!.device)}}</p><div class="row"><button @click="canvas?.beginReconnect(edge.id);selectedEdge=null">改接</button><button class="danger" @click="execute({type:'disconnect',edge:edge.id});selectedEdge=null">拆线</button></div></aside>
    <div v-if="s.status==='readonly'" class="readonly-banner">只读 · 另一个标签页正在运行</div><ToastStack :entries="notices.entries.value"/>
   </div>

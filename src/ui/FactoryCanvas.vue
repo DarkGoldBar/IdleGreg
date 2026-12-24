@@ -8,12 +8,12 @@ import {useCatalog} from './useCatalog.ts'
 import {item,label} from '../content/labels.ts'
 import MachineRows from './MachineRows.vue'
 import LineIcon from './LineIcon.vue'
-import deviceColors from '../content/config/device-colors.json'
+import deviceColors from '../content/config/device-colors.ts'
 import type {Hand} from './hand.ts'
 import type {GameSession} from '../contracts/session.ts'
 const catalog=useCatalog()
 const p=defineProps<{snapshot:Snapshot;session:GameSession;execute:(c:Command)=>boolean;placing:ItemId|null;hand:Hand|null;selected:NodeId|null;flashes:Record<string,number>}>()
-const emit=defineEmits<{select:[NodeId|null];placed:[];selectEdge:[EdgeId];cancel:[];buffer:[NodeId,string,boolean];collect:[NodeId,ItemId,number,boolean];tap:[NodeId,TapSurface];pipeUsed:[ItemId]}>()
+const emit=defineEmits<{select:[NodeId|null];placed:[];selectEdge:[EdgeId];browseRecipes:[ItemId];cancel:[];buffer:[NodeId,string,boolean];collect:[NodeId,ItemId,number,boolean];tap:[NodeId,TapSurface];pipeUsed:[ItemId]}>()
 const host=ref<HTMLElement|null>(null),temp=ref<{node:NodeId;at:Point}|null>(null),tempView=ref<{x:number;y:number;zoom:number}|null>(null)
 const view=computed(()=>tempView.value??p.snapshot.ui.viewport)
 const nodes=computed(()=>Object.values(p.snapshot.world.nodes).filter(m=>!!m))
@@ -54,7 +54,15 @@ defineExpose({fit,beginReconnect,locate})
  <div class="canvas-world" :style="{transform:'translate('+view.x+'px,'+view.y+'px) scale('+view.zoom+')'}">
   <svg class="edge-layer" width="1" height="1" overflow="visible"><g v-for="edge in edges" :key="edge!.id"><path :d="line(portPos(edge!.from),portPos(edge!.to))" class="edge-hit" @pointerdown.stop @click.stop="emit('selectEdge',edge!.id)"/><path :d="line(portPos(edge!.from),portPos(edge!.to))" class="edge-visible" :class="{fluid:edge!.material==='item:bronze_fluid_pipe'}"/><circle v-if="snapshot.ui.prefs.motion&&flashes[edge!.id]&&snapshot.world.tick-flashes[edge!.id]<3" :key="flashes[edge!.id]" r="4" fill="#b3caaf"><animateMotion dur=".34s" fill="freeze" :path="line(portPos(edge!.from),portPos(edge!.to))"/></circle></g><path v-if="portStart&&pointer&&snapshot.world.nodes[portStart.node]" :d="line(portPos(portStart),pointer)" class="edge-preview"/></svg>
   <section v-for="m in nodes" :key="m!.id" :data-node-id="m!.id" class="device-node" :class="{selected:selected===m!.id,collapsed:collapsed(m!.id)}" :style="{left:pos(m!.id).x+'px',top:pos(m!.id).y+'px',width:width(m!.id)+'px','--node-title':titleColor(m!.device)}" @pointerdown.stop @contextmenu.prevent.stop="emit('select',m!.id)">
-   <header @pointerdown="moveNode($event,m!.id)" :title="label(m!.device)+' · 拖动移动'"><span class="node-dot" :class="{live:state(m!.id)?.burning}"></span><span class="node-title">{{label(m!.device)}}</span><div class="node-controls" @pointerdown.stop><button :title="collapsed(m!.id)?'展开节点':'折叠节点'" :aria-label="(collapsed(m!.id)?'展开 ':'折叠 ')+label(m!.device)" :aria-expanded="!collapsed(m!.id)" @click.stop="toggleNode(m!.id)"><LineIcon name="minus"/></button><button class="node-remove" :disabled="snapshot.status==='readonly'" :title="'拆除 '+label(m!.device)+' 并返还物品'" :aria-label="'拆除 '+label(m!.device)" @click.stop="dismantle(m!.id)"><LineIcon name="close"/></button></div></header>
+   <header @pointerdown="moveNode($event,m!.id)" :title="label(m!.device)+' · 拖动移动'">
+    <span class="node-dot" :class="{live:state(m!.id)?.burning}"></span>
+    <span class="node-title">{{label(m!.device)}}</span>
+    <div class="node-controls" @pointerdown.stop>
+     <button :title="collapsed(m!.id)?'展开节点':'折叠节点'" :aria-label="(collapsed(m!.id)?'展开 ':'折叠 ')+label(m!.device)" :aria-expanded="!collapsed(m!.id)" @click.stop="toggleNode(m!.id)"><LineIcon name="minus"/></button>
+     <button title="查看装置配方" :aria-label="'查看 '+label(m!.device)+' 的处理配方'" @click.stop="emit('browseRecipes',catalog.devices[m!.device]!.item)"><LineIcon name="recipe-grid"/></button>
+     <button class="node-remove" :disabled="snapshot.status==='readonly'" :title="'拆除 '+label(m!.device)+' 并返还物品'" :aria-label="'拆除 '+label(m!.device)" @click.stop="dismantle(m!.id)"><LineIcon name="close"/></button>
+    </div>
+   </header>
    <MachineRows v-if="!collapsed(m!.id)" :node="m!" :plain="snapshot.ui.prefs.textOnly" :hand="hand" @buffer="(node,slot,half)=>emit('buffer',node,slot,half)" @collect="(node,id,count,half)=>emit('collect',node,id,count,half)" @tap="(node,surface)=>emit('tap',node,surface)" @drain="(node,tank)=>execute({type:'drain',node,tank})"/>
    <template v-for="port in catalog.devices[m!.device]!.ports" :key="port.id"><button v-if="port.direction==='in'" class="port input" :class="{fluid:port.medium==='fluid'}" :style="{top:portY(m!.id,port.id)+'px'}" :data-input-port="port.id" :data-node="m!.id" :title="port.medium==='fluid'?port.group+' · 流体入口':port.group==='fuel'?'燃料入口':'物品入口'" @pointerdown.stop @click.stop="finishPort(m!.id,port.id)"></button><button v-else class="port output" :class="{fluid:port.medium==='fluid'}" :style="{top:portY(m!.id,port.id)+'px'}" :title="port.medium==='fluid'?port.group+' · 流体输出（拖动连线）':'物品输出（拖动连线）'" @pointerdown="outputStart($event,m!.id,port.id)"></button></template>
   </section>

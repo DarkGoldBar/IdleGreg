@@ -35,9 +35,10 @@ npm run preview
 
 ## 内容配置
 
-- `src/content/config/basic.json` 定义石器时代的物品、工具、设备、矿池、作物、配方、任务及开局。普通石器时代新档仅加载这套内容。
-- `src/content/config/steam.json` 定义蒸汽时代新增内容。解锁蒸汽时代时加载它及后续配方和任务；创造模式进入时加载完整目录。
-- 设备在所属内容文件中通过 `tags` 选择标题栏颜色。`src/content/config/device-colors.json` 提供标签色和默认色。
+- `src/content/config/basic.ts` 定义石器时代的物品、工具、设备、矿池、作物、配方、任务及开局。普通石器时代新档仅加载这套内容。
+- `src/content/config/steam.ts` 定义蒸汽时代新增内容。解锁蒸汽时代时加载它及后续配方和任务；创造模式进入时加载完整目录。
+- 设备在所属内容文件中通过 `tags` 选择标题栏颜色。`src/content/config/device-colors.ts` 提供标签色和默认色。
+- 使用 `node scripts/json-to-ts.mjs <文件.json> [更多文件.json ...]` 可将 JSON 数据转换为同目录的 TypeScript 模块。
 
 ## 基本操作
 
@@ -61,12 +62,12 @@ npm run preview
 
 ## M1.1 配置与改进
 
-- 配方：`src/content/config/recipes.json`（40 条）；节点标题：`src/content/config/device-colors.json`。修改源 JSON 后重新构建生效。
+- 配方：`src/content/config/recipes.ts`（40 条）；节点标题：`src/content/config/device-colors.ts`。修改配置后重新构建生效。
 - 保留 M1 存档 schema 与 contentVersion；旧存档自动补全矿石预告与燃烧时长。详见 `docs/M1.1-Implementation.md`。
 
 ## M1.2 任务系统
 
-- 任务书：`src/content/config/quests.json`（11 条）。保持原有石器时代任务 ID，青铜时代新增一个手动完成的占位任务，奖励 1 个圆石。
+- 任务书：`src/content/config/quests.ts`（11 条）。保持原有石器时代任务 ID，青铜时代新增一个手动完成的占位任务，奖励 1 个圆石。
 - `chapter` 为时代 ID，`line` 区分主线与可选任务，`branch` 为可选的主线分支名称路径；`after` 是所有必须完成的前置任务 ID，`rewards` 是一次性领取的物品数组。空 `needs` 代表手动完成。不需要更改程序即可配置分支和汇合。
 - 领取状态随存档保存；旧存档自动添加当前主线置顶。任务完成 Toast 保留 5 秒，其他 Toast 保留 2 秒。未领取的奖励用持续红点提示。详见 `docs/M1.2-Implementation.md`。
 
@@ -87,3 +88,9 @@ npm run preview
 - 市场在首块青铜后开放，金锭 1 购买甘蔗 1，可重复交易。海带仍无初始获取途径。
 - 存档版本为 `v2.0`。M1.2.1 浏览器存档保留在旧版本槽位，设置可导出，不直接迁移至新版本。已有 v2.0 进度自动合并时代、锤子物品和任务状态，不重置工厂。LV 后续电力机器尚未加入。
 - 完整规划和实际平衡值见 `docs/IdleGreg-Plan-v2.0-Steam-Age.md` 与 `docs/V2.0-Implementation.md`。
+
+蒸汽时代开局存档位于 `tests/steam-age-start.ts`。在仓库根目录运行以下命令生成 JSON 后，可在游戏设置中导入。
+
+```sh
+node --input-type=module -e 'import save from "./tests/steam-age-start.ts"; console.log(JSON.stringify(save))' > /tmp/steam-age-start.json
+```

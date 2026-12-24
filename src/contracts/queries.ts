@@ -32,6 +32,7 @@ export interface Queries {
   search(text: string, offset?: number, limit?: number): ReadView<ItemRow[]>
   sources(item: ItemId): ReadView<Acquisition[]>
   uses(item: ItemId): readonly RecipeId[]
+  processes(device: DeviceId): readonly RecipeId[]
   recipe(id: RecipeId, choices?: Choices): Result<ReadView<RecipeView>>
   previewCraft(id: RecipeId, choices?: Choices): Result<ReadView<CraftPlan>>
   previewLink(link: Link, replacing?: EdgeId): Result<null>

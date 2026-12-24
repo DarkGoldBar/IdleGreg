@@ -3,7 +3,7 @@ import type {DeviceId,ItemId,Match,RecipeId,Source,TagId} from '../contracts/mod
 import {item, names} from './labels.ts'
 
 type VisualSource = {source?:Source} & Partial<IconDefinition>
-type ItemSource = ItemKind & VisualSource & {name:string;fuelMc?:number}
+type ItemSource = ItemKind & VisualSource & {name:string;fuelMc?:number;toolGroup?:string}
 type DeviceSource = Omit<DeviceDef,'source'|keyof IconDefinition> & VisualSource & {name:string}
 type QuestSource = QuestDef & {title:string;text:string}
 export interface ContentPack {
